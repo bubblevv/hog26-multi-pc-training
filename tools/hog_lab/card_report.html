@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2.6 速猪 · 单卡防守总表</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f5f6;color:#132f40;font:14px/1.65 "Microsoft YaHei","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1540px;margin:auto;padding:24px clamp(12px,3vw,44px)}
+header{background:#103548;color:#fff;border-radius:16px;padding:22px 26px}
+h1{font-size:clamp(22px,3vw,30px);line-height:1.3;margin:0 0 8px}
+header p{color:#d3e5ec;margin:0}
+#overview{display:flex;gap:12px 36px;flex-wrap:wrap;margin:12px 0 4px}
+#overview b{color:#85f0cc;font-size:24px;margin-right:6px}
+nav,.filters,#status{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+nav{margin-top:18px}
+button,input,select{font:inherit;border-radius:8px;background:#fff;border:1px solid #b5c7d0;padding:8px 12px;color:inherit;min-width:0}
+button,select,summary{cursor:pointer}
+button[aria-pressed=true]{background:#126452;border-color:#126452;color:white}
+button:hover,select:hover{border-color:#126452}
+input{flex:1;min-width:180px}
+a{color:#075fa7;text-underline-offset:3px}
+a:hover{color:#903b1f}
+#status{margin:10px 0;justify-content:space-between;color:#385569}
+#scopeNote{margin:8px 0 14px;color:#385569}
+table{width:100%;border-spacing:0;border-collapse:separate;background:white;border-radius:12px}
+th,td{text-align:left;vertical-align:top;padding:13px 10px;border-bottom:1px solid #dce6eb}
+th{background:#e2ebef;position:sticky;top:0;z-index:1}
+tr:hover{background:#f8fcfb}
+td:first-child{width:17%}
+td:nth-child(2){width:24%}
+td:last-child{width:15%}
+td b{font-weight:600}
+td>span,td>small,td>a,td>strong{display:block}
+small{font-size:13px;color:#4c6575}
+.name{font-size:16px;font-weight:bold}
+.good{color:#00694e}
+.risk{color:#a43214}
+.steps span{display:block}
+details{margin-top:6px}
+summary{color:#17638b}
+details p{margin:5px 0}
+.open-games,#group button{color:#126452;padding:5px 10px}
+.open-games{margin-top:6px}
+dialog{width:min(1240px,96vw);max-height:92dvh;background:#f1f5f6;color:inherit;padding:0;border:0;border-radius:14px}
+dialog::backdrop{background:#081b2f99}
+.group-head{position:sticky;top:0;background:#103548;color:white;padding:12px 18px;z-index:2;display:flex;gap:8px 16px;align-items:center;flex-wrap:wrap}
+.group-head h2{font-size:18px;margin:0;flex:1}
+.group-head label{display:flex;gap:6px;align-items:center;font-size:13px}
+.group-head input{flex:none;min-width:0;accent-color:#126452}
+.group-body{padding:0 16px 16px}
+.group-body p{color:#385569;margin:10px 0}
+#group th{position:static}
+#group td:nth-child(n){width:33.33%}
+#group .gain{background:#e4f4eb}
+#groupRows .steps a{display:inline-block;font-weight:600}
+#groupRows .steps span{overflow-wrap:anywhere}
+#empty{text-align:center;padding:25px}
+footer{margin-top:15px;color:#39576a}
+@media(max-width:1100px){
+  thead{display:none}
+  table,tbody{display:block;background:transparent}
+  tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 16px;margin:0 0 14px;background:white;padding:16px;border-radius:12px}
+  tr td:nth-child(n){width:auto;padding:0;border:none;overflow-wrap:anywhere}
+  td::before{content:attr(data-label);display:block;font-size:12px;color:#4c6575;margin-bottom:2px}
+}
+@media(max-width:720px){
+  main{padding-top:12px}
+  tr{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  td:first-child,.steps{grid-column:1/-1}
+  header{padding:16px}
+  #overview{gap:4px 14px}
+  #overview b{font-size:20px}
+  input,select{max-width:100%;flex:auto}
+  nav button{flex:1}
+  .filters input{flex-basis:100%}
+  .group-head{padding:10px 12px;gap:8px}
+  .group-head h2{font-size:16px}
+  .group-head label{order:3;flex-basis:100%}
+  .group-body{padding-inline:9px}
+  #groupRows tr{grid-template-columns:1fr;padding:12px}
+  #groupRows .gain{border-radius:8px;padding:8px}
+}
+@media(max-width:1100px){
+  #group td:nth-child(n){width:auto}
+}
+@media print{
+  nav,.filters,#status,footer,summary{display:none}
+  body,main,header,table,tr{background:white;color:black;font-size:10pt;padding:0}
+  h1{font-size:15pt}
+  header p,#overview b,a{color:black}
+  th{position:static}
+  tr{break-inside:avoid}
+}
+</style>
+<main>
+<header>
+  <h1>2.6 速猪 · 单卡防守总表</h1>
+  <p>速猪在下方。时间从对手第一手起算，点击格从左下角 (0, 0) 起算。两项数值按原席 / 换边排列。</p>
+  <div id="overview" aria-live="polite"></div>
+  <p>三项达标指两席都零塔损、清场时有至少半血的参防部队，且清场后反打命中。反打按不接猪、对手不再补牌计算。</p>
+</header>
+<nav aria-label="选择数据">
+  <button data-scope="all" aria-pressed="true">逐卡示范</button>
+  <button data-scope="1" aria-pressed="false">验收精选</button>
+</nav>
+<p id="scopeNote"></p>
+<div class="filters">
+  <input type="search" id="search" aria-label="搜索敌牌、解牌或种子" placeholder="搜敌牌、解牌或种子，如 皇家巨人 火枪手">
+  <select id="form" aria-label="形态">
+    <option value="">全部形态</option><option value="base">普通</option><option value="ev1">觉醒</option><option value="hero">精英</option>
+  </select>
+  <select id="filter" aria-label="复盘重点">
+    <option value="">全部结果</option>
+    <option value="complete">三项达标</option><option value="zero">两席零塔损</option>
+    <option value="leak">仍有塔损</option><option value="wait">留费不出牌</option>
+    <option value="late">延时会多掉血</option><option value="robust">接猪遇拦截仍增伤</option>
+    <option value="miss">留出起手有漏防</option>
+    <option value="improved">留出起手扩搜能减伤</option>
+  </select>
+  <select id="order" aria-label="排列">
+    <option value="">按复盘顺序</option><option value="low">留出零损最少优先</option>
+    <option value="loss">塔损最高优先</option><option value="cost">用费最少优先</option>
+  </select>
+  <button id="reset">重置筛选</button>
+</div>
+<div id="status"><b id="count" role="status"></b><span>点卡名看回放。若本机服务已关闭，双击项目下的「速猪单卡复盘.cmd」。</span></div>
+<table aria-label="按敌方卡牌查看解法">
+  <thead><tr><th>对手与起手</th><th>速猪出牌顺序</th><th>塔损与反打</th><th>清场时参防部队</th><th>时机与对照</th><th>全部留出起手</th></tr></thead>
+  <tbody id="lines"></tbody>
+</table>
+<div id="empty" hidden>没有符合条件的记录，试试重置筛选。</div>
+<footer>表内数据可离线阅读，回放由本机 RoyaleSim 推演。双方 16 级，未启用主动技能。末列可展开每种形态的全部 10 组留出起手，点击「最高塔损」可查看其中损失最大的一局。镜像、克隆和圣水收集器保留前置出牌。</footer>
+</main>
+<dialog id="group" aria-labelledby="groupTitle">
+  <div class="group-head">
+    <h2 id="groupTitle"></h2>
+    <label><input id="improvedOnly" type="checkbox">只看扩搜减伤</label>
+    <button id="closeGroup">关闭</button>
+  </div>
+  <div class="group-body">
+    <p id="groupInfo"></p>
+    <p>两项数值依次为原席、换边。每行固定手牌、牌序、圣水与敌方落点。模型最多推演 8 套。扩搜只复查有塔损的局，先比较两席较高塔损，再比总和。绿色底纹标示减伤，扩搜不计入验收。</p>
+    <table aria-label="同形态留出起手">
+      <thead><tr><th>进攻与手牌</th><th>模型验收</th><th>同一起手扩搜</th></tr></thead>
+      <tbody id="groupRows"></tbody>
+    </table>
+  </div>
+</dialog>
+<script type="application/json" id="data"><!--DATA--></script>
+<script type="application/json" id="games"><!--GAMES--></script>
+<script>
+const rows=JSON.parse(document.getElementById('data').textContent)
+const el=id=>document.getElementById(id)
+const games=JSON.parse(el('games').textContent)
+const groupFor=r=>games[r.key+':'+r.form]
+const featured=['royal-giant','balloon','hog-rider','goblin-barrel','giant','mega-knight','pekka','goblin-drill']
+const priority=r=>featured.includes(r.key)?featured.indexOf(r.key):featured.length
+rows.sort((a,b)=>priority(a)-priority(b))
+const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const link=(url,text,cls='')=>'<a class="'+cls+'" target="hog26Replay" href="'+esc(url)+'">'+esc(text)+'</a>'
+const pair=v=>v.map(esc).join(' / ')
+const loss=r=>Math.max(...r.loss)
+const cell=(i,html,cls='')=>'<td class="'+cls+'" data-label="'+labels[i]+'">'+html+'</td>'
+const labels=Array.from(document.querySelectorAll('main th'),e=>e.textContent)
+let scope='all'
+const filters={
+  complete:r=>r.complete,zero:r=>!loss(r),leak:r=>loss(r),wait:r=>!r.cost,
+  late:r=>r.lateUrl,robust:r=>r.robust,miss:r=>r.held.zero<10,
+  improved:r=>groupFor(r).some(g=>g.improved)
+}
+const sorts={low:(a,b)=>a.held.zero-b.held.zero,loss:(a,b)=>loss(b)-loss(a),cost:(a,b)=>a.cost-b.cost}
+function timing(r){
+  let result=''
+  if(r.lateUrl)result=link(r.lateUrl,'晚 '+(r.delay.first/20).toFixed(2)+' 秒多掉血','risk')+'<small>最高塔损 '+r.delay.worst+'</small>'
+  else if(r.delay)result='<span>'+(r.delay.invalid===10?'无可执行延时':'半秒内可执行的延时均未多掉血')+'</span>'
+  if(r.delay?.invalid)result+='<small>'+r.delay.invalid+' 个延时无法执行</small>'
+  if(r.revised)result+=link(r.url+'&method=previous','对照原示范')
+  if(r.robust)result+=link(r.url+'&method=blockhog','拦截后接猪仍增伤')
+  return result+link(r.url+'&method='+(r.source?'standard':'control'),r.source?'同手牌常规模型':'同手牌固定搜索')
+}
+function guards(r){
+  return '<details><summary>清场明细</summary>'+r.guards.map((g,i)=>'<p>'+(i?'换边':'原席')+' '+r.clear[i]+' 秒，余 '+r.balance[i]+' 费<br>'+(g.map(esc).join('<br>')||'无参防残兵')+'</p>').join('')+'</details>'
+}
+function line(r,url,caption){
+  return link(url,caption)+' · '+r.cost+' 费'+r.defence.map(m=>'<span>'+esc(m)+'</span>').join('')+
+    '<strong class="'+(loss(r)?'risk':'good')+'">塔损 '+pair(r.loss)+'</strong>'+
+    '<span>残兵 '+pair(r.hp)+' 血</span><span>反打 '+pair(r.counter)+'</span>'+guards(r)
+}
+function gameRow(g){
+  const params=new URLSearchParams({seed:g.seed,seat:g.seat,from:scope})
+  const url=replay+'?'+params
+  const delta=g.improved?g.loss.map((original,i)=>{
+    const change=g.wider.loss[i]-original
+    const text=change===0?'塔损不变':(change>0?'多掉 ':'少掉 ')+Math.abs(change)+' 点'
+    return '<small class="'+(change>0?'risk':'good')+'">'+(i?'换边':'原席')+text+'</small>'
+  }).join(''):''
+  const alt=g.wider?line(g.wider,url+'&method=wider','扩搜 '+g.wider.count+' 套'):
+    '<small>'+(loss(g)?'暂无补搜记录':'两席零损，未扩搜')+'</small>'
+  return '<tr data-seed="'+g.seed+'"><td data-label="进攻与手牌"><b>'+g.attack.map(esc).join('<br>')+'</b>'+
+    '<span>'+g.mana+' 费 · '+g.hand.map(esc).join('、')+'</span><small>下一张 '+esc(g.draw)+' · '+g.seed+'</small></td>'+
+    '<td class="steps" data-label="模型验收">'+line(g,url,'模型回放')+'</td>'+
+    '<td class="steps'+(g.improved?' gain':'')+'" data-label="同一起手扩搜">'+delta+alt+'</td></tr>'
+}
+let replay,currentGroup
+function showGames(){
+  const selected=groupFor(currentGroup).filter(g=>!el('improvedOnly').checked||g.improved)
+  el('groupRows').innerHTML=selected.map(gameRow).join('')
+  el('group').scrollTop=0
+}
+el('lines').onclick=event=>{
+  const btn=event.target.closest('.open-games')
+  if(!btn)return
+  const seed=Number(btn.closest('tr').dataset.seed)
+  currentGroup=rows.find(r=>r.scope===scope&&r.seed===seed)
+  const group=groupFor(currentGroup)
+  const improved=group.filter(g=>g.improved)
+  replay=currentGroup.url.split('?')[0]
+  el('groupTitle').textContent=currentGroup.title+' · 留出 '+group.length+' 组'
+  el('groupInfo').textContent='两席零损 '+currentGroup.held.zero+' 组，三项达标 '+currentGroup.held.complete+
+    ' 组。扩搜能减伤 '+improved.length+' 组，其中 '+improved.filter(g=>!loss(g.wider)).length+' 组恢复两席零损。'
+  el('improvedOnly').disabled=!improved.length
+  el('improvedOnly').checked=false
+  showGames()
+  el('group').showModal()
+}
+el('improvedOnly').onchange=showGames
+el('closeGroup').onclick=()=>el('group').close()
+function row(r){
+  const source=r.source?(r.source==='train'?'训练起手':'留出起手'):'留出验收'
+  return '<tr data-seed="'+r.seed+'">'+
+    cell(0,link(r.url,r.title,'name')+'<small>'+source+' · '+r.seed+'</small><span>'+r.mana+' 费 · '+r.hand.map(esc).join('、')+'</span><small>下一张 '+esc(r.draw)+'</small>')+
+    cell(1,'<small>敌方 '+r.attack.map(esc).join('<br>')+'</small><b>防守 '+r.cost+' 费</b>'+r.defence.map(m=>'<span>'+esc(m)+'</span>').join(''),'steps')+
+    cell(2,'<strong class="'+(loss(r)?'risk':'good')+'">塔损 '+pair(r.loss)+'</strong><span>反打 '+pair(r.counter)+'</span><small>不出牌塔损 '+pair(r.wait)+'</small>'+link(r.url+'&seat=1','换边回放'))+
+    cell(3,'<b>'+pair(r.hp)+' 血</b><span>至少半血 '+pair(r.healthy)+' 个</span>'+(r.complete?'<small class="good">三项达标</small>':'')+
+      guards(r))+
+    cell(4,timing(r))+
+    cell(5,'<b>零损 '+r.held.zero+' / 10</b><span>三项达标 '+r.held.complete+' / 10</span>'+(r.worstUrl?link(r.worstUrl+'&from='+r.scope,'最高塔损 '+r.worstLoss,'risk'):'<small>全部零损</small>')+
+      '<button class="open-games" aria-haspopup="dialog">展开 10 组</button>')+'</tr>'
+}
+function render(){
+  const query=el('search').value.toLowerCase().trim().split(/\s+/)
+  const form=el('form').value,match=filters[el('filter').value],sort=sorts[el('order').value]
+  const group=rows.filter(r=>r.scope===scope)
+  const selected=group.filter(r=>{
+    if((form&&r.form!==form)||(match&&!match(r)))return false
+    const text=[r.title,r.key,r.seed,...r.defence,...groupFor(r).map(g=>g.seed)].join(' ').toLowerCase().replace('皇家巨人','皇家巨人 黄家驹')
+    return query.every(q=>text.includes(q))
+  })
+  if(sort)selected.sort(sort)
+  const totals=[[group.length,'种形态'],[group.filter(r=>!loss(r)).length,'两席零损'],[group.filter(r=>r.complete).length,'三项达标'],[group.filter(loss).length,'仍有塔损']]
+  el('overview').innerHTML=totals.map(v=>'<span><b>'+v[0]+'</b>'+v[1]+'</span>').join('')
+  el('count').textContent='显示 '+selected.length+' / '+group.length+' 局'
+  el('lines').innerHTML=selected.map(row).join('')
+  el('empty').hidden=!!selected.length
+}
+function changeScope(next){
+  scope=next
+  for(const btn of document.querySelectorAll('nav button'))btn.setAttribute('aria-pressed',String(btn.dataset.scope===scope))
+  el('scopeNote').textContent=scope==='all'?'每种形态先从 60 组训练起手和 10 组留出起手中选一局，再在该起手补搜。优先降低两席塔损，再看残兵、反打和用费。':'每种形态仅从 10 组留出起手中选一局，使用模型当时的出牌，每次最多推演 8 套。'
+  el('filter').querySelector('[value=late]').disabled=scope!=='all'
+  if(scope!=='all'&&el('filter').value==='late')el('filter').value=''
+  render()
+}
+for(const btn of document.querySelectorAll('nav button'))btn.onclick=()=>changeScope(btn.dataset.scope)
+for(const id of ['search','form','filter','order'])el(id).oninput=render
+el('reset').onclick=()=>{for(const id of ['search','form','filter','order'])el(id).value='';render()}
+changeScope('all')
+</script>
+</html>

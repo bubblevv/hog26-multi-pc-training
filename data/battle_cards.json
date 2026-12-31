@@ -1,0 +1,3069 @@
+{
+  "schema": 1,
+  "region": "international",
+  "china_sync": "unverified",
+  "level": 11,
+  "as_of": "2026-12-28",
+  "balance_date": "2026-12-16",
+  "sources": {
+    "numerical": {
+      "url": "https://raw.githubusercontent.com/RoyaleGym/RoyaleSim/55e3173ee015f8f2bd6b4578257149bd95a13cb5/data/derived/cards-172612006-20261207.json",
+      "sha256": "4c4cbe7886b59d55bc5d0f17aac87eaedf7c9bb937b87c2d36edd55916c54b03",
+      "content": "17.456.261210"
+    },
+    "calibration": {
+      "url": "https://raw.githubusercontent.com/RoyaleGym/RoyaleSim/55e3173ee015f8f2bd6b4578257149bd95a13cb5/data/calibration.json",
+      "sha256": "39e808f32e16138f157e6f912cd6a734e767b7cc2488a9349d4b42dd3947fee3"
+    },
+    "royaleapi": {
+      "url": "https://raw.githubusercontent.com/RoyaleAPI/cr-api-data/d5461b0a59bff33c4da2fc845b07275b66b2d6ff/docs/json/cards.json",
+      "sha256": "c23faae5a5d2397f9adf36cc2dae87e5074d13cd8afe57a1de89006629a988b5",
+      "as_of": "2023-10-18",
+      "role": "historical_ids_and_names",
+      "names_url": "https://raw.githubusercontent.com/RoyaleAPI/cr-api-data/d5461b0a59bff33c4da2fc845b07275b66b2d6ff/docs/json/cards_i18n.json",
+      "names_sha256": "eb328c08e8542cbfce0d7d692d8acfcdda8d56c1bfc7dbf8bb31dc5c98c5de8d"
+    },
+    "deck_ids": {
+      "url": "https://raw.githubusercontent.com/Gleidisonjr/royale-analytics-data/f71e78a6fa7520616dc95596e7551ed0661bacc5/data/battles/2026/12/22/battles_2026-12-22_T00.ndjson.gz",
+      "blob": "48bc8377dc8d2ab5508a1774819f940654791d7e"
+    },
+    "december": "https://supercell.com/en/games/clashroyale/blog/release-notes/december-2026-balance-changes/",
+    "october": "https://supercell.com/en/games/clashroyale/blog/release-notes/october-balance-changes-2026/",
+    "september": "https://supercell.com/en/games/clashroyale/blog/release-notes/september-balance-changes-2027/",
+    "august": "https://supercell.com/en/games/clashroyale/blog/news/final-august-balance-changes-826/",
+    "season": "https://supercell.com/en/games/clashroyale/blog/release-notes/new-season-fight-the-holiday-spirit/",
+    "news": "https://supercell.com/en/games/clashroyale/blog/"
+  },
+  "cards": {
+    "archer-queen": {
+      "id": 26000072,
+      "name_zh": "弓箭女皇",
+      "source_key": "ArcherQueen",
+      "type": "troop",
+      "rarity": "champion",
+      "cost": 5,
+      "name_en": "Archer Queen",
+      "forms": {
+        "base": {
+          "sim_id": 118,
+          "units": [
+            {"key": "ArcherQueen", "name_zh": "弓箭女皇", "role": "deploy", "count": 1, "hp": 1000, "movement": "ground", "move_tiles_s": 1.2, "sight_tiles": 5.5, "collision_tiles": 0.5, "mass": 6, "deploy_s": 1.0, "attack": {"method": "projectile", "pattern": "single", "targets": ["ground", "air", "building", "tower"], "priority": "nearest_valid", "range_tiles": 5.0, "interval_s": 1.2, "windup_s": 0.3, "damage": 232, "projectile_tiles_s": 16.0}}
+          ],
+          "ability": {"method": "self_buff", "description": "隐身并加快射击。", "cost": 1, "uses": 1, "cast_s": 0.933, "delay_s": 0.2, "duration_s": 3.5, "hit_speed_bonus_pct": 180}
+        },
+        "ev1": {
+          "sim_id": null,
+          "units": [
+            {"key": "ArcherQueen_EV1", "name_zh": "弓箭女皇", "role": "deploy", "count": 1, "hp": 1000, "movement": "ground", "move_tiles_s": 1.2, "sight_tiles": 5.5, "collision_tiles": 0.5, "mass": 6, "deploy_s": 1.0, "attack": {"method": "projectile", "pattern": "single", "targets": ["ground", "air", "building", "tower"], "priority": "nearest_valid", "range_tiles": 5.0, "interval_s": 1.2, "windup_s": 0.3, "damage": 232, "projectile_tiles_s": 16.0}},
+            {"key": "ArcherQueen_EV1_Ranger", "name_zh": "隐秘弓箭手", "role": "deploy", "count": 2, "hp": 304, "movement": "ground", "move_tiles_s": 1.2, "sight_tiles": 5.5, "collision_tiles": 0.5, "mass": 3, "deploy_s": 1.0, "attack": {"method": "projectile", "pattern": "single", "targets": ["ground", "air", "building", "tower"], "priority": "nearest_valid", "range_tiles": 5.0, "interval_s": 1.3, "windup_s": 0.4, "damage": 104, "projectile_tiles_s": 12.0}, "ability_hit_speed_bonus_pct": 0}
+          ],
+          "stagger_s": 0.1,
+          "cycles": 1,
+          "evolution": {"description": "女皇和两名隐秘弓箭手一同出场，技能使全队隐身，只有女皇获得攻速加成。", "archers": 2, "archer_hit_speed_bonus_pct": 0},
+          "ability": {"method": "squad_cloak", "description": "隐身并加快射击。", "cost": 1, "uses": 1, "cast_s": 0.933, "delay_s": 0.05, "duration_s": 3.5, "hit_speed_bonus_pct": 180}
+        }
+      }
+    },
+    "archers": {
+      "id": 26000001,
+      "name_zh": "弓箭手",
+      "source_key": "Archer",
+      "type": "troop",
+      "rarity": "common",
+      "cost": 3,
+      "name_en": "Archers",
+      "forms": {
+        "base": {
+          "sim_id": 1,
+          "units": [
+            {"key": "Archer", "name_zh": "弓箭手", "role": "deploy", "count": 2, "hp": 304, "movement": "ground", "move_tiles_s": 1.2, "sight_tiles": 5.5, "collision_tiles": 0.5, "mass": 3, "deploy_s": 1.0, "attack": {"method": "projectile", "pattern": "single", "targets": ["ground", "air", "building", "tower"], "priority": "nearest_valid", "range_tiles": 5.0, "interval_s": 0.9, "windup_s": 0.5, "damage": 112, "projectile_tiles_s": 12.0}}
+          ],
+          "stagger_s": 0.1
+        },
+        "ev1": {
+          "sim_id": 128,
+          "units": [
+            {"key": "Archer_EV1", "name_zh": "弓箭手", "role": "deploy", "count": 2, "hp": 304, "movement": "ground", "move_tiles_s": 1.2, "sight_tiles": 6.6, "collision_tiles": 0.5, "mass": 3, "deploy_s": 1.0, "attack": {"method": "projectile", "pattern": "single", "targets": ["ground", "air", "building", "tower"], "priority": "nearest_valid", "range_tiles": 6.0, "interval_s": 0.9, "windup_s": 0.5, "damage": 112, "projectile_tiles_s": 12.0}}
+          ],
+          "stagger_s": 0.1,
+          "cycles": 2,
+          "evolution": {"description": "延长射程，远距离触发强力射击。", "power_shot_from_tiles": 4.5, "power_shot_damage": 140}
+        }
+      }
+    },
+    "arrows": {
+      "id": 28000001,
+      "name_zh": "万箭齐发",
+      "source_key": "Arrows",
+      "type": "spell",
+      "rarity": "common",
+      "cost": 3,
+      "name_en": "Arrows",
+      "aliases": ["萬箭齊發"],
+      "deploy_anywhere": true,
+      "forms": {
+        "base": {
+          "sim_id": 3,
+          "units": [],
+          "notes": "三波落箭，伤害按每波计。",
+          "spell": {"method": "waves", "targets": ["ground", "air", "building", "tower"], "priority": "area", "radius_tiles": 3.5, "projectile_tiles_s": 22, "waves": 3, "interval_s": 0.2, "damage": 122, "tower_damage": 25}
+        }
+      }
+    },
+    "baby-dragon": {
+      "id": 26000015,
+      "name_zh": "飞龙宝宝",
+      "source_key": "BabyDragon",
+      "type": "troop",
+      "rarity": "epic",
+      "cost": 4,
+      "name_en": "Baby Dragon",
+      "aliases": ["飛龍寶寶"],
+      "forms": {
+        "base": {
+          "sim_id": 44,
+          "units": [
+            {"key": "BabyDragon", "name_zh": "飞龙宝宝", "role": "deploy", "count": 1, "hp": 1152, "movement": "air", "move_tiles_s": 1.8, "sight_tiles": 5.5, "collision_tiles": 0.5, "mass": 5, "deploy_s": 1.0, "attack": {"method": "projectile", "pattern": "splash", "targets": ["ground", "air", "building", "tower"], "priority": "nearest_valid", "range_tiles": 3.5, "interval_s": 1.5, "windup_s": 0.3, "damage": 168, "radius_tiles": 1.5, "projectile_tiles_s": 10.0}}
+          ]
+        },
+        "ev1": {
+          "sim_id": 137,
+          "units": [
+            {"key": "BabyDragon_EV1", "name_zh": "飞龙宝宝", "role": "deploy", "count": 1, "hp": 1152, "movement": "air", "move_tiles_s": 1.8, "sight_tiles": 5.5, "collision_tiles": 0.5, "mass": 5, "deploy_s": 1.0, "attack": {"method": "projectile", "pattern": "splash", "targets": ["ground", "air", "building", "tower"], "priority": "nearest_valid", "range_tiles": 3.5, "interval_s": 1.5, "windup_s": 0.3, "damage": 168, "radius_tiles": 1.5, "projectile_tiles_s": 10.0}}
+          ],
+          "cycles": 2,
+          "evolution": {"description": "风场改变范围内双方的移动速度。", "width_tiles": 8, "length_tiles": 9}
+        }
+      }
+    },
+    "balloon": {
+      "id": 26000006,
+      "name_zh": "气球兵",
+      "source_key": "Balloon",
+      "type": "troop",
+      "rarity": "epic",
+      "cost": 5,
+      "name_en": "Balloon",
+      "aliases": ["氣球兵"],
+      "forms": {
+        "base": {
+          "sim_id": 45,
+          "units": [
+            {"key": "Balloon", "name_zh": "气球兵", "role": "deploy", "count": 1, "hp": 1676, "movement": "air", "move_tiles_s": 1.2, "sight_tiles": 7.7, "collision_tiles": 0.5, "mass": 6, "deploy_s": 1.0, "attack": {"method": "bomb_drop", "pattern": "single", "targets": ["building", "tower"], "priority": "buildings_only", "range_tiles": 0.1, "interval_s": 2.0, "windup_s": 0.2, "damage": 640}, "death": {"damage": 240, "radius_tiles": 3.0, "delay_s": 3.0}}
+          ]
+        },
+        "hero": {
+          "sim_id": null,
+          "units": [
+            {"key": "BalloonHero", "name_zh": "气球兵", "role": "deploy", "count": 1, "hp": 1676, "movement": "air", "move_tiles_s": 1.2, "sight_tiles": 7.7, "collision_tiles": 0.5, "mass": 6, "deploy_s": 1.0, "attack": {"method": "bomb_drop", "pattern": "single", "targets": ["building", "tower"], "priority": "buildings_only", "range_tiles": 0.1, "interval_s": 2.0, "windup_s": 0.2, "damage": 640}, "death": {"damage": 240, "radius_tiles": 3.0, "delay_s": 3.0}},
+            {"key": "SkeletonTrooper", "name_zh": "骷髅伞兵", "role": "ability", "count": 1, "hp": 473, "movement": "ground", "move_tiles_s": 2.4, "sight_tiles": 5.5, "collision_tiles": 0.45, "mass": 2, "deploy_s": 0.5, "attack": {"method": "melee", "pattern": "single", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 0.8, "interval_s": 1.1, "windup_s": 0.3, "damage": 204, "tower_damage": 21}}
+          ],
+          "ability": {"method": "throw", "description": "向附近目标投放骷髅伞兵。", "cost": 2, "uses": 1, "cast_s": 0.0, "delay_s": 0.0, "radius_tiles": 6.5, "damage": 230}
+        }
+      }
+    },
+    "bandit": {
+      "id": 26000046,
+      "name_zh": "幻影刺客",
+      "source_key": "Assassin",
+      "type": "troop",
+      "rarity": "legendary",
+      "cost": 3,
+      "name_en": "Bandit",
+      "forms": {
+        "base": {
+          "sim_id": 50,
+          "units": [
+            {"key": "Assassin", "name_zh": "幻影刺客", "role": "deploy", "count": 1, "hp": 906, "movement": "ground", "move_tiles_s": 1.8, "sight_tiles": 6.0, "collision_tiles": 0.6, "mass": 3, "deploy_s": 1.0, "attack": {"method": "melee", "pattern": "single", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 0.75, "interval_s": 1.0, "windup_s": 0.4, "damage": 194}, "dash": {"min_range_tiles": 3.5, "range_tiles": 6.0, "damage": 389, "cooldown_s": 0.8}}
+          ],
+          "notes": "在冲刺距离内突袭，冲刺时短暂无敌。"
+        }
+      }
+    },
+    "barbarian-barrel": {
+      "id": 28000015,
+      "name_zh": "野蛮人滚桶",
+      "source_key": "BarbLog",
+      "type": "spell",
+      "rarity": "epic",
+      "cost": 2,
+      "name_en": "Barbarian Barrel",
+      "aliases": ["野蠻人滾桶"],
+      "forms": {
+        "base": {
+          "sim_id": 101,
+          "units": [
+            {"key": "Barbarian", "name_zh": "野蛮人", "role": "spell", "count": 1, "hp": 716, "movement": "ground", "move_tiles_s": 1.2, "sight_tiles": 5.5, "collision_tiles": 0.5, "mass": 4, "deploy_s": 1.0, "attack": {"method": "melee", "pattern": "single", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 0.7, "interval_s": 1.4, "windup_s": 0.4, "damage": 192}}
+          ],
+          "notes": "沿地面滚动，滚动结束后放出野蛮人。",
+          "spell": {"method": "roll_summon", "targets": ["ground", "building", "tower"], "priority": "path", "travel_tiles": 4.5, "width_tiles": 2.6, "projectile_tiles_s": 4, "damage": 215}
+        },
+        "hero": {
+          "sim_id": 174,
+          "units": [
+            {"key": "BarbLogBarbarianHero", "name_zh": "野蛮人", "role": "spell", "count": 1, "hp": 716, "movement": "ground", "move_tiles_s": 1.2, "sight_tiles": 5.5, "collision_tiles": 0.5, "mass": 4, "deploy_s": 1.0, "attack": {"method": "melee", "pattern": "single", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 0.7, "interval_s": 1.4, "windup_s": 0.4, "damage": 192}}
+          ],
+          "notes": "沿地面滚动，滚动结束后放出野蛮人。",
+          "spell": {"method": "roll_summon", "targets": ["ground", "building", "tower"], "priority": "path", "travel_tiles": 4.5, "width_tiles": 2.6, "projectile_tiles_s": 4, "damage": 215},
+          "ability": {"method": "reroll", "description": "恢复部分已损生命，再次滚动。", "cost": 1, "uses": 1, "cast_s": 0.95, "delay_s": 0.05, "travel_tiles": 3, "heal_missing_pct": 50}
+        }
+      }
+    },
+    "barbarian-hut": {
+      "id": 27000005,
+      "name_zh": "野蛮人小屋",
+      "source_key": "BarbarianHut",
+      "type": "building",
+      "rarity": "rare",
+      "cost": 6,
+      "name_en": "Barbarian Hut",
+      "aliases": ["野蠻人小屋"],
+      "forms": {
+        "base": {
+          "sim_id": 94,
+          "units": [
+            {"key": "BarbarianHut", "name_zh": "野蛮人小屋", "role": "deploy", "count": 1, "hp": 1164, "movement": "fixed", "move_tiles_s": 0, "collision_tiles": 1.0, "deploy_s": 1.0, "lifetime_s": 30.0, "attack": null},
+            {"key": "Barbarian", "name_zh": "野蛮人", "role": "spawn", "count": 3, "hp": 716, "movement": "ground", "move_tiles_s": 1.2, "sight_tiles": 5.5, "collision_tiles": 0.5, "mass": 4, "deploy_s": 1.0, "attack": {"method": "melee", "pattern": "single", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 0.7, "interval_s": 1.4, "windup_s": 0.4, "damage": 192}, "spawn_interval_s": 15, "stagger_s": 0.5},
+            {"key": "Barbarian", "name_zh": "野蛮人", "role": "death", "count": 1, "hp": 716, "movement": "ground", "move_tiles_s": 1.2, "sight_tiles": 5.5, "collision_tiles": 0.5, "mass": 4, "deploy_s": 1.0, "attack": {"method": "melee", "pattern": "single", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 0.7, "interval_s": 1.4, "windup_s": 0.4, "damage": 192}}
+          ],
+          "notes": "分批释放野蛮人，损毁时额外释放一名。"
+        }
+      }
+    },
+    "barbarian-king": {
+      "id": 26000108,
+      "name_zh": "野蛮人之王",
+      "source_key": "BarbarianKing",
+      "type": "troop",
+      "rarity": "champion",
+      "cost": 7,
+      "name_en": "Barbarian King",
+      "forms": {
+        "base": {
+          "sim_id": null,
+          "units": [
+            {"key": "BarbarianKing", "name_zh": "野蛮人之王", "role": "deploy", "count": 1, "hp": 3520, "movement": "ground", "move_tiles_s": 1.2, "sight_tiles": 5.5, "collision_tiles": 0.75, "mass": 18, "deploy_s": 1.0, "knockback_immune": true, "attack": {"method": "melee", "pattern": "single", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 1.6, "interval_s": 1.4, "damage": 419}, "rage": {"enemy_plays": 4, "move_speed_bonus_pct": 30, "hit_speed_bonus_pct": 30}}
+          ],
+          "notes": "普攻只打地面，对手出四张牌后进入狂暴。技能聚拢敌军并范围斩击。",
+          "ability": {"method": "arc_pull", "description": "将附近敌军聚拢后造成范围伤害。", "cost": 3, "uses": 1, "cast_s": 1.2, "delay_s": 0.3, "radius_tiles": 5.5, "slash_radius_tiles": 2, "damage": 563, "tower_damage": 419, "targets": ["ground", "air", "building", "tower"]}
+        }
+      }
+    },
+    "barbarians": {
+      "id": 26000008,
+      "name_zh": "野蛮人",
+      "source_key": "Barbarians",
+      "type": "troop",
+      "rarity": "common",
+      "cost": 5,
+      "name_en": "Barbarians",
+      "aliases": ["野蠻人"],
+      "forms": {
+        "base": {
+          "sim_id": 8,
+          "units": [
+            {"key": "Barbarian", "name_zh": "野蛮人", "role": "deploy", "count": 5, "hp": 716, "movement": "ground", "move_tiles_s": 1.2, "sight_tiles": 5.5, "collision_tiles": 0.5, "mass": 4, "deploy_s": 1.0, "attack": {"method": "melee", "pattern": "single", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 0.7, "interval_s": 1.4, "windup_s": 0.4, "damage": 192}}
+          ],
+          "stagger_s": 0.1
+        },
+        "ev1": {
+          "sim_id": 155,
+          "units": [
+            {"key": "Barbarian_EV1", "name_zh": "野蛮人", "role": "deploy", "count": 5, "hp": 716, "movement": "ground", "move_tiles_s": 1.2, "sight_tiles": 5.5, "collision_tiles": 0.5, "mass": 4, "deploy_s": 1.0, "attack": {"method": "melee", "pattern": "single", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 0.7, "interval_s": 1.4, "windup_s": 0.4, "damage": 192}}
+          ],
+          "stagger_s": 0.1,
+          "cycles": 1,
+          "evolution": {"description": "命中后进入狂暴状态。", "rage_s": 5}
+        }
+      }
+    },
+    "bats": {
+      "id": 26000049,
+      "name_zh": "蝙蝠",
+      "source_key": "Bats",
+      "type": "troop",
+      "rarity": "common",
+      "cost": 2,
+      "name_en": "Bats",
+      "forms": {
+        "base": {
+          "sim_id": 78,
+          "units": [
+            {"key": "Bat", "name_zh": "蝙蝠", "role": "deploy", "count": 5, "hp": 81, "movement": "air", "move_tiles_s": 2.4, "sight_tiles": 5.5, "collision_tiles": 0.5, "mass": 1, "deploy_s": 1.0, "attack": {"method": "melee", "pattern": "single", "targets": ["ground", "air", "building", "tower"], "priority": "nearest_valid", "range_tiles": 1.2, "interval_s": 1.2, "windup_s": 0.6, "damage": 81}}
+          ],
+          "stagger_s": 0.1
+        },
+        "ev1": {
+          "sim_id": 126,
+          "units": [
+            {"key": "Bat_EV1", "name_zh": "蝙蝠", "role": "deploy", "count": 5, "hp": 122, "movement": "air", "move_tiles_s": 2.4, "sight_tiles": 5.5, "collision_tiles": 0.5, "mass": 1, "deploy_s": 1.0, "attack": {"method": "melee", "pattern": "single", "targets": ["ground", "air", "building", "tower"], "priority": "nearest_valid", "range_tiles": 1.2, "interval_s": 1.2, "windup_s": 0.6, "damage": 81}}
+          ],
+          "stagger_s": 0.1,
+          "cycles": 2,
+          "evolution": {"description": "命中后吸取生命，可超过初始生命上限。"}
+        }
+      }
+    },
+    "battle-healer": {
+      "id": 26000068,
+      "name_zh": "战斗天使",
+      "source_key": "BattleHealer",
+      "type": "troop",
+      "rarity": "rare",
+      "cost": 4,
+      "name_en": "Battle Healer",
+      "aliases": ["戰爭天使"],
+      "forms": {
+        "base": {
+          "sim_id": 49,
+          "units": [
+            {"key": "BattleHealer", "name_zh": "战斗天使", "role": "deploy", "count": 1, "hp": 1920, "movement": "ground", "move_tiles_s": 1.2, "sight_tiles": 5.5, "collision_tiles": 0.5, "mass": 6, "deploy_s": 1.0, "hovering": true, "attack": {"method": "melee", "pattern": "single", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 1.6, "interval_s": 2.0, "windup_s": 0.4, "damage": 268}, "heal": {"radius_tiles": 3, "self": false, "targets": ["ally_ground", "ally_air"]}}
+          ],
+          "notes": "击中时治疗附近友方部队，不治疗自身。"
+        }
+      }
+    },
+    "battle-ram": {
+      "id": 26000036,
+      "name_zh": "野蛮人攻城槌",
+      "source_key": "BattleRam",
+      "type": "troop",
+      "rarity": "rare",
+      "cost": 4,
+      "name_en": "Battle Ram",
+      "aliases": ["野蠻人攻城槌"],
+      "forms": {
+        "base": {
+          "sim_id": 81,
+          "units": [
+            {"key": "BattleRam", "name_zh": "野蛮人攻城槌", "role": "deploy", "count": 1, "hp": 967, "movement": "ground", "move_tiles_s": 1.2, "sight_tiles": 6.5, "collision_tiles": 0.75, "mass": 6, "deploy_s": 1.0, "attack": {"method": "impact", "pattern": "single", "targets": ["building", "tower"], "priority": "buildings_only", "range_tiles": 0.5, "windup_s": 0.05, "damage": 286, "single_use": true, "interval_s": null}, "charge": {"distance_tiles": 3.0, "speed_pct": 200, "damage": 573}},
+            {"key": "Barbarian", "name_zh": "野蛮人", "role": "death", "count": 2, "hp": 716, "movement": "ground", "move_tiles_s": 1.2, "sight_tiles": 5.5, "collision_tiles": 0.5, "mass": 4, "deploy_s": 1.0, "attack": {"method": "melee", "pattern": "single", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 0.7, "interval_s": 1.4, "windup_s": 0.4, "damage": 192}}
+          ],
+          "notes": "冲锋撞击建筑，破裂后出现两名野蛮人。"
+        },
+        "ev1": {
+          "sim_id": 161,
+          "units": [
+            {"key": "BattleRam_EV1", "name_zh": "野蛮人攻城槌", "role": "deploy", "count": 1, "hp": 967, "movement": "ground", "move_tiles_s": 1.2, "sight_tiles": 6.5, "collision_tiles": 0.75, "mass": 6, "deploy_s": 1.0, "attack": {"method": "impact", "pattern": "single", "targets": ["building", "tower"], "priority": "buildings_only", "range_tiles": 0.5, "interval_s": 0.4, "windup_s": 0.05, "damage": 286}, "charge": {"distance_tiles": 3.0, "speed_pct": 200, "damage": 573}},
+            {"key": "Barbarian_EV1", "name_zh": "觉醒野蛮人", "role": "death", "count": 2, "hp": 716, "movement": "ground", "move_tiles_s": 1.2, "sight_tiles": 5.5, "collision_tiles": 0.5, "mass": 4, "deploy_s": 1.0, "attack": {"method": "melee", "pattern": "single", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 0.7, "interval_s": 1.4, "windup_s": 0.4, "damage": 192}}
+          ],
+          "notes": "冲锋撞击建筑，破裂后出现两名野蛮人。",
+          "cycles": 2,
+          "evolution": {"description": "冲锋时推开沿途敌兵，首次撞击后反弹再冲，破裂后释放觉醒野蛮人。", "first_charge_damage": 573, "next_charge_damage": 286, "pushback_tiles": 2}
+        }
+      }
+    },
+    "berserker": {
+      "id": 26000102,
+      "name_zh": "狂战士",
+      "source_key": "Berserker",
+      "type": "troop",
+      "rarity": "common",
+      "cost": 2,
+      "name_en": "Berserker",
+      "forms": {
+        "base": {
+          "sim_id": 51,
+          "units": [
+            {"key": "Berserker", "name_zh": "狂战士", "role": "deploy", "count": 1, "hp": 896, "movement": "ground", "move_tiles_s": 1.8, "sight_tiles": 5.5, "collision_tiles": 0.45, "mass": 2, "deploy_s": 1.0, "attack": {"method": "melee", "pattern": "single", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 0.8, "interval_s": 0.6, "windup_s": 0.2, "damage": 102}}
+          ]
+        },
+        "hero": {
+          "sim_id": null,
+          "units": [
+            {"key": "BerserkerHero", "name_zh": "狂战士", "role": "deploy", "count": 1, "hp": 896, "movement": "ground", "move_tiles_s": 1.8, "sight_tiles": 5.5, "collision_tiles": 0.45, "mass": 2, "deploy_s": 1.0, "attack": {"method": "melee", "pattern": "single", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 0.8, "interval_s": 0.6, "windup_s": 0.2, "damage": 102}}
+          ],
+          "ability": {"method": "action_group", "description": "短时变身，大幅加快攻击并免于被击败。", "cost": 3, "uses": 1, "cast_s": 1.45, "delay_s": 0.1, "duration_s": 3.5}
+        }
+      }
+    },
+    "bomb-tower": {
+      "id": 27000004,
+      "name_zh": "炸弹塔",
+      "source_key": "BombTower",
+      "type": "building",
+      "rarity": "rare",
+      "cost": 4,
+      "name_en": "Bomb Tower",
+      "aliases": ["炸彈塔"],
+      "forms": {
+        "base": {
+          "sim_id": 27,
+          "units": [
+            {"key": "BombTower", "name_zh": "炸弹塔", "role": "deploy", "count": 1, "hp": 1356, "movement": "fixed", "move_tiles_s": 0, "sight_tiles": 6.0, "collision_tiles": 0.6, "deploy_s": 1.0, "lifetime_s": 30.0, "attack": {"method": "projectile", "pattern": "splash", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 6.0, "interval_s": 1.8, "windup_s": 0.5, "damage": 222, "radius_tiles": 1.5, "projectile_tiles_s": 10.0}, "death": {"damage": 222, "radius_tiles": 3.0, "delay_s": 3.0}}
+          ]
+        }
+      }
+    },
+    "bomber": {
+      "id": 26000013,
+      "name_zh": "炸弹兵",
+      "source_key": "Bomber",
+      "type": "troop",
+      "rarity": "common",
+      "cost": 2,
+      "name_en": "Bomber",
+      "aliases": ["炸彈兵"],
+      "forms": {
+        "base": {
+          "sim_id": 9,
+          "units": [
+            {"key": "Bomber", "name_zh": "炸弹兵", "role": "deploy", "count": 1, "hp": 304, "movement": "ground", "move_tiles_s": 1.2, "sight_tiles": 5.5, "collision_tiles": 0.5, "mass": 4, "deploy_s": 1.0, "attack": {"method": "projectile", "pattern": "splash", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 4.5, "interval_s": 1.8, "windup_s": 0.2, "damage": 212, "radius_tiles": 1.5, "projectile_tiles_s": 8.0}}
+          ]
+        },
+        "ev1": {
+          "sim_id": 127,
+          "units": [
+            {"key": "Bomber_EV1", "name_zh": "炸弹兵", "role": "deploy", "count": 1, "hp": 304, "movement": "ground", "move_tiles_s": 1.2, "sight_tiles": 5.5, "collision_tiles": 0.5, "mass": 4, "deploy_s": 1.0, "attack": {"method": "projectile", "pattern": "splash", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 4.5, "interval_s": 1.8, "windup_s": 0.2, "damage": 212, "radius_tiles": 1.5, "projectile_tiles_s": 8.0}}
+          ],
+          "cycles": 2,
+          "evolution": {"description": "炸弹可继续向前弹跳。", "bounces": 2, "bounce_tiles": 3}
+        }
+      }
+    },
+    "boss-bandit": {
+      "id": 26000103,
+      "name_zh": "幻影刺客首领",
+      "source_key": "BossBandit",
+      "type": "troop",
+      "rarity": "champion",
+      "cost": 6,
+      "name_en": "Boss Bandit",
+      "forms": {
+        "base": {
+          "sim_id": 122,
+          "units": [
+            {"key": "BossBandit", "name_zh": "幻影刺客首领", "role": "deploy", "count": 1, "hp": 2624, "movement": "ground", "move_tiles_s": 1.8, "sight_tiles": 6.0, "collision_tiles": 0.6, "mass": 4, "deploy_s": 1.0, "attack": {"method": "melee", "pattern": "single", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 0.8, "interval_s": 1.1, "windup_s": 0.4, "damage": 245}, "dash": {"min_range_tiles": 3.5, "range_tiles": 6.0, "damage": 491, "cooldown_s": 0.8}}
+          ],
+          "ability": {"method": "warp_back", "description": "隐身向后瞬移，可再次突袭。", "cost": 1, "uses": 2, "cast_s": 0.933, "delay_s": 0.2, "cooldown_s": 3.0, "distance_tiles": 6, "invisible_s": 1}
+        }
+      }
+    },
+    "bowler": {
+      "id": 26000034,
+      "name_zh": "巨石投手",
+      "source_key": "Bowler",
+      "type": "troop",
+      "rarity": "epic",
+      "cost": 5,
+      "name_en": "Bowler",
+      "forms": {
+        "base": {
+          "sim_id": 22,
+          "units": [
+            {"key": "Bowler", "name_zh": "巨石投手", "role": "deploy", "count": 1, "hp": 2081, "movement": "ground", "move_tiles_s": 1.2, "sight_tiles": 5.5, "collision_tiles": 0.75, "mass": 18, "deploy_s": 1.0, "knockback_immune": true, "attack": {"method": "projectile", "pattern": "piercing", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 4.0, "interval_s": 2.5, "windup_s": 0.5, "damage": 289, "radius_tiles": 1.8, "projectile_tiles_s": 3.4, "travel_tiles": 7.0, "pushback_tiles": 1.0}}
+          ],
+          "notes": "巨石沿地面贯穿多个目标并击退。"
+        },
+        "hero": {
+          "sim_id": null,
+          "units": [
+            {"key": "BowlerHero", "name_zh": "巨石投手", "role": "deploy", "count": 1, "hp": 2081, "movement": "ground", "move_tiles_s": 1.2, "sight_tiles": 5.5, "collision_tiles": 0.75, "mass": 18, "deploy_s": 1.0, "knockback_immune": true, "attack": {"method": "projectile", "pattern": "piercing", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 4.0, "interval_s": 2.5, "windup_s": 0.5, "damage": 289, "radius_tiles": 1.8, "projectile_tiles_s": 3.4, "travel_tiles": 7.0, "pushback_tiles": 1.0}},
+            {"key": "BowlerHero_Siege", "name_zh": "攻城形态", "role": "ability", "count": 1, "hp": 2081, "movement": "fixed", "move_tiles_s": 0, "sight_tiles": 11.5, "collision_tiles": 0.75, "mass": 18, "deploy_s": 1.0, "knockback_immune": true, "attack": {"method": "projectile", "pattern": "splash", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 11.5, "interval_s": 1.923, "damage": 366, "tower_damage": 183, "radius_tiles": 2.0, "projectile_tiles_s": 8.0}}
+          ],
+          "notes": "巨石沿地面贯穿多个目标并击退。",
+          "ability": {"method": "siege", "description": "停下移动，改用超远程范围投石。", "cost": 2, "uses": 1, "cast_s": 2.5, "delay_s": 0.2, "damage": 366, "tower_damage": 183, "range_tiles": 11.5, "radius_tiles": 2}
+        }
+      }
+    },
+    "cannon": {
+      "id": 27000000,
+      "name_zh": "加农炮",
+      "source_key": "Cannon",
+      "type": "building",
+      "rarity": "common",
+      "cost": 3,
+      "name_en": "Cannon",
+      "aliases": ["加農炮"],
+      "forms": {
+        "base": {
+          "sim_id": 25,
+          "units": [
+            {"key": "Cannon", "name_zh": "加农炮", "role": "deploy", "count": 1, "hp": 824, "movement": "fixed", "move_tiles_s": 0, "sight_tiles": 5.5, "collision_tiles": 0.6, "deploy_s": 1.0, "lifetime_s": 30.0, "attack": {"method": "projectile", "pattern": "single", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 5.5, "interval_s": 1.0, "windup_s": 0.9, "damage": 202, "projectile_tiles_s": 20.0}}
+          ],
+          "notes": "固定地面火力，无法攻击空军。"
+        },
+        "ev1": {
+          "sim_id": 129,
+          "units": [
+            {"key": "Cannon_EV1", "name_zh": "加农炮", "role": "deploy", "count": 1, "hp": 824, "movement": "fixed", "move_tiles_s": 0, "sight_tiles": 5.5, "collision_tiles": 0.6, "deploy_s": 1.0, "lifetime_s": 30.0, "attack": {"method": "projectile", "pattern": "single", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 5.5, "interval_s": 1.0, "windup_s": 0.9, "damage": 202, "projectile_tiles_s": 20.0}}
+          ],
+          "notes": "固定地面火力，无法攻击空军。",
+          "cycles": 2,
+          "evolution": {"description": "部署后在九处落下弹幕，可伤及空军。", "delay_s": 0.75, "impacts": 9, "radius_tiles": 2, "damage": 261, "pushback_tiles": 1}
+        }
+      }
+    },
+    "cannon-cart": {
+      "id": 26000054,
+      "name_zh": "加农炮战车",
+      "source_key": "MovingCannon",
+      "type": "troop",
+      "rarity": "epic",
+      "cost": 5,
+      "name_en": "Cannon Cart",
+      "aliases": ["加農炮戰車"],
+      "forms": {
+        "base": {
+          "sim_id": 69,
+          "units": [
+            {"key": "MovingCannon", "name_zh": "加农炮战车", "role": "deploy", "count": 1, "hp": 1809, "movement": "ground", "move_tiles_s": 1.2, "sight_tiles": 6.0, "collision_tiles": 0.5, "mass": 6, "deploy_s": 1.0, "knockback_immune": true, "attack": {"method": "projectile", "pattern": "single", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 5.5, "interval_s": 0.9, "windup_s": 0.5, "damage": 202, "projectile_tiles_s": 20.0}, "transform_hp_pct": 50},
+            {"key": "BrokenCannon", "name_zh": "固定炮台", "role": "transform", "count": 1, "hp": 1809, "movement": "fixed", "move_tiles_s": 0, "sight_tiles": 5.5, "collision_tiles": 0.5, "mass": 3, "deploy_s": 1.0, "lifetime_s": 30.0, "knockback_immune": true, "attack": {"method": "projectile", "pattern": "single", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 5.5, "interval_s": 0.9, "windup_s": 0.5, "damage": 202, "projectile_tiles_s": 20.0}}
+          ],
+          "notes": "生命降至一半时失去车轮，切换为固定建筑。"
+        }
+      }
+    },
+    "clone": {
+      "id": 28000013,
+      "name_zh": "克隆法术",
+      "source_key": "Clone",
+      "type": "spell",
+      "rarity": "epic",
+      "cost": 3,
+      "name_en": "Clone",
+      "aliases": ["複製法術"],
+      "deploy_anywhere": true,
+      "forms": {
+        "base": {
+          "sim_id": 114,
+          "units": [],
+          "notes": "复制范围内己方部队，攻击继承原单位。",
+          "spell": {"method": "clone", "targets": ["ally_ground", "ally_air"], "priority": "area", "radius_tiles": 3, "clone_hp": 1}
+        }
+      }
+    },
+    "dark-prince": {
+      "id": 26000027,
+      "name_zh": "黑暗王子",
+      "source_key": "DarkPrince",
+      "type": "troop",
+      "rarity": "epic",
+      "cost": 4,
+      "name_en": "Dark Prince",
+      "forms": {
+        "base": {
+          "sim_id": 46,
+          "units": [
+            {"key": "DarkPrince", "name_zh": "黑暗王子", "role": "deploy", "count": 1, "hp": 1200, "shield_hp": 240, "movement": "ground", "move_tiles_s": 1.2, "sight_tiles": 5.5, "collision_tiles": 0.6, "mass": 6, "deploy_s": 1.0, "jumps_river": true, "knockback_immune": true, "attack": {"method": "melee", "pattern": "splash", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 1.2, "interval_s": 1.4, "windup_s": 0.4, "damage": 266, "radius_tiles": 1.1}, "charge": {"distance_tiles": 3.0, "speed_pct": 200, "damage": 532}}
+          ]
+        },
+        "hero": {
+          "sim_id": null,
+          "units": [
+            {"key": "DarkPrinceHero", "name_zh": "黑暗王子", "role": "deploy", "count": 1, "hp": 1200, "shield_hp": 240, "movement": "ground", "move_tiles_s": 1.2, "sight_tiles": 5.5, "collision_tiles": 0.6, "mass": 6, "deploy_s": 1.0, "jumps_river": true, "knockback_immune": true, "attack": {"method": "melee", "pattern": "splash", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 1.2, "interval_s": 1.4, "windup_s": 0.4, "damage": 266, "radius_tiles": 1.1}, "charge": {"distance_tiles": 3.0, "speed_pct": 200, "damage": 532}},
+            {"key": "DarkPrinceHero_Walking", "name_zh": "步行骑士", "role": "ability", "count": 1, "hp": 1200, "movement": "ground", "move_tiles_s": 1.2, "sight_tiles": 5.5, "collision_tiles": 0.6, "mass": 6, "deploy_s": 0.5, "knockback_immune": true, "attack": {"method": "melee", "pattern": "splash", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 1.2, "interval_s": 1.4, "windup_s": 0.5, "damage": 266, "radius_tiles": 1.1}},
+            {"key": "DarkPrinceHero_Mount", "name_zh": "坐骑", "role": "ability", "count": 1, "hp": 1356, "movement": "ground", "move_tiles_s": 1.2, "sight_tiles": 7.5, "collision_tiles": 0.6, "mass": 15, "deploy_s": 1.0, "jumps_river": true, "attack": {"method": "melee", "pattern": "single", "targets": ["building", "tower"], "priority": "buildings_only", "range_tiles": 0.8, "interval_s": 1.6, "windup_s": 0.4, "damage": 179}, "charge": {"distance_tiles": 2.5, "speed_pct": 200, "damage": 358}}
+          ],
+          "ability": {"method": "dismount", "description": "人马分离，骑士与坐骑分别作战。", "cost": 3, "uses": 1, "cast_s": 2.0, "delay_s": 0.05}
+        }
+      }
+    },
+    "dart-goblin": {
+      "id": 26000040,
+      "name_zh": "吹箭哥布林",
+      "source_key": "BlowdartGoblin",
+      "type": "troop",
+      "rarity": "rare",
+      "cost": 3,
+      "name_en": "Dart Goblin",
+      "forms": {
+        "base": {
+          "sim_id": 20,
+          "units": [
+            {"key": "BlowdartGoblin", "name_zh": "吹箭哥布林", "role": "deploy", "count": 1, "hp": 261, "movement": "ground", "move_tiles_s": 2.4, "sight_tiles": 7.0, "collision_tiles": 0.5, "mass": 3, "deploy_s": 1.0, "attack": {"method": "projectile", "pattern": "single", "targets": ["ground", "air", "building", "tower"], "priority": "nearest_valid", "range_tiles": 6.5, "interval_s": 0.8, "windup_s": 0.35, "damage": 143, "projectile_tiles_s": 16.0}}
+          ]
+        },
+        "ev1": {
+          "sim_id": 131,
+          "units": [
+            {"key": "BlowdartGoblin_EV1", "name_zh": "吹箭哥布林", "role": "deploy", "count": 1, "hp": 261, "movement": "ground", "move_tiles_s": 2.4, "sight_tiles": 7.0, "collision_tiles": 0.5, "mass": 3, "deploy_s": 1.0, "attack": {"method": "projectile", "pattern": "single", "targets": ["ground", "air", "building", "tower"], "priority": "nearest_valid", "range_tiles": 6.5, "interval_s": 0.8, "windup_s": 0.35, "damage": 143, "projectile_tiles_s": 16.0}}
+          ],
+          "cycles": 2,
+          "evolution": {"description": "命中附加可叠加的范围毒伤。", "radius_tiles": 1.5, "interval_s": 1}
+        }
+      }
+    },
+    "earthquake": {
+      "id": 28000014,
+      "name_zh": "地震法术",
+      "source_key": "Earthquake",
+      "type": "spell",
+      "rarity": "rare",
+      "cost": 3,
+      "name_en": "Earthquake",
+      "aliases": ["地震法術"],
+      "deploy_anywhere": true,
+      "forms": {
+        "base": {
+          "sim_id": 103,
+          "units": [],
+          "notes": "持续攻击地面，对建筑和皇冠塔有独立伤害。",
+          "spell": {"method": "earthquake", "targets": ["ground", "building", "tower"], "priority": "area", "radius_tiles": 3.5, "duration_s": 3, "interval_s": 1, "damage": 81, "building_damage": 286, "tower_damage": 48, "move_slow_pct": 50}
+        }
+      }
+    },
+    "electro-dragon": {
+      "id": 26000063,
+      "name_zh": "雷电飞龙",
+      "source_key": "ElectroDragon",
+      "type": "troop",
+      "rarity": "epic",
+      "cost": 5,
+      "name_en": "Electro Dragon",
+      "aliases": ["雷電飛龍"],
+      "forms": {
+        "base": {
+          "sim_id": 57,
+          "units": [
+            {"key": "ElectroDragon", "name_zh": "雷电飞龙", "role": "deploy", "count": 1, "hp": 1049, "movement": "air", "move_tiles_s": 1.2, "sight_tiles": 5.5, "collision_tiles": 0.6, "mass": 7, "deploy_s": 1.0, "attack": {"method": "projectile", "pattern": "chain", "targets": ["ground", "air", "building", "tower"], "priority": "nearest_valid", "range_tiles": 3.5, "interval_s": 2.1, "windup_s": 0.5, "damage": 192, "projectile_tiles_s": 40.0, "max_targets": 3, "chain_tiles": 4, "stun_s": 0.5}}
+          ],
+          "notes": "电链依次弹射，命中附带眩晕。"
+        },
+        "ev1": {
+          "sim_id": 151,
+          "units": [
+            {"key": "electro_dragon_ev1", "name_zh": "雷电飞龙", "role": "deploy", "count": 1, "hp": 1049, "movement": "air", "move_tiles_s": 1.2, "sight_tiles": 5.5, "collision_tiles": 0.6, "mass": 7, "deploy_s": 1.0, "attack": {"method": "projectile", "pattern": "chain", "targets": ["ground", "air", "building", "tower"], "priority": "nearest_valid", "range_tiles": 3.5, "interval_s": 2.1, "windup_s": 0.5, "damage": 192, "projectile_tiles_s": 40.0, "chain_tiles": 4, "stun_s": 0.5, "full_damage_hits": 3, "subsequent_damage": 64}}
+          ],
+          "notes": "电链依次弹射，命中附带眩晕。",
+          "cycles": 1,
+          "evolution": {"description": "连锁可以继续弹跳，后续电击减伤。", "chain_tiles": 4, "full_damage_hits": 3, "subsequent_damage": 64}
+        }
+      }
+    },
+    "electro-giant": {
+      "id": 26000085,
+      "name_zh": "雷电巨人",
+      "source_key": "ElectroGiant",
+      "type": "troop",
+      "rarity": "epic",
+      "cost": 7,
+      "name_en": "Electro Giant",
+      "aliases": ["閃電巨人"],
+      "forms": {
+        "base": {
+          "sim_id": 84,
+          "units": [
+            {"key": "ElectroGiant", "name_zh": "雷电巨人", "role": "deploy", "count": 1, "hp": 3952, "movement": "ground", "move_tiles_s": 0.9, "sight_tiles": 7.5, "collision_tiles": 0.75, "mass": 18, "deploy_s": 1.0, "knockback_immune": true, "attack": {"method": "melee", "pattern": "single", "targets": ["building", "tower"], "priority": "buildings_only", "range_tiles": 1.2, "interval_s": 1.8, "windup_s": 1.0, "damage": 184}, "retaliation": {"radius_tiles": 2, "damage": 192, "tower_damage": 97, "targets": ["ground", "air", "building", "tower"], "stun_s": 0.5}}
+          ],
+          "notes": "本体只打建筑，近处攻击者会遭电击反伤。"
+        },
+        "ev1": {
+          "sim_id": null,
+          "units": [
+            {"key": "ElectroGiant_EV1", "name_zh": "雷电巨人", "role": "deploy", "count": 1, "hp": 3952, "movement": "ground", "move_tiles_s": 0.9, "sight_tiles": 7.5, "collision_tiles": 0.75, "mass": 18, "deploy_s": 1.0, "knockback_immune": true, "attack": {"method": "melee", "pattern": "single", "targets": ["building", "tower"], "priority": "buildings_only", "range_tiles": 1.2, "interval_s": 1.8, "windup_s": 1.0, "damage": 184}, "retaliation": {"radius_tiles": 2, "damage": 192, "tower_damage": 97, "targets": ["ground", "air", "building", "tower"], "stun_s": 0.5}}
+          ],
+          "notes": "本体只打建筑，近处攻击者会遭电击反伤。",
+          "cycles": 1,
+          "evolution": {"description": "周期性扩散电脉冲，缩小并降低范围内敌兵等级。", "interval_s": 6}
+        }
+      }
+    },
+    "electro-spirit": {
+      "id": 26000084,
+      "name_zh": "雷电精灵",
+      "source_key": "ElectroSpirit",
+      "type": "troop",
+      "rarity": "common",
+      "cost": 1,
+      "name_en": "Electro Spirit",
+      "aliases": ["閃電精靈"],
+      "forms": {
+        "base": {
+          "sim_id": 75,
+          "units": [
+            {"key": "ElectroSpirit", "name_zh": "雷电精灵", "role": "deploy", "count": 1, "hp": 215, "movement": "ground", "move_tiles_s": 2.4, "sight_tiles": 5.5, "collision_tiles": 0.4, "mass": 1, "deploy_s": 1.0, "attack": {"method": "jump", "pattern": "chain", "targets": ["ground", "air", "building", "tower"], "priority": "nearest_valid", "range_tiles": 2.5, "windup_s": 0.2, "damage": 99, "projectile_tiles_s": 20.0, "single_use": true, "interval_s": null, "max_targets": 9, "chain_tiles": 3, "stun_s": 0.5}}
+          ]
+        }
+      }
+    },
+    "electro-wizard": {
+      "id": 26000042,
+      "name_zh": "闪电法师",
+      "source_key": "ElectroWizard",
+      "type": "troop",
+      "rarity": "legendary",
+      "cost": 4,
+      "name_en": "Electro Wizard",
+      "aliases": ["閃電法師"],
+      "forms": {
+        "base": {
+          "sim_id": 35,
+          "units": [
+            {"key": "ElectroWizard", "name_zh": "闪电法师", "role": "deploy", "count": 1, "hp": 714, "movement": "ground", "move_tiles_s": 1.8, "sight_tiles": 5.5, "collision_tiles": 0.5, "mass": 5, "deploy_s": 1.0, "attack": {"method": "electric", "pattern": "multi", "targets": ["ground", "air", "building", "tower"], "priority": "nearest_valid", "range_tiles": 5.0, "interval_s": 1.8, "windup_s": 0.6, "damage": 117, "max_targets": 2, "bolts": 2, "stun_s": 0.5}, "deploy_effect": {"damage": 192, "radius_tiles": 3.0, "targets": ["ground", "air", "building", "tower"], "duration_s": 0.5}}
+          ],
+          "notes": "每次两道电击可分配给两个目标，伤害按单道计。"
+        },
+        "hero": {
+          "sim_id": null,
+          "units": [
+            {"key": "ElectroWizardHero", "name_zh": "闪电法师", "role": "deploy", "count": 1, "hp": 714, "movement": "ground", "move_tiles_s": 1.8, "sight_tiles": 5.5, "collision_tiles": 0.5, "mass": 5, "deploy_s": 1.0, "attack": {"method": "electric", "pattern": "multi", "targets": ["ground", "air", "building", "tower"], "priority": "nearest_valid", "range_tiles": 5.0, "interval_s": 1.8, "windup_s": 0.6, "damage": 117, "max_targets": 2, "bolts": 2, "stun_s": 0.5}, "deploy_effect": {"damage": 192, "radius_tiles": 3.0, "targets": ["ground", "air", "building", "tower"], "duration_s": 0.5}},
+            {"key": "ElectroWizardHero_Surge", "name_zh": "技能形态", "role": "ability", "count": 1, "hp": 714, "movement": "ground", "move_tiles_s": 1.8, "sight_tiles": 5.5, "collision_tiles": 0.5, "mass": 5, "deploy_s": 1.0, "attack": {"method": "electric", "pattern": "multi", "targets": ["ground", "air", "building", "tower"], "priority": "nearest_valid", "range_tiles": 5.0, "interval_s": 0.5, "damage": 128, "max_targets": 2, "bolts": 2, "stun_s": 0.6}}
+          ],
+          "notes": "每次两道电击可分配给两个目标，伤害按单道计。",
+          "ability": {"method": "surge", "description": "短时高速电击，持续控制两个目标。", "cost": 2, "uses": 1, "cast_s": 0.45, "delay_s": 0.25, "duration_s": 3, "stun_s": 0.6, "max_targets": 2}
+        }
+      }
+    },
+    "elite-barbarians": {
+      "id": 26000043,
+      "name_zh": "野蛮人精锐",
+      "source_key": "AngryBarbarians",
+      "type": "troop",
+      "rarity": "common",
+      "cost": 6,
+      "name_en": "Elite Barbarians",
+      "aliases": ["精銳野蠻人"],
+      "forms": {
+        "base": {
+          "sim_id": 17,
+          "units": [
+            {"key": "AngryBarbarian", "name_zh": "野蛮人精锐", "role": "deploy", "count": 2, "hp": 1341, "movement": "ground", "move_tiles_s": 1.8, "sight_tiles": 6.0, "collision_tiles": 0.5, "mass": 4, "deploy_s": 1.0, "attack": {"method": "melee", "pattern": "single", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 1.2, "interval_s": 1.4, "windup_s": 0.5, "damage": 384}}
+          ],
+          "stagger_s": 0.1
+        },
+        "ev1": {
+          "sim_id": null,
+          "units": [
+            {"key": "AngryBarbarian_EV1", "name_zh": "野蛮人精锐", "role": "deploy", "count": 2, "hp": 1341, "movement": "ground", "move_tiles_s": 1.8, "sight_tiles": 6.0, "collision_tiles": 0.5, "mass": 4, "deploy_s": 1.0, "attack": {"method": "melee", "pattern": "single", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 1.2, "interval_s": 1.4, "windup_s": 0.55, "damage": 384}, "secondary_attack": {"method": "projectile", "pattern": "single", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "min_range_tiles": 3, "range_tiles": 4.5, "interval_s": 5, "damage": 192, "projectile_tiles_s": 12}}
+          ],
+          "stagger_s": 0.1,
+          "cycles": 1,
+          "evolution": {"description": "远处投矛并留下狂暴区域，近身改用近战。", "min_range_tiles": 3, "range_tiles": 4.5, "sight_tiles": 6, "damage": 192, "projectile_tiles_s": 12, "cooldown_s": 5, "rage_s": 2}
+        }
+      }
+    },
+    "elixir-collector": {
+      "id": 27000007,
+      "name_zh": "圣水收集器",
+      "source_key": "Elixir Collector",
+      "type": "building",
+      "rarity": "rare",
+      "cost": 6,
+      "name_en": "Elixir Collector",
+      "aliases": ["聖水收集器"],
+      "omit_from_starting_hand": true,
+      "forms": {
+        "base": {
+          "sim_id": 99,
+          "units": [
+            {"key": "ElixirCollector", "name_zh": "圣水收集器", "role": "deploy", "count": 1, "hp": 1070, "movement": "fixed", "move_tiles_s": 0, "collision_tiles": 1.0, "deploy_s": 1.0, "lifetime_s": 110.0, "attack": null, "produce_interval_s": 15, "elixir_per_tick": 1, "elixir_on_death": 1}
+          ],
+          "notes": "只产圣水，摧毁时额外返还一费。"
+        }
+      }
+    },
+    "elixir-golem": {
+      "id": 26000067,
+      "name_zh": "圣水戈仑",
+      "source_key": "ElixirGolem",
+      "type": "troop",
+      "rarity": "rare",
+      "cost": 3,
+      "name_en": "Elixir Golem",
+      "aliases": ["聖水戈侖"],
+      "forms": {
+        "base": {
+          "sim_id": 90,
+          "units": [
+            {"key": "ElixirGolem1", "name_zh": "圣水戈仑", "role": "deploy", "count": 1, "hp": 1569, "movement": "ground", "move_tiles_s": 0.9, "sight_tiles": 7.5, "collision_tiles": 0.6, "mass": 15, "deploy_s": 1.0, "knockback_immune": true, "attack": {"method": "melee", "pattern": "single", "targets": ["building", "tower"], "priority": "buildings_only", "range_tiles": 0.8, "interval_s": 1.1, "windup_s": 0.8, "damage": 253}, "opponent_elixir_on_death": 1},
+            {"key": "ElixirGolem2", "name_zh": "小圣水戈仑", "role": "death", "count": 2, "hp": 762, "movement": "ground", "move_tiles_s": 1.2, "sight_tiles": 7.5, "collision_tiles": 0.5, "mass": 10, "deploy_s": 1.0, "attack": {"method": "melee", "pattern": "single", "targets": ["building", "tower"], "priority": "buildings_only", "range_tiles": 0.8, "interval_s": 1.1, "windup_s": 0.8, "damage": 128}, "opponent_elixir_on_death": 0.5},
+            {"key": "ElixirGolem4", "name_zh": "圣水泡泡", "role": "split", "count": 2, "hp": 360, "movement": "ground", "move_tiles_s": 1.8, "sight_tiles": 7.5, "collision_tiles": 0.4, "mass": 5, "deploy_s": 1.0, "attack": {"method": "melee", "pattern": "single", "targets": ["building", "tower"], "priority": "buildings_only", "range_tiles": 0.8, "interval_s": 1.1, "windup_s": 0.8, "damage": 64}, "opponent_elixir_on_death": 0.5}
+          ],
+          "notes": "每次分裂成两个小体，数量按每个母体计算，死亡返费给对手。"
+        }
+      }
+    },
+    "executioner": {
+      "id": 26000045,
+      "name_zh": "飞斧屠夫",
+      "source_key": "AxeMan",
+      "type": "troop",
+      "rarity": "epic",
+      "cost": 5,
+      "name_en": "Executioner",
+      "aliases": ["飛斧屠夫"],
+      "forms": {
+        "base": {
+          "sim_id": 36,
+          "units": [
+            {"key": "AxeMan", "name_zh": "飞斧屠夫", "role": "deploy", "count": 1, "hp": 1280, "movement": "ground", "move_tiles_s": 1.2, "sight_tiles": 5.5, "collision_tiles": 0.6, "mass": 4, "deploy_s": 1.0, "attack": {"method": "projectile", "pattern": "returning", "targets": ["ground", "air", "building", "tower"], "priority": "nearest_valid", "range_tiles": 4.5, "interval_s": 2.4, "windup_s": 0.5, "damage": 186, "radius_tiles": 1.0, "projectile_tiles_s": 11.0, "travel_tiles": 7.0, "reload_s": 0.9, "return_s": 1.5, "passes": 2}}
+          ],
+          "notes": "飞斧去程和回程分别命中，单次伤害按一程记录。"
+        },
+        "ev1": {
+          "sim_id": 157,
+          "units": [
+            {"key": "AxeMan_EV1", "name_zh": "飞斧屠夫", "role": "deploy", "count": 1, "hp": 1280, "movement": "ground", "move_tiles_s": 1.2, "sight_tiles": 5.5, "collision_tiles": 0.6, "mass": 4, "deploy_s": 1.0, "attack": {"method": "projectile", "pattern": "returning", "targets": ["ground", "air", "building", "tower"], "priority": "nearest_valid", "range_tiles": 4.5, "interval_s": 2.4, "windup_s": 0.5, "damage": 186, "radius_tiles": 1.0, "projectile_tiles_s": 11.0, "travel_tiles": 7.0, "reload_s": 0.9, "return_s": 1.5, "passes": 2}}
+          ],
+          "notes": "飞斧去程和回程分别命中，单次伤害按一程记录。",
+          "cycles": 1,
+          "evolution": {"description": "飞斧近距离命中增伤并击退。", "close_range_tiles": 2.5, "damage": 240, "pushback_tiles": 1}
+        }
+      }
+    },
+    "fire-spirit": {
+      "id": 26000031,
+      "name_zh": "烈焰精灵",
+      "source_key": "FireSpirits",
+      "type": "troop",
+      "rarity": "common",
+      "cost": 1,
+      "name_en": "Fire Spirit",
+      "aliases": ["烈焰精靈"],
+      "forms": {
+        "base": {
+          "sim_id": 73,
+          "units": [
+            {"key": "FireSpirits", "name_zh": "烈焰精灵", "role": "deploy", "count": 1, "hp": 215, "movement": "ground", "move_tiles_s": 2.4, "sight_tiles": 5.5, "collision_tiles": 0.4, "mass": 1, "deploy_s": 1.0, "attack": {"method": "jump", "pattern": "splash", "targets": ["ground", "air", "building", "tower"], "priority": "nearest_valid", "range_tiles": 2.5, "windup_s": 0.2, "damage": 215, "radius_tiles": 2.3, "projectile_tiles_s": 8.0, "single_use": true, "interval_s": null}}
+          ],
+          "stagger_s": 0.1
+        }
+      }
+    },
+    "fireball": {
+      "id": 28000000,
+      "name_zh": "火球",
+      "source_key": "Fireball",
+      "type": "spell",
+      "rarity": "rare",
+      "cost": 4,
+      "name_en": "Fireball",
+      "deploy_anywhere": true,
+      "forms": {
+        "base": {
+          "sim_id": 7,
+          "units": [],
+          "notes": "落点范围伤害和击退，命中时间受飞行距离影响。",
+          "spell": {"method": "blast", "targets": ["ground", "air", "building", "tower"], "priority": "area", "radius_tiles": 2.5, "projectile_tiles_s": 12, "damage": 688, "tower_damage": 159, "pushback_tiles": 1}
+        }
+      }
+    },
+    "firecracker": {
+      "id": 26000064,
+      "name_zh": "烟花炮手",
+      "source_key": "Firecracker",
+      "type": "troop",
+      "rarity": "common",
+      "cost": 3,
+      "name_en": "Firecracker",
+      "aliases": ["煙火射手"],
+      "forms": {
+        "base": {
+          "sim_id": 64,
+          "units": [
+            {"key": "Firecracker", "name_zh": "烟花炮手", "role": "deploy", "count": 1, "hp": 304, "movement": "ground", "move_tiles_s": 1.8, "sight_tiles": 8.0, "collision_tiles": 0.5, "mass": 6, "deploy_s": 1.0, "attack": {"method": "projectile", "pattern": "split", "targets": ["ground", "air", "building", "tower"], "priority": "nearest_valid", "range_tiles": 6.0, "interval_s": 3.0, "windup_s": 0.65, "damage": 64, "projectile_tiles_s": 10.0, "projectiles": 5, "fragment_tiles_s": 11, "fragment_range_tiles": 5, "radius_tiles": 0.4, "recoil_tiles": 1}}
+          ],
+          "notes": "火箭命中分成五枚散弹，伤害按单枚计，开火后后撤。"
+        },
+        "ev1": {
+          "sim_id": 130,
+          "units": [
+            {"key": "Firecracker_EV1", "name_zh": "烟花炮手", "role": "deploy", "count": 1, "hp": 304, "movement": "ground", "move_tiles_s": 1.8, "sight_tiles": 8.0, "collision_tiles": 0.5, "mass": 6, "deploy_s": 1.0, "attack": {"method": "projectile", "pattern": "split", "targets": ["ground", "air", "building", "tower"], "priority": "nearest_valid", "range_tiles": 6.0, "interval_s": 3.0, "windup_s": 0.65, "damage": 64, "projectile_tiles_s": 10.0, "projectiles": 5, "fragment_tiles_s": 11, "fragment_range_tiles": 5, "radius_tiles": 0.4, "recoil_tiles": 1}}
+          ],
+          "notes": "火箭命中分成五枚散弹，伤害按单枚计，开火后后撤。",
+          "cycles": 2,
+          "evolution": {"description": "主爆炸和散弹在地面留下持续伤害区域。"}
+        }
+      }
+    },
+    "fisherman": {
+      "id": 26000061,
+      "name_zh": "渔夫",
+      "source_key": "Fisherman",
+      "type": "troop",
+      "rarity": "legendary",
+      "cost": 3,
+      "name_en": "Fisherman",
+      "aliases": ["漁大師"],
+      "forms": {
+        "base": {
+          "sim_id": 53,
+          "units": [
+            {"key": "Fisherman", "name_zh": "渔夫", "role": "deploy", "count": 1, "hp": 870, "movement": "ground", "move_tiles_s": 1.2, "sight_tiles": 7.5, "collision_tiles": 0.5, "mass": 10, "deploy_s": 1.0, "attack": {"method": "melee", "pattern": "single", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 1.2, "interval_s": 1.1, "windup_s": 0.1, "damage": 194}, "hook": {"min_range_tiles": 3.5, "range_tiles": 7, "targets": ["ground", "building", "tower"], "projectile_tiles_s": 16}}
+          ],
+          "notes": "远距离用钩，近身普攻。遇建筑会将自身拉过去。"
+        }
+      }
+    },
+    "flying-machine": {
+      "id": 26000057,
+      "name_zh": "飞行器",
+      "source_key": "DartBarrell",
+      "type": "troop",
+      "rarity": "rare",
+      "cost": 4,
+      "name_en": "Flying Machine",
+      "aliases": ["飛行器"],
+      "forms": {
+        "base": {
+          "sim_id": 67,
+          "units": [
+            {"key": "DartBarrell", "name_zh": "飞行器", "role": "deploy", "count": 1, "hp": 614, "movement": "air", "move_tiles_s": 1.8, "sight_tiles": 6.0, "collision_tiles": 0.5, "mass": 3, "deploy_s": 1.0, "attack": {"method": "projectile", "pattern": "single", "targets": ["ground", "air", "building", "tower"], "priority": "nearest_valid", "range_tiles": 6.0, "interval_s": 1.1, "windup_s": 0.5, "damage": 179, "projectile_tiles_s": 16.0}}
+          ]
+        }
+      }
+    },
+    "freeze": {
+      "id": 28000005,
+      "name_zh": "冰冻法术",
+      "source_key": "Freeze",
+      "type": "spell",
+      "rarity": "epic",
+      "cost": 4,
+      "name_en": "Freeze",
+      "aliases": ["冰凍法術"],
+      "deploy_anywhere": true,
+      "forms": {
+        "base": {
+          "sim_id": 107,
+          "units": [],
+          "spell": {"method": "freeze", "targets": ["ground", "air", "building", "tower"], "priority": "area", "radius_tiles": 3, "damage": 148, "tower_damage": 38, "duration_s": 3.5}
+        }
+      }
+    },
+    "furnace": {
+      "id": 27000010,
+      "name_zh": "烈焰熔炉",
+      "source_key": "FirespiritHut",
+      "type": "troop",
+      "rarity": "rare",
+      "cost": 4,
+      "name_en": "Furnace",
+      "aliases": ["烈焰熔爐"],
+      "forms": {
+        "base": {
+          "sim_id": 70,
+          "units": [
+            {"key": "Furnace_rework", "name_zh": "烈焰熔炉", "role": "deploy", "count": 1, "hp": 727, "movement": "ground", "move_tiles_s": 1.2, "sight_tiles": 6.0, "collision_tiles": 0.6, "mass": 6, "deploy_s": 1.0, "attack": {"method": "projectile", "pattern": "single", "targets": ["ground", "air", "building", "tower"], "priority": "nearest_valid", "range_tiles": 5.5, "interval_s": 1.7, "windup_s": 0.5, "damage": 179, "projectile_tiles_s": 12.0}},
+            {"key": "FireSpirits", "name_zh": "烈焰精灵", "role": "spawn", "count": 1, "hp": 215, "movement": "ground", "move_tiles_s": 2.4, "sight_tiles": 5.5, "collision_tiles": 0.4, "mass": 1, "deploy_s": 0.5, "attack": {"method": "jump", "pattern": "splash", "targets": ["ground", "air", "building", "tower"], "priority": "nearest_valid", "range_tiles": 2.5, "windup_s": 0.2, "damage": 215, "radius_tiles": 2.3, "projectile_tiles_s": 8.0, "single_use": true, "interval_s": null}, "spawn_interval_s": 6}
+          ],
+          "notes": "移动远程部队，周期性产生烈焰精灵。"
+        },
+        "ev1": {
+          "sim_id": 138,
+          "units": [
+            {"key": "Furnace_EV1", "name_zh": "烈焰熔炉", "role": "deploy", "count": 1, "hp": 727, "movement": "ground", "move_tiles_s": 1.2, "sight_tiles": 6.0, "collision_tiles": 0.6, "mass": 6, "deploy_s": 1.0, "attack": {"method": "projectile", "pattern": "single", "targets": ["ground", "air", "building", "tower"], "priority": "nearest_valid", "range_tiles": 5.5, "interval_s": 1.7, "windup_s": 0.5, "damage": 179, "projectile_tiles_s": 12.0}},
+            {"key": "FireSpirits", "name_zh": "烈焰精灵", "role": "spawn", "count": 1, "hp": 215, "movement": "ground", "move_tiles_s": 2.4, "sight_tiles": 5.5, "collision_tiles": 0.4, "mass": 1, "deploy_s": 0.5, "attack": {"method": "jump", "pattern": "splash", "targets": ["ground", "air", "building", "tower"], "priority": "nearest_valid", "range_tiles": 2.5, "windup_s": 0.2, "damage": 215, "radius_tiles": 2.3, "projectile_tiles_s": 8.0, "single_use": true, "interval_s": null}, "spawn_interval_s": 6}
+          ],
+          "notes": "移动远程部队，周期性产生烈焰精灵。",
+          "cycles": 2,
+          "evolution": {"description": "攻击时加快烈焰精灵的生成。", "passive_spawn_s": 6}
+        }
+      }
+    },
+    "giant": {
+      "id": 26000003,
+      "name_zh": "巨人",
+      "source_key": "Giant",
+      "type": "troop",
+      "rarity": "rare",
+      "cost": 5,
+      "name_en": "Giant",
+      "forms": {
+        "base": {
+          "sim_id": 2,
+          "units": [
+            {"key": "Giant", "name_zh": "巨人", "role": "deploy", "count": 1, "hp": 3968, "movement": "ground", "move_tiles_s": 0.9, "sight_tiles": 7.5, "collision_tiles": 0.75, "mass": 18, "deploy_s": 1.0, "knockback_immune": true, "stride_s": 0.64, "pause_s": 0.1, "attack": {"method": "melee", "pattern": "single", "targets": ["building", "tower"], "priority": "buildings_only", "range_tiles": 1.2, "interval_s": 1.5, "windup_s": 0.5, "damage": 253}}
+          ]
+        },
+        "ev1": {
+          "sim_id": null,
+          "units": [
+            {"key": "Giant_EV1", "name_zh": "巨人", "role": "deploy", "count": 1, "hp": 3968, "movement": "ground", "move_tiles_s": 0.9, "sight_tiles": 7.5, "collision_tiles": 0.75, "mass": 18, "deploy_s": 1.0, "knockback_immune": true, "attack": {"method": "melee", "pattern": "single", "targets": ["building", "tower"], "priority": "buildings_only", "range_tiles": 1.2, "interval_s": 1.5, "windup_s": 0.5, "damage": 253}}
+          ],
+          "cycles": 1,
+          "evolution": {"description": "半血后留下狂暴路径，攻击可扩大范围。", "threshold_hp_pct": 50, "interval_s": 1.5}
+        },
+        "hero": {
+          "sim_id": 169,
+          "units": [
+            {"key": "GiantHero", "name_zh": "巨人", "role": "deploy", "count": 1, "hp": 3968, "movement": "ground", "move_tiles_s": 0.9, "sight_tiles": 7.5, "collision_tiles": 0.75, "mass": 18, "deploy_s": 1.0, "knockback_immune": true, "stride_s": 0.64, "pause_s": 0.1, "attack": {"method": "melee", "pattern": "single", "targets": ["building", "tower"], "priority": "buildings_only", "range_tiles": 1.2, "interval_s": 1.5, "windup_s": 0.5, "damage": 253}}
+          ],
+          "ability": {"method": "slap", "description": "抓住近处敌人并扔向另一侧。", "cost": 2, "uses": 1, "cast_s": 0.0, "delay_s": 0.0, "radius_tiles": 2.5, "landing_damage": 135}
+        }
+      }
+    },
+    "giant-skeleton": {
+      "id": 26000020,
+      "name_zh": "骷髅巨人",
+      "source_key": "GiantSkeleton",
+      "type": "troop",
+      "rarity": "epic",
+      "cost": 6,
+      "name_en": "Giant Skeleton",
+      "aliases": ["骷髏巨人"],
+      "forms": {
+        "base": {
+          "sim_id": 39,
+          "units": [
+            {"key": "GiantSkeleton", "name_zh": "骷髅巨人", "role": "deploy", "count": 1, "hp": 3361, "movement": "ground", "move_tiles_s": 1.2, "sight_tiles": 5.5, "collision_tiles": 0.75, "mass": 18, "deploy_s": 1.0, "knockback_immune": true, "attack": {"method": "melee", "pattern": "single", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 0.8, "interval_s": 1.3, "windup_s": 0.3, "damage": 276}, "death": {"damage": 688, "radius_tiles": 3.0, "delay_s": 3.0}}
+          ]
+        }
+      }
+    },
+    "giant-snowball": {
+      "id": 28000017,
+      "name_zh": "巨型雪球",
+      "source_key": "Snowball",
+      "type": "spell",
+      "rarity": "common",
+      "cost": 2,
+      "name_en": "Giant Snowball",
+      "aliases": ["大雪球"],
+      "deploy_anywhere": true,
+      "forms": {
+        "base": {
+          "sim_id": 100,
+          "units": [],
+          "spell": {"method": "blast", "targets": ["ground", "air", "building", "tower"], "priority": "area", "radius_tiles": 2.5, "projectile_tiles_s": 16, "damage": 179, "tower_damage": 45, "pushback_tiles": 1.8, "slow_s": 3}
+        },
+        "ev1": {
+          "sim_id": 158,
+          "units": [],
+          "spell": {"method": "blast", "targets": ["ground", "air", "building", "tower"], "priority": "area", "radius_tiles": 2.5, "projectile_tiles_s": 16, "damage": 179, "tower_damage": 45, "pushback_tiles": 1.8, "slow_s": 3},
+          "cycles": 2,
+          "evolution": {"description": "卷起并带走命中的单位，沿途滚动。", "travel_tiles": 4, "roll_tiles_s": 6}
+        }
+      }
+    },
+    "goblin-barrel": {
+      "id": 28000004,
+      "name_zh": "哥布林飞桶",
+      "source_key": "GoblinBarrel",
+      "type": "spell",
+      "rarity": "epic",
+      "cost": 3,
+      "name_en": "Goblin Barrel",
+      "aliases": ["哥布林飛桶"],
+      "deploy_anywhere": true,
+      "forms": {
+        "base": {
+          "sim_id": 109,
+          "units": [
+            {"key": "BarrelGoblin", "name_zh": "飞桶哥布林", "role": "spell", "count": 3, "hp": 202, "movement": "ground", "move_tiles_s": 2.4, "sight_tiles": 5.5, "collision_tiles": 0.5, "mass": 2, "deploy_s": 1.1, "attack": {"method": "melee", "pattern": "single", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 0.5, "interval_s": 1.1, "windup_s": 0.3, "damage": 125}}
+          ],
+          "notes": "飞抵落点后释放三只近战哥布林。",
+          "spell": {"method": "summon", "targets": [], "priority": "location", "radius_tiles": 1.5, "projectile_tiles_s": 8}
+        },
+        "ev1": {
+          "sim_id": 132,
+          "units": [
+            {"key": "BarrelGoblin", "name_zh": "飞桶哥布林", "role": "spell", "count": 3, "hp": 202, "movement": "ground", "move_tiles_s": 2.4, "sight_tiles": 5.5, "collision_tiles": 0.5, "mass": 2, "deploy_s": 1.1, "attack": {"method": "melee", "pattern": "single", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 0.5, "interval_s": 1.1, "windup_s": 0.3, "damage": 125}},
+            {"key": "GoblinDummy", "name_zh": "诱饵哥布林", "role": "spell", "count": 3, "hp": 81, "movement": "ground", "move_tiles_s": 2.4, "sight_tiles": 5.5, "collision_tiles": 0.5, "mass": 2, "deploy_s": 1.0, "attack": {"method": "melee", "pattern": "single", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 0.5, "interval_s": 1.1, "windup_s": 0.3, "damage": 66}}
+          ],
+          "notes": "飞抵落点后释放三只近战哥布林。",
+          "spell": {"method": "summon", "targets": [], "priority": "location", "radius_tiles": 1.5, "projectile_tiles_s": 8},
+          "cycles": 2,
+          "evolution": {"description": "另一路同时飞出一只诱饵桶。", "decoy_damage": 66}
+        }
+      }
+    },
+    "goblin-cage": {
+      "id": 27000012,
+      "name_zh": "哥布林牢笼",
+      "source_key": "GoblinCage",
+      "type": "building",
+      "rarity": "rare",
+      "cost": 4,
+      "name_en": "Goblin Cage",
+      "aliases": ["哥布林牢籠"],
+      "forms": {
+        "base": {
+          "sim_id": 97,
+          "units": [
+            {"key": "GoblinCage", "name_zh": "哥布林牢笼", "role": "deploy", "count": 1, "hp": 780, "movement": "fixed", "move_tiles_s": 0, "collision_tiles": 1.0, "deploy_s": 1.0, "lifetime_s": 20.0, "attack": null},
+            {"key": "GoblinBrawler", "name_zh": "哥布林硬汉", "role": "death", "count": 1, "hp": 1121, "movement": "ground", "move_tiles_s": 1.8, "sight_tiles": 5.5, "collision_tiles": 0.5, "mass": 2, "deploy_s": 1.0, "attack": {"method": "melee", "pattern": "single", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 0.8, "interval_s": 1.1, "windup_s": 0.2, "damage": 337}}
+          ],
+          "notes": "破坏后释放哥布林硬汉。"
+        },
+        "ev1": {
+          "sim_id": 139,
+          "units": [
+            {"key": "GoblinCage_EV1_TEMPNAME", "name_zh": "哥布林牢笼", "role": "deploy", "count": 1, "hp": 780, "movement": "fixed", "move_tiles_s": 0, "collision_tiles": 1.0, "deploy_s": 1.0, "lifetime_s": 20.0, "attack": {"method": "capture", "pattern": "single", "targets": ["ground"], "priority": "nearest_valid", "range_tiles": 3, "interval_s": 1, "damage": 366}, "sight_tiles": 7.0},
+            {"key": "GoblinCage_EV1_GoblinBrawler", "name_zh": "哥布林硬汉", "role": "death", "count": 1, "hp": 1121, "movement": "ground", "move_tiles_s": 1.8, "sight_tiles": 5.5, "collision_tiles": 0.5, "mass": 2, "deploy_s": 1.0, "attack": {"method": "melee", "pattern": "single", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 0.8, "interval_s": 1.1, "windup_s": 0.2, "damage": 337}}
+          ],
+          "notes": "破坏后释放哥布林硬汉。",
+          "cycles": 2,
+          "evolution": {"description": "抓取附近敌方地面部队，关入笼内持续攻击。", "radius_tiles": 3, "damage": 366, "interval_s": 1, "cooldown_s": 0.3}
+        }
+      }
+    },
+    "goblin-curse": {
+      "id": 28000024,
+      "name_zh": "哥布林诅咒",
+      "source_key": "GoblinCurse",
+      "type": "spell",
+      "rarity": "epic",
+      "cost": 2,
+      "name_en": "Goblin Curse",
+      "deploy_anywhere": true,
+      "forms": {
+        "base": {
+          "sim_id": 102,
+          "units": [
+            {"key": "GoblinCurseGoblin", "name_zh": "诅咒生成的哥布林", "role": "curse", "count": 1, "hp": 202, "movement": "ground", "move_tiles_s": 2.4, "sight_tiles": 5.5, "collision_tiles": 0.5, "mass": 2, "deploy_s": 1.0, "attack": {"method": "melee", "pattern": "single", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 0.5, "interval_s": 1.1, "windup_s": 0.4, "damage": 125}}
+          ],
+          "notes": "范围持续伤害、减速，被诅咒的敌兵阵亡后生成哥布林。",
+          "spell": {"method": "curse", "targets": ["ground", "air", "building", "tower"], "priority": "area", "radius_tiles": 3, "duration_s": 6, "interval_s": 1, "damage": 35, "tower_damage": 10, "move_slow_pct": 15}
+        }
+      }
+    },
+    "goblin-demolisher": {
+      "id": 26000095,
+      "name_zh": "哥布林爆破手",
+      "source_key": "GoblinDemolisher",
+      "type": "troop",
+      "rarity": "rare",
+      "cost": 4,
+      "name_en": "Goblin Demolisher",
+      "forms": {
+        "base": {
+          "sim_id": 66,
+          "units": [
+            {"key": "GoblinDemolisher", "name_zh": "哥布林爆破手", "role": "deploy", "count": 1, "hp": 1300, "movement": "ground", "move_tiles_s": 1.2, "sight_tiles": 5.5, "collision_tiles": 0.6, "mass": 6, "deploy_s": 1.0, "attack": {"method": "projectile", "pattern": "splash", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 5.0, "interval_s": 1.1, "windup_s": 0.5, "damage": 186, "radius_tiles": 1.5, "projectile_tiles_s": 8.0}, "transform_hp_pct": 50},
+            {"key": "GoblinDemolisher_kamikaze_form", "name_zh": "爆破形态", "role": "transform", "count": 1, "hp": 1300, "movement": "ground", "move_tiles_s": 2.4, "sight_tiles": 5.5, "collision_tiles": 0.6, "mass": 6, "deploy_s": 1.0, "lifetime_s": 20.0, "attack": {"method": "impact", "pattern": "splash", "targets": ["building", "tower"], "priority": "buildings_only", "range_tiles": 0.5, "windup_s": 0.2, "damage": 404, "radius_tiles": 2.5, "single_use": true, "interval_s": null, "splash_targets": ["ground", "air", "building", "tower"]}}
+          ],
+          "notes": "半血后加速冲向建筑并自爆。"
+        }
+      }
+    },
+    "goblin-drill": {
+      "id": 27000013,
+      "name_zh": "哥布林钻机",
+      "source_key": "GoblinDrill",
+      "type": "building",
+      "rarity": "epic",
+      "cost": 4,
+      "name_en": "Goblin Drill",
+      "aliases": ["哥布林鑽地機"],
+      "deploy_anywhere": true,
+      "forms": {
+        "base": {
+          "sim_id": 98,
+          "units": [
+            {"key": "GoblinDrill", "name_zh": "哥布林钻机", "role": "deploy", "count": 1, "hp": 1313, "movement": "fixed", "move_tiles_s": 0, "collision_tiles": 0.5, "deploy_s": 1.0, "lifetime_s": 10.0, "attack": null, "deploy_effect": {"radius_tiles": 2, "damage": 84, "tower_damage": 20}},
+            {"key": "Goblin", "name_zh": "钻机哥布林", "role": "spawn", "count": 1, "hp": 202, "movement": "ground", "move_tiles_s": 2.4, "sight_tiles": 5.5, "collision_tiles": 0.5, "mass": 2, "deploy_s": 1.0, "attack": {"method": "melee", "pattern": "single", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 0.5, "interval_s": 1.1, "windup_s": 0.4, "damage": 125}, "spawn_interval_s": 3},
+            {"key": "Goblin", "name_zh": "钻机哥布林", "role": "death", "count": 2, "hp": 202, "movement": "ground", "move_tiles_s": 2.4, "sight_tiles": 5.5, "collision_tiles": 0.5, "mass": 2, "deploy_s": 0.5, "attack": {"method": "melee", "pattern": "single", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 0.5, "interval_s": 1.1, "windup_s": 0.4, "damage": 125}}
+          ],
+          "notes": "潜行至落点，出土时范围伤害，随后持续产兵。"
+        },
+        "ev1": {
+          "sim_id": 153,
+          "units": [
+            {"key": "GoblinDrill_EV1", "name_zh": "哥布林钻机", "role": "deploy", "count": 1, "hp": 1313, "movement": "fixed", "move_tiles_s": 0, "collision_tiles": 0.5, "deploy_s": 1.0, "lifetime_s": 10.0, "attack": null, "deploy_effect": {"radius_tiles": 2, "damage": 84, "tower_damage": 20}},
+            {"key": "Goblin", "name_zh": "钻机哥布林", "role": "spawn", "count": 1, "hp": 202, "movement": "ground", "move_tiles_s": 2.4, "sight_tiles": 5.5, "collision_tiles": 0.5, "mass": 2, "deploy_s": 1.0, "attack": {"method": "melee", "pattern": "single", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 0.5, "interval_s": 1.1, "windup_s": 0.4, "damage": 125}, "spawn_interval_s": 3},
+            {"key": "Goblin", "name_zh": "钻机哥布林", "role": "death", "count": 2, "hp": 202, "movement": "ground", "move_tiles_s": 2.4, "sight_tiles": 5.5, "collision_tiles": 0.5, "mass": 2, "deploy_s": 0.5, "attack": {"method": "melee", "pattern": "single", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 0.5, "interval_s": 1.1, "windup_s": 0.4, "damage": 125}}
+          ],
+          "notes": "潜行至落点，出土时范围伤害，随后持续产兵。",
+          "cycles": 2,
+          "evolution": {"description": "生命降到两个阈值时潜地换位。", "thresholds_pct": [66, 33], "hide_s": 1}
+        }
+      }
+    },
+    "goblin-gang": {
+      "id": 26000041,
+      "name_zh": "哥布林团伙",
+      "source_key": "GoblinGang",
+      "type": "troop",
+      "rarity": "common",
+      "cost": 3,
+      "name_en": "Goblin Gang",
+      "aliases": ["哥布林大隊"],
+      "forms": {
+        "base": {
+          "sim_id": 112,
+          "units": [
+            {"key": "Goblin_Stab", "name_zh": "近战哥布林", "role": "deploy", "count": 3, "hp": 202, "movement": "ground", "move_tiles_s": 2.4, "sight_tiles": 5.5, "collision_tiles": 0.5, "mass": 2, "deploy_s": 1.0, "attack": {"method": "melee", "pattern": "single", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 0.5, "interval_s": 1.1, "windup_s": 0.6, "damage": 125}},
+            {"key": "SpearGoblin", "name_zh": "投矛手", "role": "deploy", "count": 3, "hp": 133, "movement": "ground", "move_tiles_s": 2.4, "sight_tiles": 5.5, "collision_tiles": 0.5, "mass": 1, "deploy_s": 1.0, "attack": {"method": "projectile", "pattern": "single", "targets": ["ground", "air", "building", "tower"], "priority": "nearest_valid", "range_tiles": 5.0, "interval_s": 1.6, "windup_s": 0.5, "damage": 81, "projectile_tiles_s": 10.0}}
+          ],
+          "stagger_s": 0.1,
+          "notes": "近战哥布林和投矛手分别索敌。"
+        }
+      }
+    },
+    "goblin-giant": {
+      "id": 26000060,
+      "name_zh": "哥布林巨人",
+      "source_key": "GoblinGiant",
+      "type": "troop",
+      "rarity": "epic",
+      "cost": 6,
+      "name_en": "Goblin Giant",
+      "forms": {
+        "base": {
+          "sim_id": 88,
+          "units": [
+            {"key": "GoblinGiant", "name_zh": "哥布林巨人", "role": "deploy", "count": 1, "hp": 3110, "movement": "ground", "move_tiles_s": 1.2, "sight_tiles": 7.5, "collision_tiles": 0.75, "mass": 18, "deploy_s": 1.0, "knockback_immune": true, "stride_s": 0.64, "pause_s": 0.1, "attack": {"method": "melee", "pattern": "single", "targets": ["building", "tower"], "priority": "buildings_only", "range_tiles": 1.2, "interval_s": 1.5, "windup_s": 0.8, "damage": 176}},
+            {"key": "SpearGoblinGiant", "name_zh": "背上投矛手", "role": "rider", "count": 2, "hp": 133, "movement": "attached", "sight_tiles": 5.0, "collision_tiles": 0.5, "mass": 1, "move_tiles_s": null, "attack": {"method": "projectile", "pattern": "single", "targets": ["ground", "air", "building", "tower"], "priority": "nearest_valid", "range_tiles": 5.0, "interval_s": 1.6, "windup_s": 0.5, "damage": 81, "projectile_tiles_s": 10.0}},
+            {"key": "SpearGoblin", "name_zh": "落地投矛手", "role": "death", "count": 2, "hp": 133, "movement": "ground", "move_tiles_s": 2.4, "sight_tiles": 5.5, "collision_tiles": 0.5, "mass": 1, "deploy_s": 0.7, "attack": {"method": "projectile", "pattern": "single", "targets": ["ground", "air", "building", "tower"], "priority": "nearest_valid", "range_tiles": 5.0, "interval_s": 1.6, "windup_s": 0.5, "damage": 81, "projectile_tiles_s": 10.0}}
+          ],
+          "notes": "本体只追建筑，背上的两名投矛手可对空，本体死亡后投矛手落地。"
+        },
+        "ev1": {
+          "sim_id": 159,
+          "units": [
+            {"key": "GoblinGiant_EV1", "name_zh": "哥布林巨人", "role": "deploy", "count": 1, "hp": 3110, "movement": "ground", "move_tiles_s": 1.2, "sight_tiles": 7.5, "collision_tiles": 0.75, "mass": 18, "deploy_s": 1.0, "knockback_immune": true, "stride_s": 0.64, "pause_s": 0.1, "attack": {"method": "melee", "pattern": "single", "targets": ["building", "tower"], "priority": "buildings_only", "range_tiles": 1.2, "interval_s": 1.5, "windup_s": 0.8, "damage": 176}},
+            {"key": "SpearGoblinGiant_EV1", "name_zh": "背上投矛手", "role": "rider", "count": 2, "hp": 133, "movement": "attached", "sight_tiles": 5.0, "collision_tiles": 0.5, "mass": 1, "move_tiles_s": null, "attack": {"method": "projectile", "pattern": "single", "targets": ["ground", "air", "building", "tower"], "priority": "nearest_valid", "range_tiles": 5.0, "interval_s": 1.6, "windup_s": 0.5, "damage": 81, "projectile_tiles_s": 10.0}},
+            {"key": "SpearGoblin", "name_zh": "落地投矛手", "role": "death", "count": 2, "hp": 133, "movement": "ground", "move_tiles_s": 2.4, "sight_tiles": 5.5, "collision_tiles": 0.5, "mass": 1, "deploy_s": 0.7, "attack": {"method": "projectile", "pattern": "single", "targets": ["ground", "air", "building", "tower"], "priority": "nearest_valid", "range_tiles": 5.0, "interval_s": 1.6, "windup_s": 0.5, "damage": 81, "projectile_tiles_s": 10.0}},
+            {"key": "Goblin", "name_zh": "哥布林", "role": "spawn", "count": 1, "hp": 202, "movement": "ground", "move_tiles_s": 2.4, "sight_tiles": 5.5, "collision_tiles": 0.5, "mass": 2, "deploy_s": 1.0, "attack": {"method": "melee", "pattern": "single", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 0.5, "interval_s": 1.1, "windup_s": 0.4, "damage": 125}, "spawn_interval_s": 2.2}
+          ],
+          "notes": "本体只追建筑，背上的两名投矛手可对空，本体死亡后投矛手落地。",
+          "cycles": 1,
+          "evolution": {"description": "低于生命阈值时产生近战哥布林。", "threshold_hp_pct": 50}
+        }
+      }
+    },
+    "goblin-hut": {
+      "id": 27000001,
+      "name_zh": "哥布林小屋",
+      "source_key": "GoblinHut",
+      "type": "building",
+      "rarity": "rare",
+      "cost": 4,
+      "name_en": "Goblin Hut",
+      "forms": {
+        "base": {
+          "sim_id": 95,
+          "units": [
+            {"key": "GoblinHut_Rework", "name_zh": "哥布林小屋", "role": "deploy", "count": 1, "hp": 1180, "movement": "fixed", "move_tiles_s": 0, "collision_tiles": 1.0, "deploy_s": 1.0, "lifetime_s": 30.0, "attack": null, "trigger_range_tiles": 6},
+            {"key": "GoblinHut_Rework_SpearGoblin", "name_zh": "投矛手", "role": "spawn", "count": 1, "hp": 133, "movement": "ground", "move_tiles_s": 2.4, "sight_tiles": 5.5, "collision_tiles": 0.5, "mass": 1, "deploy_s": 1.0, "attack": {"method": "projectile", "pattern": "single", "targets": ["ground", "air", "building", "tower"], "priority": "nearest_valid", "range_tiles": 5.0, "interval_s": 1.6, "windup_s": 0.5, "damage": 81, "projectile_tiles_s": 10.0}, "spawn_interval_s": 2.4},
+            {"key": "SpearGoblin", "name_zh": "投矛手", "role": "death", "count": 1, "hp": 133, "movement": "ground", "move_tiles_s": 2.4, "sight_tiles": 5.5, "collision_tiles": 0.5, "mass": 1, "deploy_s": 1.0, "attack": {"method": "projectile", "pattern": "single", "targets": ["ground", "air", "building", "tower"], "priority": "nearest_valid", "range_tiles": 5.0, "interval_s": 1.6, "windup_s": 0.5, "damage": 81, "projectile_tiles_s": 10.0}}
+          ],
+          "notes": "附近有敌军时产生投矛手，建筑本身没有普攻。"
+        }
+      }
+    },
+    "goblin-machine": {
+      "id": 26000096,
+      "name_zh": "哥布林机甲",
+      "source_key": "GoblinMachine",
+      "type": "troop",
+      "rarity": "legendary",
+      "cost": 5,
+      "name_en": "Goblin Machine",
+      "forms": {
+        "base": {
+          "sim_id": 55,
+          "units": [
+            {"key": "GoblinMachine", "name_zh": "哥布林机甲", "role": "deploy", "count": 1, "hp": 2265, "movement": "ground", "move_tiles_s": 1.2, "sight_tiles": 5.5, "collision_tiles": 0.75, "mass": 18, "deploy_s": 1.0, "knockback_immune": true, "attack": {"method": "melee", "pattern": "single", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 1.2, "interval_s": 1.2, "windup_s": 0.5, "damage": 232}, "secondary_attack": {"method": "projectile", "pattern": "splash", "targets": ["ground", "air", "building", "tower"], "priority": "nearest_valid", "min_range_tiles": 2.5, "range_tiles": 5, "interval_s": 5, "damage": 304, "tower_damage": 152, "radius_tiles": 1.5, "projectile_tiles_s": 7}}
+          ],
+          "notes": "近战只打地面，独立火箭可打空中和地面目标，有近距离盲区。"
+        }
+      }
+    },
+    "goblins": {
+      "id": 26000002,
+      "name_zh": "哥布林",
+      "source_key": "Goblins",
+      "type": "troop",
+      "rarity": "common",
+      "cost": 2,
+      "name_en": "Goblins",
+      "forms": {
+        "base": {
+          "sim_id": 4,
+          "units": [
+            {"key": "Goblin_Stab", "name_zh": "哥布林", "role": "deploy", "count": 4, "hp": 202, "movement": "ground", "move_tiles_s": 2.4, "sight_tiles": 5.5, "collision_tiles": 0.5, "mass": 2, "deploy_s": 1.0, "attack": {"method": "melee", "pattern": "single", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 0.5, "interval_s": 1.1, "windup_s": 0.6, "damage": 125}}
+          ],
+          "stagger_s": 0.2
+        },
+        "hero": {
+          "sim_id": 172,
+          "units": [
+            {"key": "GoblinHero", "name_zh": "哥布林", "role": "deploy", "count": 4, "hp": 202, "movement": "ground", "move_tiles_s": 2.4, "sight_tiles": 5.5, "collision_tiles": 0.5, "mass": 2, "deploy_s": 1.0, "attack": {"method": "melee", "pattern": "single", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 0.5, "interval_s": 1.1, "windup_s": 0.6, "damage": 125}},
+            {"key": "Goblin_dummy", "name_zh": "哥布林援军", "role": "ability", "count": 2, "hp": 202, "movement": "ground", "move_tiles_s": 2.4, "sight_tiles": 5.5, "collision_tiles": 0.5, "mass": 2, "deploy_s": 1.0, "attack": {"method": "melee", "pattern": "single", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 0.5, "interval_s": 1.1, "windup_s": 0.4, "damage": 125}}
+          ],
+          "stagger_s": 0.2,
+          "ability": {"method": "flag_spawns", "description": "留下旗帜并召来援军。", "cost": 1, "uses": 1, "cast_s": 0.5, "delay_s": 0.5, "reinforcements": 2}
+        }
+      }
+    },
+    "goblinstein": {
+      "id": 26000099,
+      "name_zh": "哥布林科学怪人",
+      "source_key": "Goblinstein",
+      "type": "troop",
+      "rarity": "champion",
+      "cost": 5,
+      "name_en": "Goblinstein",
+      "forms": {
+        "base": {
+          "sim_id": 121,
+          "units": [
+            {"key": "goblinstein", "name_zh": "怪物", "role": "deploy", "count": 1, "hp": 2240, "movement": "ground", "move_tiles_s": 1.2, "sight_tiles": 7.5, "collision_tiles": 0.75, "mass": 18, "deploy_s": 1.0, "knockback_immune": true, "attack": {"method": "melee", "pattern": "single", "targets": ["building", "tower"], "priority": "buildings_only", "range_tiles": 1.2, "interval_s": 1.5, "windup_s": 0.8, "damage": 128}},
+            {"key": "goblinstein_doctor", "name_zh": "博士", "role": "deploy", "count": 1, "hp": 721, "movement": "ground", "move_tiles_s": 1.2, "sight_tiles": 5.5, "collision_tiles": 0.5, "mass": 4, "deploy_s": 1.0, "attack": {"method": "projectile", "pattern": "single", "targets": ["ground", "air", "building", "tower"], "priority": "nearest_valid", "range_tiles": 5.5, "interval_s": 1.8, "windup_s": 0.5, "damage": 135, "projectile_tiles_s": 10.0, "stun_s": 0.5}}
+          ],
+          "notes": "怪物只打建筑，博士远程电击，可发动连线伤害。",
+          "ability": {"method": "tether", "description": "在博士与怪物之间形成伤害电链。", "cost": 2, "uses": 1, "cast_s": 0.933, "delay_s": 0.05, "duration_s": 3.5, "interval_s": 0.5, "width_tiles": 2, "damage": 94, "tower_damage": 23}
+        }
+      }
+    },
+    "golden-knight": {
+      "id": 26000074,
+      "name_zh": "黄金圣骑",
+      "source_key": "GoldenKnight",
+      "type": "troop",
+      "rarity": "champion",
+      "cost": 4,
+      "name_en": "Golden Knight",
+      "aliases": ["金甲騎士"],
+      "forms": {
+        "base": {
+          "sim_id": 116,
+          "units": [
+            {"key": "GoldenKnight", "name_zh": "黄金圣骑", "role": "deploy", "count": 1, "hp": 1799, "movement": "ground", "move_tiles_s": 1.2, "sight_tiles": 5.5, "collision_tiles": 0.8, "mass": 10, "deploy_s": 1.0, "attack": {"method": "melee", "pattern": "single", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 1.2, "interval_s": 0.9, "windup_s": 0.2, "damage": 184}}
+          ],
+          "ability": {"method": "dash_chain", "description": "在多个地面目标间连续冲刺。", "cost": 1, "uses": 1, "cast_s": 0.0, "delay_s": 0.0, "damage": 368, "range_tiles": 5, "max_targets": 10, "targets": ["ground", "building", "tower"]}
+        }
+      }
+    },
+    "golem": {
+      "id": 26000009,
+      "name_zh": "戈仑石人",
+      "source_key": "Golem",
+      "type": "troop",
+      "rarity": "epic",
+      "cost": 8,
+      "name_en": "Golem",
+      "aliases": ["戈侖石人"],
+      "forms": {
+        "base": {
+          "sim_id": 19,
+          "units": [
+            {"key": "Golem", "name_zh": "戈仑石人", "role": "deploy", "count": 1, "hp": 5120, "movement": "ground", "move_tiles_s": 0.9, "sight_tiles": 7.5, "collision_tiles": 0.75, "mass": 20, "deploy_s": 3.0, "knockback_immune": true, "stride_s": 1.0, "pause_s": 0.2, "attack": {"method": "melee", "pattern": "single", "targets": ["building", "tower"], "priority": "buildings_only", "range_tiles": 0.75, "interval_s": 2.5, "windup_s": 1.0, "damage": 312}, "death": {"damage": 225, "radius_tiles": 2.0}},
+            {"key": "Golemite", "name_zh": "小戈仑石人", "role": "death", "count": 2, "hp": 1039, "movement": "ground", "move_tiles_s": 0.9, "sight_tiles": 7.0, "collision_tiles": 0.5, "mass": 6, "deploy_s": 1.0, "attack": {"method": "melee", "pattern": "single", "targets": ["building", "tower"], "priority": "buildings_only", "range_tiles": 0.25, "interval_s": 2.5, "windup_s": 1.0, "damage": 84}, "death": {"damage": 99, "radius_tiles": 2.0}}
+          ]
+        }
+      }
+    },
+    "graveyard": {
+      "id": 28000010,
+      "name_zh": "骷髅召唤",
+      "source_key": "Graveyard",
+      "type": "spell",
+      "rarity": "legendary",
+      "cost": 5,
+      "name_en": "Graveyard",
+      "aliases": ["骷髏召喚"],
+      "deploy_anywhere": true,
+      "forms": {
+        "base": {
+          "sim_id": 110,
+          "units": [
+            {"key": "Graveyard_rework_Skeleton", "name_zh": "骷髅兵", "role": "spell", "count": 12, "hp": 81, "movement": "ground", "move_tiles_s": 1.8, "sight_tiles": 5.5, "collision_tiles": 0.5, "mass": 1, "deploy_s": 0.5, "attack": {"method": "melee", "pattern": "single", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 0.5, "interval_s": 1.1, "windup_s": 0.5, "damage": 81}}
+          ],
+          "notes": "在目标区域按预定时间依次生成骷髅。",
+          "spell": {"method": "summon", "targets": [], "priority": "location", "radius_tiles": 4, "duration_s": 9, "spawn_offsets_s": [2.2, 2.7, 3.3, 3.8, 4.4, 4.9, 5.5, 6, 6.5, 7.1, 7.6, 8.2]}
+        }
+      }
+    },
+    "guards": {
+      "id": 26000025,
+      "name_zh": "骷髅守卫",
+      "source_key": "SkeletonWarriors",
+      "type": "troop",
+      "rarity": "epic",
+      "cost": 3,
+      "name_en": "Guards",
+      "aliases": ["骷髏守衛"],
+      "forms": {
+        "base": {
+          "sim_id": 76,
+          "units": [
+            {"key": "SkeletonWarrior", "name_zh": "骷髅守卫", "role": "deploy", "count": 3, "hp": 81, "shield_hp": 256, "movement": "ground", "move_tiles_s": 1.8, "sight_tiles": 5.5, "collision_tiles": 0.5, "mass": 1, "deploy_s": 1.0, "attack": {"method": "melee", "pattern": "single", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 1.6, "interval_s": 1.0, "windup_s": 0.5, "damage": 117}}
+          ],
+          "stagger_s": 0.1
+        }
+      }
+    },
+    "heal-spirit": {
+      "id": 28000016,
+      "name_zh": "治疗精灵",
+      "source_key": "Heal",
+      "type": "troop",
+      "rarity": "rare",
+      "cost": 1,
+      "name_en": "Heal Spirit",
+      "aliases": ["治療精靈"],
+      "forms": {
+        "base": {
+          "sim_id": 74,
+          "units": [
+            {"key": "HealSpirit", "name_zh": "治疗精灵", "role": "deploy", "count": 1, "hp": 215, "movement": "ground", "move_tiles_s": 2.4, "sight_tiles": 5.5, "collision_tiles": 0.4, "mass": 1, "deploy_s": 1.0, "attack": {"method": "jump", "pattern": "splash", "targets": ["ground", "air", "building", "tower"], "priority": "nearest_valid", "range_tiles": 2.5, "windup_s": 0.2, "damage": 110, "radius_tiles": 1.5, "projectile_tiles_s": 8.0, "single_use": true, "interval_s": null}}
+          ],
+          "notes": "跳击后治疗附近友军，治疗不作用于建筑和塔。"
+        }
+      }
+    },
+    "hog-rider": {
+      "id": 26000021,
+      "name_zh": "野猪骑士",
+      "source_key": "HogRider",
+      "type": "troop",
+      "rarity": "rare",
+      "cost": 4,
+      "name_en": "Hog Rider",
+      "aliases": ["野豬騎士"],
+      "forms": {
+        "base": {
+          "sim_id": 15,
+          "units": [
+            {"key": "HogRider", "name_zh": "野猪骑士", "role": "deploy", "count": 1, "hp": 1697, "movement": "ground", "move_tiles_s": 2.4, "sight_tiles": 9.5, "collision_tiles": 0.6, "mass": 4, "deploy_s": 1.0, "jumps_river": true, "attack": {"method": "melee", "pattern": "single", "targets": ["building", "tower"], "priority": "buildings_only", "range_tiles": 0.8, "interval_s": 1.6, "windup_s": 0.6, "damage": 317}}
+          ],
+          "notes": "只锁定建筑和塔，可跳河。"
+        }
+      }
+    },
+    "hunter": {
+      "id": 26000044,
+      "name_zh": "猎人",
+      "source_key": "Hunter",
+      "type": "troop",
+      "rarity": "epic",
+      "cost": 4,
+      "name_en": "Hunter",
+      "aliases": ["獵人"],
+      "forms": {
+        "base": {
+          "sim_id": 62,
+          "units": [
+            {"key": "Hunter", "name_zh": "猎人", "role": "deploy", "count": 1, "hp": 885, "movement": "ground", "move_tiles_s": 1.2, "sight_tiles": 5.5, "collision_tiles": 0.6, "mass": 5, "deploy_s": 1.0, "attack": {"method": "projectile", "pattern": "spread", "targets": ["ground", "air", "building", "tower"], "priority": "nearest_valid", "range_tiles": 4.0, "interval_s": 2.2, "windup_s": 0.7, "damage": 84, "radius_tiles": 0.07, "projectile_tiles_s": 11.0, "travel_tiles": 6.5, "projectiles": 10}}
+          ],
+          "notes": "一次发射十枚弹丸，近身可多枚命中，伤害按单枚计。"
+        },
+        "ev1": {
+          "sim_id": 146,
+          "units": [
+            {"key": "Hunter_EV1", "name_zh": "猎人", "role": "deploy", "count": 1, "hp": 885, "movement": "ground", "move_tiles_s": 1.2, "sight_tiles": 5.5, "collision_tiles": 0.6, "mass": 5, "deploy_s": 1.0, "attack": {"method": "projectile", "pattern": "spread", "targets": ["ground", "air", "building", "tower"], "priority": "nearest_valid", "range_tiles": 4.0, "interval_s": 2.2, "windup_s": 0.7, "damage": 84, "radius_tiles": 0.07, "projectile_tiles_s": 11.0, "travel_tiles": 6.5, "projectiles": 10}}
+          ],
+          "notes": "一次发射十枚弹丸，近身可多枚命中，伤害按单枚计。",
+          "cycles": 2,
+          "evolution": {"description": "定期发射捕网，束缚目标并使飞行单位落地。", "range_tiles": 4, "cooldown_s": 5, "cast_s": 0.2}
+        }
+      }
+    },
+    "ice-golem": {
+      "id": 26000038,
+      "name_zh": "戈仑冰人",
+      "source_key": "IceGolemite",
+      "type": "troop",
+      "rarity": "rare",
+      "cost": 2,
+      "name_en": "Ice Golem",
+      "aliases": ["戈侖冰人"],
+      "forms": {
+        "base": {
+          "sim_id": 40,
+          "units": [
+            {"key": "IceGolemite", "name_zh": "戈仑冰人", "role": "deploy", "count": 1, "hp": 1228, "movement": "ground", "move_tiles_s": 0.9, "sight_tiles": 7.0, "collision_tiles": 0.7, "mass": 6, "deploy_s": 1.0, "stride_s": 0.47, "pause_s": 0.08, "attack": {"method": "melee", "pattern": "single", "targets": ["building", "tower"], "priority": "buildings_only", "range_tiles": 0.75, "interval_s": 2.5, "windup_s": 1.0, "damage": 84}, "death": {"damage": 84, "radius_tiles": 2.0, "slow_s": 2.5}}
+          ],
+          "notes": "只打建筑，阵亡时范围伤害并减速。"
+        },
+        "hero": {
+          "sim_id": 175,
+          "units": [
+            {"key": "IceGolemiteHero", "name_zh": "戈仑冰人", "role": "deploy", "count": 1, "hp": 1228, "movement": "ground", "move_tiles_s": 0.9, "sight_tiles": 7.0, "collision_tiles": 0.7, "mass": 6, "deploy_s": 1.0, "stride_s": 0.47, "pause_s": 0.08, "attack": {"method": "melee", "pattern": "single", "targets": ["building", "tower"], "priority": "buildings_only", "range_tiles": 0.75, "interval_s": 2.5, "windup_s": 1.0, "damage": 84}, "death": {"damage": 84, "radius_tiles": 2.0, "slow_s": 2.5}}
+          ],
+          "notes": "只打建筑，阵亡时范围伤害并减速。",
+          "ability": {"method": "parent_areas", "description": "连续释放三波范围减速，第三波也只减速。", "cost": 2, "uses": 1, "cast_s": 0.0, "delay_s": 0.0, "waves": 3, "damage": 69, "radius_tiles": 4, "interval_s": 1.5, "slow_pct": 30}
+        }
+      }
+    },
+    "ice-spirit": {
+      "id": 26000030,
+      "name_zh": "冰雪精灵",
+      "source_key": "IceSpirits",
+      "type": "troop",
+      "rarity": "common",
+      "cost": 1,
+      "name_en": "Ice Spirit",
+      "aliases": ["冰雪精靈"],
+      "forms": {
+        "base": {
+          "sim_id": 72,
+          "units": [
+            {"key": "IceSpirits", "name_zh": "冰雪精灵", "role": "deploy", "count": 1, "hp": 215, "movement": "ground", "move_tiles_s": 2.4, "sight_tiles": 5.5, "collision_tiles": 0.4, "mass": 1, "deploy_s": 1.0, "attack": {"method": "jump", "pattern": "splash", "targets": ["ground", "air", "building", "tower"], "priority": "nearest_valid", "range_tiles": 2.5, "windup_s": 0.2, "damage": 110, "radius_tiles": 1.5, "projectile_tiles_s": 8.0, "single_use": true, "interval_s": null, "freeze_s": 1.1}}
+          ],
+          "notes": "跳到敌方目标造成一次范围伤害并冰冻。"
+        },
+        "ev1": {
+          "sim_id": 144,
+          "units": [
+            {"key": "IceSpirits_EV1", "name_zh": "冰雪精灵", "role": "deploy", "count": 1, "hp": 215, "movement": "ground", "move_tiles_s": 2.4, "sight_tiles": 5.5, "collision_tiles": 0.4, "mass": 1, "deploy_s": 1.0, "attack": {"method": "jump", "pattern": "splash", "targets": ["ground", "air", "building", "tower"], "priority": "nearest_valid", "range_tiles": 2.5, "windup_s": 0.2, "damage": 110, "radius_tiles": 2.0, "projectile_tiles_s": 8.0, "single_use": true, "interval_s": null, "freeze_s": 1.1}}
+          ],
+          "notes": "跳到敌方目标造成一次范围伤害并冰冻。",
+          "cycles": 2,
+          "evolution": {"description": "跳击后在落点留下后续冰冻。"}
+        }
+      }
+    },
+    "ice-wizard": {
+      "id": 26000023,
+      "name_zh": "寒冰法师",
+      "source_key": "IceWizard",
+      "type": "troop",
+      "rarity": "legendary",
+      "cost": 3,
+      "name_en": "Ice Wizard",
+      "aliases": ["寒冰法師"],
+      "forms": {
+        "base": {
+          "sim_id": 34,
+          "units": [
+            {"key": "IceWizard", "name_zh": "寒冰法师", "role": "deploy", "count": 1, "hp": 688, "movement": "ground", "move_tiles_s": 1.2, "sight_tiles": 5.5, "collision_tiles": 0.5, "mass": 5, "deploy_s": 1.0, "attack": {"method": "projectile", "pattern": "splash", "targets": ["ground", "air", "building", "tower"], "priority": "nearest_valid", "range_tiles": 5.5, "interval_s": 1.7, "windup_s": 0.5, "damage": 89, "radius_tiles": 1.5, "projectile_tiles_s": 14.0, "slow_s": 2.5}, "deploy_effect": {"damage": 84, "radius_tiles": 3.0, "targets": ["ground", "air", "building", "tower"], "duration_s": 2.5}}
+          ]
+        },
+        "hero": {
+          "sim_id": null,
+          "units": [
+            {"key": "IceWizardHero", "name_zh": "寒冰法师", "role": "deploy", "count": 1, "hp": 688, "movement": "ground", "move_tiles_s": 1.2, "sight_tiles": 5.5, "collision_tiles": 0.5, "mass": 5, "deploy_s": 1.0, "attack": {"method": "projectile", "pattern": "splash", "targets": ["ground", "air", "building", "tower"], "priority": "nearest_valid", "range_tiles": 5.5, "interval_s": 1.7, "windup_s": 0.5, "damage": 89, "radius_tiles": 1.5, "projectile_tiles_s": 14.0, "slow_s": 2.5}, "deploy_effect": {"damage": 84, "radius_tiles": 3.0, "targets": ["ground", "air", "building", "tower"], "duration_s": 2.5}},
+            {"key": "IceWizardHero_IceCube", "name_zh": "雪人", "role": "ability", "count": 1, "hp": 81, "movement": "fixed", "move_tiles_s": 0, "collision_tiles": 0.335, "deploy_s": 1.0, "lifetime_s": 4.5, "attack": null}
+          ],
+          "ability": {"method": "ice_cube", "description": "在减速目标旁召出雪人，冻结附近敌军，雪人倒下可提前解冻。", "cost": 2, "uses": 1, "cast_s": 0.0, "delay_s": 0.0, "radius_tiles": 2.5, "damage": 46, "freeze_s": 4.5, "snowman_hp": 81}
+        }
+      }
+    },
+    "inferno-dragon": {
+      "id": 26000037,
+      "name_zh": "地狱飞龙",
+      "source_key": "InfernoDragon",
+      "type": "troop",
+      "rarity": "legendary",
+      "cost": 4,
+      "name_en": "Inferno Dragon",
+      "aliases": ["地獄飛龍"],
+      "forms": {
+        "base": {
+          "sim_id": 56,
+          "units": [
+            {"key": "InfernoDragon", "name_zh": "地狱飞龙", "role": "deploy", "count": 1, "hp": 1295, "movement": "air", "move_tiles_s": 1.2, "sight_tiles": 5.5, "collision_tiles": 0.5, "mass": 5, "deploy_s": 1.0, "attack": {"method": "beam", "pattern": "ramp_damage", "targets": ["ground", "air", "building", "tower"], "priority": "nearest_valid", "range_tiles": 3.5, "interval_s": 0.4, "damage": 35, "damage_sequence": [35, 120, 422], "stage_durations_s": [2.0, 2.0]}}
+          ],
+          "notes": "持续灼烧同一目标逐段增伤。"
+        },
+        "ev1": {
+          "sim_id": 163,
+          "units": [
+            {"key": "InfernoDragon_EV1", "name_zh": "地狱飞龙", "role": "deploy", "count": 1, "hp": 1295, "movement": "air", "move_tiles_s": 1.2, "sight_tiles": 5.5, "collision_tiles": 0.5, "mass": 5, "deploy_s": 1.0, "attack": {"method": "beam", "pattern": "ramp_damage", "targets": ["ground", "air", "building", "tower"], "priority": "nearest_valid", "range_tiles": 3.5, "interval_s": 0.4, "damage": 35, "damage_sequence": [35, 120, 422, 844], "threshold_hits": [4, 9, 49]}}
+          ],
+          "notes": "持续灼烧同一目标逐段增伤。",
+          "cycles": 2,
+          "evolution": {"description": "持续灼烧可进入更高伤害档，短时间保留蓄能。", "max_damage": 844, "decay_s": 7}
+        }
+      }
+    },
+    "inferno-tower": {
+      "id": 27000003,
+      "name_zh": "地狱之塔",
+      "source_key": "InfernoTower",
+      "type": "building",
+      "rarity": "rare",
+      "cost": 5,
+      "name_en": "Inferno Tower",
+      "aliases": ["地獄之塔"],
+      "forms": {
+        "base": {
+          "sim_id": 28,
+          "units": [
+            {"key": "InfernoTower", "name_zh": "地狱之塔", "role": "deploy", "count": 1, "hp": 1748, "movement": "fixed", "move_tiles_s": 0, "sight_tiles": 6.0, "collision_tiles": 0.6, "deploy_s": 1.0, "lifetime_s": 30.0, "attack": {"method": "beam", "pattern": "ramp_damage", "targets": ["ground", "air", "building", "tower"], "priority": "nearest_valid", "range_tiles": 6.0, "interval_s": 0.4, "damage": 43, "damage_sequence": [43, 158, 847], "stage_durations_s": [2.0, 2.0]}}
+          ],
+          "notes": "连续锁定同一目标时分段增伤。"
+        }
+      }
+    },
+    "knight": {
+      "id": 26000000,
+      "name_zh": "骑士",
+      "source_key": "Knight",
+      "type": "troop",
+      "rarity": "common",
+      "cost": 3,
+      "name_en": "Knight",
+      "aliases": ["騎士"],
+      "forms": {
+        "base": {
+          "sim_id": 0,
+          "units": [
+            {"key": "Knight", "name_zh": "骑士", "role": "deploy", "count": 1, "hp": 1766, "movement": "ground", "move_tiles_s": 1.2, "sight_tiles": 5.5, "collision_tiles": 0.5, "mass": 6, "deploy_s": 1.0, "attack": {"method": "melee", "pattern": "single", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 1.2, "interval_s": 1.2, "windup_s": 0.5, "damage": 202}}
+          ]
+        },
+        "ev1": {
+          "sim_id": 135,
+          "units": [
+            {"key": "Knight_EV1", "name_zh": "骑士", "role": "deploy", "count": 1, "hp": 1766, "movement": "ground", "move_tiles_s": 1.2, "sight_tiles": 5.5, "collision_tiles": 0.5, "mass": 6, "deploy_s": 1.0, "attack": {"method": "melee", "pattern": "single", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 1.2, "interval_s": 1.2, "windup_s": 0.5, "damage": 202}}
+          ],
+          "cycles": 2,
+          "evolution": {"description": "移动期间获得伤害减免。"}
+        },
+        "hero": {
+          "sim_id": 166,
+          "units": [
+            {"key": "KnightHero", "name_zh": "骑士", "role": "deploy", "count": 1, "hp": 1766, "shield_hp": 512, "movement": "ground", "move_tiles_s": 1.2, "sight_tiles": 5.5, "collision_tiles": 0.5, "mass": 6, "deploy_s": 1.0, "attack": {"method": "melee", "pattern": "single", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 1.2, "interval_s": 1.2, "windup_s": 0.5, "damage": 202}}
+          ],
+          "ability": {"method": "action_group", "description": "获得护盾并嘲讽周围敌人。", "cost": 2, "uses": 1, "cast_s": 1.2, "delay_s": 0.15, "radius_tiles": 6.5, "taunt_s": 4}
+        }
+      }
+    },
+    "lava-hound": {
+      "id": 26000029,
+      "name_zh": "熔岩猎犬",
+      "source_key": "LavaHound",
+      "type": "troop",
+      "rarity": "legendary",
+      "cost": 7,
+      "name_en": "Lava Hound",
+      "aliases": ["熔岩獵犬"],
+      "forms": {
+        "base": {
+          "sim_id": 91,
+          "units": [
+            {"key": "LavaHound", "name_zh": "熔岩猎犬", "role": "deploy", "count": 1, "hp": 3581, "movement": "air", "move_tiles_s": 0.9, "sight_tiles": 5.5, "collision_tiles": 0.75, "mass": 5, "deploy_s": 1.0, "knockback_immune": true, "attack": {"method": "projectile", "pattern": "single", "targets": ["building", "tower"], "priority": "buildings_only", "range_tiles": 3.5, "interval_s": 1.5, "windup_s": 1.0, "damage": 71, "projectile_tiles_s": 8.0}},
+            {"key": "LavaPups", "name_zh": "熔岩幼犬", "role": "death", "count": 6, "hp": 215, "movement": "air", "move_tiles_s": 1.2, "sight_tiles": 5.5, "collision_tiles": 0.45, "mass": 5, "deploy_s": 1.0, "attack": {"method": "projectile", "pattern": "single", "targets": ["ground", "air", "building", "tower"], "priority": "nearest_valid", "range_tiles": 1.6, "interval_s": 1.7, "windup_s": 1.0, "damage": 81, "projectile_tiles_s": 10.0}}
+          ]
+        }
+      }
+    },
+    "lightning": {
+      "id": 28000007,
+      "name_zh": "雷电法术",
+      "source_key": "Lightning",
+      "type": "spell",
+      "rarity": "epic",
+      "cost": 6,
+      "name_en": "Lightning",
+      "aliases": ["雷電法術"],
+      "deploy_anywhere": true,
+      "forms": {
+        "base": {
+          "sim_id": 31,
+          "units": [],
+          "notes": "范围内按生命值选择至多三个不同目标，附带眩晕。",
+          "spell": {"method": "lightning", "targets": ["ground", "air", "building", "tower"], "priority": "highest_hp", "radius_tiles": 3.5, "max_targets": 3, "interval_s": 0.5, "damage": 1057, "tower_damage": 265, "stun_s": 0.5}
+        }
+      }
+    },
+    "little-prince": {
+      "id": 26000093,
+      "name_zh": "小王子",
+      "source_key": "LittlePrince",
+      "type": "troop",
+      "rarity": "champion",
+      "cost": 3,
+      "name_en": "Little Prince",
+      "forms": {
+        "base": {
+          "sim_id": 120,
+          "units": [
+            {"key": "LittlePrince", "name_zh": "小王子", "role": "deploy", "count": 1, "hp": 698, "movement": "ground", "move_tiles_s": 1.2, "sight_tiles": 5.5, "collision_tiles": 0.5, "mass": 4, "deploy_s": 1.0, "attack": {"method": "projectile", "pattern": "ramp_speed", "targets": ["ground", "air", "building", "tower"], "priority": "nearest_valid", "range_tiles": 5.5, "interval_s": 1.2, "windup_s": 0.4, "damage": 110, "projectile_tiles_s": 16.0, "interval_sequence_s": [1.2, 0.6, 0.4], "threshold_hits": [3, 6], "retain_s": 0.3}},
+            {"key": "ChampionGuard", "name_zh": "护卫", "role": "ability", "count": 1, "hp": 1600, "movement": "ground", "move_tiles_s": 1.2, "sight_tiles": 5.5, "collision_tiles": 0.8, "mass": 10, "deploy_s": 0.3, "attack": {"method": "melee", "pattern": "single", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 1.2, "interval_s": 1.2, "windup_s": 0.5, "damage": 232}}
+          ],
+          "notes": "持续射击逐段加速，短暂移动保留蓄速。",
+          "ability": {"method": "guard", "description": "召来护卫冲锋，击退沿途敌军。", "cost": 3, "uses": 1, "cast_s": 0.944, "delay_s": 0.05, "charge_damage": 320, "pushback_tiles": 2.5}
+        }
+      }
+    },
+    "lumberjack": {
+      "id": 26000035,
+      "name_zh": "狂暴樵夫",
+      "source_key": "RageBarbarian",
+      "type": "troop",
+      "rarity": "legendary",
+      "cost": 4,
+      "name_en": "Lumberjack",
+      "aliases": ["狂暴伐木工"],
+      "forms": {
+        "base": {
+          "sim_id": 21,
+          "units": [
+            {"key": "RageBarbarian", "name_zh": "狂暴樵夫", "role": "deploy", "count": 1, "hp": 1282, "movement": "ground", "move_tiles_s": 2.4, "sight_tiles": 5.5, "collision_tiles": 0.5, "mass": 4, "deploy_s": 1.0, "attack": {"method": "melee", "pattern": "single", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 0.7, "interval_s": 0.8, "windup_s": 0.4, "damage": 256}}
+          ],
+          "notes": "阵亡后留下狂暴区域。"
+        },
+        "ev1": {
+          "sim_id": 156,
+          "units": [
+            {"key": "RageBarbarian_EV1", "name_zh": "狂暴樵夫", "role": "deploy", "count": 1, "hp": 1282, "movement": "ground", "move_tiles_s": 2.4, "sight_tiles": 5.5, "collision_tiles": 0.5, "mass": 4, "deploy_s": 1.0, "attack": {"method": "melee", "pattern": "single", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 0.7, "interval_s": 0.8, "windup_s": 0.4, "damage": 256}},
+            {"key": "RageBarbarianEvoGhost", "name_zh": "樵夫幽灵", "role": "death", "count": 1, "hp": 2, "movement": "ground", "move_tiles_s": 2.4, "sight_tiles": 5.5, "collision_tiles": 0.5, "mass": 4, "deploy_s": 1.0, "hovering": true, "attack": {"method": "melee", "pattern": "single", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 0.7, "interval_s": 0.8, "windup_s": 0.4, "damage": 256, "tower_damage": 128}}
+          ],
+          "notes": "阵亡后留下狂暴区域。",
+          "cycles": 2,
+          "evolution": {"description": "阵亡后在狂暴区域中以幽灵形态继续攻击。"}
+        }
+      }
+    },
+    "magic-archer": {
+      "id": 26000062,
+      "name_zh": "神箭游侠",
+      "source_key": "EliteArcher",
+      "type": "troop",
+      "rarity": "legendary",
+      "cost": 4,
+      "name_en": "Magic Archer",
+      "aliases": ["神箭射手"],
+      "forms": {
+        "base": {
+          "sim_id": 63,
+          "units": [
+            {"key": "EliteArcher", "name_zh": "神箭游侠", "role": "deploy", "count": 1, "hp": 529, "movement": "ground", "move_tiles_s": 1.2, "sight_tiles": 7.5, "collision_tiles": 0.6, "mass": 3, "deploy_s": 1.0, "attack": {"method": "projectile", "pattern": "piercing", "targets": ["ground", "air", "building", "tower"], "priority": "nearest_valid", "range_tiles": 7.0, "interval_s": 1.1, "windup_s": 0.7, "damage": 135, "radius_tiles": 0.25, "projectile_tiles_s": 20.0, "travel_tiles": 11.0}}
+          ],
+          "notes": "向锁定方向直线穿透，飞行距离可超过索敌射程。"
+        },
+        "hero": {
+          "sim_id": 171,
+          "units": [
+            {"key": "EliteArcherHero", "name_zh": "神箭游侠", "role": "deploy", "count": 1, "hp": 529, "movement": "ground", "move_tiles_s": 1.2, "sight_tiles": 7.5, "collision_tiles": 0.6, "mass": 3, "deploy_s": 1.0, "attack": {"method": "projectile", "pattern": "piercing", "targets": ["ground", "air", "building", "tower"], "priority": "nearest_valid", "range_tiles": 7.0, "interval_s": 1.1, "windup_s": 0.7, "damage": 135, "radius_tiles": 0.25, "projectile_tiles_s": 20.0, "travel_tiles": 11.0}},
+            {"key": "EliteArcherHero_Dummy", "name_zh": "诱饵", "role": "ability", "count": 1, "hp": 271, "movement": "fixed", "move_tiles_s": 0, "collision_tiles": 0.335, "deploy_s": 1.0, "attack": null, "lifetime_s": 7}
+          ],
+          "notes": "向锁定方向直线穿透，飞行距离可超过索敌射程。",
+          "ability": {"method": "decoy_warp", "description": "留下诱饵后跳，短时获得三重穿透箭。", "cost": 2, "uses": 1, "cast_s": 0.95, "delay_s": 0.25, "duration_s": 7, "projectiles": 3}
+        }
+      }
+    },
+    "mega-knight": {
+      "id": 26000055,
+      "name_zh": "超级骑士",
+      "source_key": "MegaKnight",
+      "type": "troop",
+      "rarity": "legendary",
+      "cost": 7,
+      "name_en": "Mega Knight",
+      "aliases": ["超級騎士"],
+      "forms": {
+        "base": {
+          "sim_id": 48,
+          "units": [
+            {"key": "MegaKnight", "name_zh": "超级骑士", "role": "deploy", "count": 1, "hp": 3993, "movement": "ground", "move_tiles_s": 1.2, "sight_tiles": 5.5, "collision_tiles": 0.75, "mass": 18, "deploy_s": 1.0, "knockback_immune": true, "attack": {"method": "melee", "pattern": "splash", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 1.2, "interval_s": 1.7, "windup_s": 0.5, "damage": 268, "radius_tiles": 1.3}, "dash": {"min_range_tiles": 3.5, "range_tiles": 5.0, "damage": 537, "radius_tiles": 2.2, "cooldown_s": 0.9}, "deploy_effect": {"damage": 430, "radius_tiles": 2.2, "targets": ["ground", "building", "tower"]}}
+          ]
+        },
+        "ev1": {
+          "sim_id": 160,
+          "units": [
+            {"key": "MegaKnight_EV1", "name_zh": "超级骑士", "role": "deploy", "count": 1, "hp": 3993, "movement": "ground", "move_tiles_s": 1.2, "sight_tiles": 5.5, "collision_tiles": 0.75, "mass": 18, "deploy_s": 1.0, "knockback_immune": true, "attack": {"method": "melee", "pattern": "splash", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 1.2, "interval_s": 1.7, "windup_s": 0.5, "damage": 268, "radius_tiles": 1.3}, "dash": {"min_range_tiles": 3.5, "range_tiles": 5.0, "damage": 537, "radius_tiles": 2.2, "cooldown_s": 0.9}, "deploy_effect": {"damage": 430, "radius_tiles": 2.2, "targets": ["ground", "building", "tower"]}}
+          ],
+          "cycles": 1,
+          "evolution": {"description": "每隔一次攻击以升龙拳击飞目标。", "every_hits": 2, "pushback_tiles": 4}
+        }
+      }
+    },
+    "mega-minion": {
+      "id": 26000039,
+      "name_zh": "重甲亡灵",
+      "source_key": "MegaMinion",
+      "type": "troop",
+      "rarity": "rare",
+      "cost": 3,
+      "name_en": "Mega Minion",
+      "aliases": ["重甲亡靈"],
+      "forms": {
+        "base": {
+          "sim_id": 43,
+          "units": [
+            {"key": "MegaMinion", "name_zh": "重甲亡灵", "role": "deploy", "count": 1, "hp": 837, "movement": "air", "move_tiles_s": 1.2, "sight_tiles": 5.5, "collision_tiles": 0.6, "mass": 6, "deploy_s": 1.0, "attack": {"method": "melee", "pattern": "single", "targets": ["ground", "air", "building", "tower"], "priority": "nearest_valid", "range_tiles": 1.6, "interval_s": 1.5, "windup_s": 0.4, "damage": 312}}
+          ]
+        },
+        "hero": {
+          "sim_id": 173,
+          "units": [
+            {"key": "MegaMinionHero", "name_zh": "重甲亡灵", "role": "deploy", "count": 1, "hp": 837, "movement": "air", "move_tiles_s": 1.2, "sight_tiles": 5.5, "collision_tiles": 0.6, "mass": 6, "deploy_s": 1.0, "attack": {"method": "melee", "pattern": "single", "targets": ["ground", "air", "building", "tower"], "priority": "nearest_valid", "range_tiles": 1.6, "interval_s": 1.5, "windup_s": 0.4, "damage": 312}}
+          ],
+          "ability": {"method": "warp", "description": "传送至标记目标突袭，击杀后或到时返回。", "cost": 2, "uses": 1, "cast_s": 0.25, "delay_s": 0.2, "cooldown_s": 1.0, "damage": 422, "return_s": 3.5}
+        }
+      }
+    },
+    "mighty-miner": {
+      "id": 26000065,
+      "name_zh": "威猛矿工",
+      "source_key": "MightyMiner",
+      "type": "troop",
+      "rarity": "champion",
+      "cost": 4,
+      "name_en": "Mighty Miner",
+      "aliases": ["威猛礦工"],
+      "forms": {
+        "base": {
+          "sim_id": 115,
+          "units": [
+            {"key": "MightyMiner", "name_zh": "威猛矿工", "role": "deploy", "count": 1, "hp": 2250, "movement": "ground", "move_tiles_s": 1.2, "sight_tiles": 5.5, "collision_tiles": 0.5, "mass": 6, "deploy_s": 1.0, "knockback_immune": true, "attack": {"method": "drill", "pattern": "ramp_damage", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 1.6, "interval_s": 0.4, "damage": 43, "damage_sequence": [43, 204, 409], "stage_durations_s": [2.0, 2.0]}}
+          ],
+          "notes": "持续钻击地面单体，锁定时间越长伤害越高。",
+          "ability": {"method": "lane_switch", "description": "掘地换路，并留下一枚炸弹。", "cost": 1, "uses": 1, "cast_s": 0.933, "delay_s": 0.5, "damage": 332, "radius_tiles": 3, "bomb_delay_s": 1}
+        }
+      }
+    },
+    "miner": {
+      "id": 26000032,
+      "name_zh": "掘地矿工",
+      "source_key": "Miner",
+      "type": "troop",
+      "rarity": "legendary",
+      "cost": 3,
+      "name_en": "Miner",
+      "aliases": ["掘地礦工"],
+      "deploy_anywhere": true,
+      "forms": {
+        "base": {
+          "sim_id": 52,
+          "units": [
+            {"key": "Miner", "name_zh": "掘地矿工", "role": "deploy", "count": 1, "hp": 1210, "movement": "ground", "move_tiles_s": 1.8, "sight_tiles": 5.5, "collision_tiles": 0.5, "mass": 6, "deploy_s": 1.0, "attack": {"method": "melee", "pattern": "single", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 1.2, "interval_s": 1.3, "windup_s": 0.5, "damage": 194, "tower_damage": 39}}
+          ]
+        }
+      }
+    },
+    "mini-pekka": {
+      "id": 26000018,
+      "name_zh": "迷你皮卡",
+      "source_key": "MiniPekka",
+      "type": "troop",
+      "rarity": "rare",
+      "cost": 4,
+      "name_en": "Mini P.E.K.K.A",
+      "forms": {
+        "base": {
+          "sim_id": 5,
+          "units": [
+            {"key": "MiniPekka", "name_zh": "迷你皮卡", "role": "deploy", "count": 1, "hp": 1390, "movement": "ground", "move_tiles_s": 1.8, "sight_tiles": 5.5, "collision_tiles": 0.45, "mass": 4, "deploy_s": 1.0, "attack": {"method": "melee", "pattern": "single", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 0.8, "interval_s": 1.6, "windup_s": 0.5, "damage": 755}}
+          ]
+        },
+        "hero": {
+          "sim_id": 170,
+          "units": [
+            {"key": "MiniPekkaHero", "name_zh": "迷你皮卡", "role": "deploy", "count": 1, "hp": 1390, "movement": "ground", "move_tiles_s": 1.8, "sight_tiles": 5.5, "collision_tiles": 0.45, "mass": 4, "deploy_s": 1.0, "attack": {"method": "melee", "pattern": "single", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 0.8, "interval_s": 1.6, "windup_s": 0.5, "damage": 755}}
+          ],
+          "ability": {"method": "level_up", "description": "按蓄积进度升级并恢复部分已损生命。", "cost": 1, "uses": 1, "cast_s": 0.95, "delay_s": 0.2, "level_bonuses": [1, 2, 3, 5], "heal_missing_pct": 30}
+        }
+      }
+    },
+    "minion-giant": {
+      "id": 26000107,
+      "name_zh": "亡灵巨人",
+      "source_key": "MinionGiant",
+      "type": "troop",
+      "rarity": "rare",
+      "cost": 4,
+      "name_en": "Minion Giant",
+      "forms": {
+        "base": {
+          "sim_id": null,
+          "units": [
+            {"key": "MinionGiant", "name_zh": "亡灵巨人", "role": "deploy", "count": 1, "hp": 1817, "movement": "air", "move_tiles_s": 1.2, "sight_tiles": 6.5, "collision_tiles": 0.75, "mass": 15, "deploy_s": 1.0, "knockback_immune": true, "attack": {"method": "projectile", "pattern": "single", "targets": ["building", "tower"], "priority": "buildings_only", "range_tiles": 4.0, "interval_s": 1.7, "windup_s": 0.8, "damage": 153, "projectile_tiles_s": 12.0}}
+          ],
+          "notes": "飞行，远程吐毒，只攻击建筑和塔。"
+        }
+      }
+    },
+    "minion-horde": {
+      "id": 26000022,
+      "name_zh": "亡灵大军",
+      "source_key": "MinionHorde",
+      "type": "troop",
+      "rarity": "common",
+      "cost": 5,
+      "name_en": "Minion Horde",
+      "aliases": ["亡靈大軍"],
+      "forms": {
+        "base": {
+          "sim_id": 42,
+          "units": [
+            {"key": "Minion", "name_zh": "亡灵大军", "role": "deploy", "count": 6, "hp": 230, "movement": "air", "move_tiles_s": 1.8, "sight_tiles": 5.5, "collision_tiles": 0.5, "mass": 2, "deploy_s": 1.0, "attack": {"method": "projectile", "pattern": "single", "targets": ["ground", "air", "building", "tower"], "priority": "nearest_valid", "range_tiles": 2.5, "interval_s": 1.2, "windup_s": 0.5, "damage": 107, "projectile_tiles_s": 20.0}}
+          ],
+          "stagger_s": 0.1
+        },
+        "ev1": {
+          "sim_id": 149,
+          "units": [
+            {"key": "MinionHorde_EV1", "name_zh": "亡灵大军", "role": "deploy", "count": 6, "hp": 230, "movement": "air", "move_tiles_s": 1.8, "sight_tiles": 5.5, "collision_tiles": 0.5, "mass": 2, "deploy_s": 1.0, "attack": {"method": "projectile", "pattern": "single", "targets": ["ground", "air", "building", "tower"], "priority": "nearest_valid", "range_tiles": 2.5, "interval_s": 1.2, "windup_s": 0.5, "damage": 107, "projectile_tiles_s": 20.0}}
+          ],
+          "stagger_s": 0.1,
+          "cycles": 1,
+          "evolution": {"description": "首次命中施加移动和攻速减益。", "slow_pct": 33}
+        }
+      }
+    },
+    "minions": {
+      "id": 26000005,
+      "name_zh": "亡灵",
+      "source_key": "Minions",
+      "type": "troop",
+      "rarity": "common",
+      "cost": 3,
+      "name_en": "Minions",
+      "aliases": ["亡靈"],
+      "forms": {
+        "base": {
+          "sim_id": 41,
+          "units": [
+            {"key": "Minion", "name_zh": "亡灵", "role": "deploy", "count": 3, "hp": 230, "movement": "air", "move_tiles_s": 1.8, "sight_tiles": 5.5, "collision_tiles": 0.5, "mass": 2, "deploy_s": 1.0, "attack": {"method": "projectile", "pattern": "single", "targets": ["ground", "air", "building", "tower"], "priority": "nearest_valid", "range_tiles": 2.5, "interval_s": 1.2, "windup_s": 0.5, "damage": 107, "projectile_tiles_s": 20.0}}
+          ],
+          "stagger_s": 0.1
+        }
+      }
+    },
+    "mirror": {
+      "id": 28000006,
+      "name_zh": "镜像法术",
+      "source_key": "Mirror",
+      "type": "spell",
+      "rarity": "epic",
+      "cost": null,
+      "name_en": "Mirror",
+      "aliases": ["鏡像法術"],
+      "cost_rule": "previous_plus_one",
+      "deploy_anywhere": true,
+      "omit_from_starting_hand": true,
+      "forms": {
+        "base": {
+          "sim_id": 164,
+          "units": [],
+          "notes": "复制上一张可镜像牌，费用按上一张加一，继承被复制牌的攻击。",
+          "spell": {"method": "copy", "targets": [], "priority": "previous_card", "level_bonus": 1}
+        },
+        "ev1": {
+          "sim_id": null,
+          "units": [],
+          "notes": "复制上一张可镜像牌，费用按上一张加一，继承被复制牌的攻击。",
+          "spell": {"method": "copy", "targets": [], "priority": "previous_card", "level_bonus": 1},
+          "cycles": 2,
+          "evolution": {"description": "有觉醒形态的牌优先复制其觉醒形态，其他牌沿用普通镜像规则。", "prefer_evolution": true}
+        }
+      }
+    },
+    "monk": {
+      "id": 26000077,
+      "name_zh": "武僧",
+      "source_key": "Monk",
+      "type": "troop",
+      "rarity": "champion",
+      "cost": 5,
+      "name_en": "Monk",
+      "aliases": ["盖世武僧", "絕世武僧"],
+      "forms": {
+        "base": {
+          "sim_id": 119,
+          "units": [
+            {"key": "Monk", "name_zh": "武僧", "role": "deploy", "count": 1, "hp": 2214, "movement": "ground", "move_tiles_s": 1.2, "sight_tiles": 5.5, "collision_tiles": 0.5, "mass": 6, "deploy_s": 1.0, "attack": {"method": "melee", "pattern": "combo", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 1.2, "interval_s": 0.8, "windup_s": 0.2, "damage": 140, "damage_sequence": [140, 140, 422]}}
+          ],
+          "notes": "每第三击重拳击退。",
+          "ability": {"method": "deflect", "description": "获得减伤并反射可反弹的飞行物。", "cost": 1, "uses": 1, "cast_s": 0.7, "delay_s": 0.7, "duration_s": 4, "radius_tiles": 1.5}
+        }
+      }
+    },
+    "mortar": {
+      "id": 27000002,
+      "name_zh": "迫击炮",
+      "source_key": "Mortar",
+      "type": "building",
+      "rarity": "common",
+      "cost": 4,
+      "name_en": "Mortar",
+      "aliases": ["迫擊炮"],
+      "forms": {
+        "base": {
+          "sim_id": 93,
+          "units": [
+            {"key": "Mortar", "name_zh": "迫击炮", "role": "deploy", "count": 1, "hp": 1369, "movement": "fixed", "move_tiles_s": 0, "sight_tiles": 11.5, "collision_tiles": 0.6, "deploy_s": 3.5, "lifetime_s": 30.0, "attack": {"method": "projectile", "pattern": "splash", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 11.5, "min_range_tiles": 3.5, "interval_s": 4.7, "windup_s": 1.0, "damage": 266, "radius_tiles": 2.0, "projectile_tiles_s": 6.0}}
+          ],
+          "notes": "有最小射程，炮弹只打地面。"
+        },
+        "ev1": {
+          "sim_id": 152,
+          "units": [
+            {"key": "Mortar_EV1", "name_zh": "迫击炮", "role": "deploy", "count": 1, "hp": 1369, "movement": "fixed", "move_tiles_s": 0, "sight_tiles": 11.5, "collision_tiles": 0.6, "deploy_s": 3.5, "lifetime_s": 30.0, "attack": {"method": "projectile", "pattern": "splash", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 11.5, "min_range_tiles": 3.5, "interval_s": 4.7, "windup_s": 1.0, "damage": 266, "radius_tiles": 2.0, "projectile_tiles_s": 6.0}},
+            {"key": "Goblin", "name_zh": "炮弹哥布林", "role": "on_hit", "count": 1, "hp": 202, "movement": "ground", "move_tiles_s": 2.4, "sight_tiles": 5.5, "collision_tiles": 0.5, "mass": 2, "deploy_s": 0.5, "attack": {"method": "melee", "pattern": "single", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 0.5, "interval_s": 1.1, "windup_s": 0.4, "damage": 125}}
+          ],
+          "notes": "有最小射程，炮弹只打地面。",
+          "cycles": 2,
+          "evolution": {"description": "每发炮弹落地时带出哥布林。", "spawn_per_shot": 1}
+        }
+      }
+    },
+    "mother-witch": {
+      "id": 26000083,
+      "name_zh": "女巫婆婆",
+      "source_key": "WitchMother",
+      "type": "troop",
+      "rarity": "legendary",
+      "cost": 4,
+      "name_en": "Mother Witch",
+      "aliases": ["女巫姥姥"],
+      "forms": {
+        "base": {
+          "sim_id": 68,
+          "units": [
+            {"key": "WitchMother", "name_zh": "女巫婆婆", "role": "deploy", "count": 1, "hp": 529, "movement": "ground", "move_tiles_s": 1.2, "sight_tiles": 5.5, "collision_tiles": 0.5, "mass": 6, "deploy_s": 1.0, "attack": {"method": "projectile", "pattern": "single", "targets": ["ground", "air", "building", "tower"], "priority": "nearest_valid", "range_tiles": 5.5, "interval_s": 1.0, "windup_s": 0.3, "damage": 133, "projectile_tiles_s": 12.0}},
+            {"key": "VoodooHog", "name_zh": "诅咒野猪", "role": "curse", "count": 1, "hp": 629, "movement": "ground", "move_tiles_s": 2.4, "sight_tiles": 9.5, "collision_tiles": 0.6, "mass": 2, "deploy_s": 0.2, "jumps_river": true, "attack": {"method": "melee", "pattern": "single", "targets": ["building", "tower"], "priority": "buildings_only", "range_tiles": 0.75, "interval_s": 1.2, "windup_s": 0.25, "damage": 53}}
+          ],
+          "notes": "受诅咒的敌兵死亡后转化为己方野猪。"
+        }
+      }
+    },
+    "musketeer": {
+      "id": 26000014,
+      "name_zh": "火枪手",
+      "source_key": "Musketeer",
+      "type": "troop",
+      "rarity": "rare",
+      "cost": 4,
+      "name_en": "Musketeer",
+      "aliases": ["火槍手"],
+      "forms": {
+        "base": {
+          "sim_id": 6,
+          "units": [
+            {"key": "Musketeer", "name_zh": "火枪手", "role": "deploy", "count": 1, "hp": 721, "movement": "ground", "move_tiles_s": 1.2, "sight_tiles": 6.0, "collision_tiles": 0.5, "mass": 5, "deploy_s": 1.0, "attack": {"method": "projectile", "pattern": "single", "targets": ["ground", "air", "building", "tower"], "priority": "nearest_valid", "range_tiles": 6.0, "interval_s": 1.0, "windup_s": 0.7, "damage": 217, "projectile_tiles_s": 20.0}}
+          ],
+          "notes": "远程单发，可对空。"
+        },
+        "ev1": {
+          "sim_id": 140,
+          "units": [
+            {"key": "Musketeer_EV1", "name_zh": "火枪手", "role": "deploy", "count": 1, "hp": 721, "movement": "ground", "move_tiles_s": 1.2, "sight_tiles": 6.0, "collision_tiles": 0.5, "mass": 5, "deploy_s": 1.0, "attack": {"method": "projectile", "pattern": "single", "targets": ["ground", "air", "building", "tower"], "priority": "nearest_valid", "range_tiles": 6.0, "interval_s": 1.0, "windup_s": 0.7, "damage": 217, "projectile_tiles_s": 20.0}}
+          ],
+          "notes": "远程单发，可对空。",
+          "cycles": 2,
+          "evolution": {"description": "部署时拥有有限次远程狙击，狙击不选皇冠塔。", "ammo": 3, "min_range_tiles": 6, "range_tiles": 30, "damage": 391, "projectile_tiles_s": 53, "targets": ["ground", "air", "building"]}
+        },
+        "hero": {
+          "sim_id": 168,
+          "units": [
+            {"key": "MusketeerHero", "name_zh": "火枪手", "role": "deploy", "count": 1, "hp": 721, "movement": "ground", "move_tiles_s": 1.2, "sight_tiles": 6.0, "collision_tiles": 0.5, "mass": 5, "deploy_s": 1.0, "attack": {"method": "projectile", "pattern": "single", "targets": ["ground", "air", "building", "tower"], "priority": "nearest_valid", "range_tiles": 6.0, "interval_s": 1.0, "windup_s": 0.7, "damage": 217, "projectile_tiles_s": 20.0}},
+            {"key": "MusketeerTurret", "name_zh": "火枪手炮台", "role": "ability", "count": 1, "hp": 1536, "movement": "fixed", "move_tiles_s": 0, "sight_tiles": 4.0, "collision_tiles": 0.6, "deploy_s": 1.0, "lifetime_s": 10.0, "attack": {"method": "projectile", "pattern": "single", "targets": ["ground", "air", "building", "tower"], "priority": "nearest_valid", "range_tiles": 4.0, "interval_s": 0.5, "windup_s": 0.5, "damage": 148, "projectile_tiles_s": 20.0}}
+          ],
+          "notes": "远程单发，可对空。",
+          "ability": {"method": "spawn_ahead", "description": "在前方部署防御炮台。", "cost": 3, "uses": 1, "cast_s": 0.95, "delay_s": 0.2, "distance_tiles": 5}
+        }
+      }
+    },
+    "night-witch": {
+      "id": 26000048,
+      "name_zh": "暗夜女巫",
+      "source_key": "DarkWitch",
+      "type": "troop",
+      "rarity": "legendary",
+      "cost": 4,
+      "name_en": "Night Witch",
+      "forms": {
+        "base": {
+          "sim_id": 58,
+          "units": [
+            {"key": "DarkWitch", "name_zh": "暗夜女巫", "role": "deploy", "count": 1, "hp": 906, "movement": "ground", "move_tiles_s": 1.2, "sight_tiles": 5.5, "collision_tiles": 0.5, "mass": 4, "deploy_s": 1.0, "attack": {"method": "melee", "pattern": "single", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 1.6, "interval_s": 1.3, "windup_s": 0.75, "damage": 314}},
+            {"key": "Bat", "name_zh": "蝙蝠", "role": "spawn", "count": 2, "hp": 81, "movement": "air", "move_tiles_s": 2.4, "sight_tiles": 5.5, "collision_tiles": 0.5, "mass": 1, "deploy_s": 1.0, "attack": {"method": "melee", "pattern": "single", "targets": ["ground", "air", "building", "tower"], "priority": "nearest_valid", "range_tiles": 1.2, "interval_s": 1.2, "windup_s": 0.6, "damage": 81}, "spawn_interval_s": 5},
+            {"key": "Bat", "name_zh": "蝙蝠", "role": "death", "count": 1, "hp": 81, "movement": "air", "move_tiles_s": 2.4, "sight_tiles": 5.5, "collision_tiles": 0.5, "mass": 1, "deploy_s": 1.0, "attack": {"method": "melee", "pattern": "single", "targets": ["ground", "air", "building", "tower"], "priority": "nearest_valid", "range_tiles": 1.2, "interval_s": 1.2, "windup_s": 0.6, "damage": 81}}
+          ],
+          "notes": "周期召唤蝙蝠，阵亡额外召唤。"
+        }
+      }
+    },
+    "pekka": {
+      "id": 26000004,
+      "name_zh": "皮卡超人",
+      "source_key": "Pekka",
+      "type": "troop",
+      "rarity": "epic",
+      "cost": 7,
+      "name_en": "P.E.K.K.A",
+      "forms": {
+        "base": {
+          "sim_id": 13,
+          "units": [
+            {"key": "Pekka", "name_zh": "皮卡超人", "role": "deploy", "count": 1, "hp": 3891, "movement": "ground", "move_tiles_s": 0.9, "sight_tiles": 5.5, "collision_tiles": 0.75, "mass": 18, "deploy_s": 1.0, "knockback_immune": true, "attack": {"method": "melee", "pattern": "single", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 1.2, "interval_s": 1.8, "windup_s": 0.5, "damage": 867}}
+          ]
+        },
+        "ev1": {
+          "sim_id": 148,
+          "units": [
+            {"key": "Pekka_EV1", "name_zh": "皮卡超人", "role": "deploy", "count": 1, "hp": 3891, "movement": "ground", "move_tiles_s": 0.9, "sight_tiles": 5.5, "collision_tiles": 0.75, "mass": 18, "deploy_s": 1.0, "knockback_immune": true, "attack": {"method": "melee", "pattern": "single", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 1.2, "interval_s": 1.8, "windup_s": 0.5, "damage": 867}}
+          ],
+          "cycles": 1,
+          "evolution": {"description": "击杀敌兵或击破护盾后回复生命。", "shield_counts": true}
+        }
+      }
+    },
+    "phoenix": {
+      "id": 26000087,
+      "name_zh": "凤凰",
+      "source_key": "Phoenix",
+      "type": "troop",
+      "rarity": "legendary",
+      "cost": 4,
+      "name_en": "Phoenix",
+      "aliases": ["鳳凰"],
+      "forms": {
+        "base": {
+          "sim_id": 59,
+          "units": [
+            {"key": "Phoenix", "name_zh": "凤凰", "role": "deploy", "count": 1, "hp": 1052, "movement": "air", "move_tiles_s": 1.2, "sight_tiles": 5.5, "collision_tiles": 0.5, "mass": 2, "deploy_s": 1.0, "attack": {"method": "melee", "pattern": "single", "targets": ["ground", "air", "building", "tower"], "priority": "nearest_valid", "range_tiles": 1.6, "interval_s": 1.0, "windup_s": 0.6, "damage": 217}, "death": {"damage": 163, "radius_tiles": 2.5}},
+            {"key": "PhoenixEgg", "name_zh": "凤凰蛋", "role": "death", "count": 1, "hp": 317, "movement": "fixed", "move_tiles_s": 0, "collision_tiles": 0.6, "deploy_s": 1.0, "attack": null},
+            {"key": "PhoenixNoRespawn", "name_zh": "重生凤凰", "role": "rebirth", "count": 1, "hp": 1052, "movement": "air", "move_tiles_s": 1.2, "sight_tiles": 5.5, "collision_tiles": 0.5, "mass": 2, "deploy_s": 0.733, "attack": {"method": "melee", "pattern": "single", "targets": ["ground", "air", "building", "tower"], "priority": "nearest_valid", "range_tiles": 1.6, "interval_s": 1.0, "windup_s": 0.5, "damage": 217}}
+          ],
+          "notes": "阵亡时爆炸并留下蛋，蛋存活后可重生一次。"
+        }
+      }
+    },
+    "poison": {
+      "id": 28000009,
+      "name_zh": "毒药法术",
+      "source_key": "Poison",
+      "type": "spell",
+      "rarity": "epic",
+      "cost": 4,
+      "name_en": "Poison",
+      "aliases": ["伤害药水法术", "毒藥法術"],
+      "deploy_anywhere": true,
+      "forms": {
+        "base": {
+          "sim_id": 32,
+          "units": [],
+          "spell": {"method": "damage_over_time", "targets": ["ground", "air", "building", "tower"], "priority": "area", "radius_tiles": 3.5, "duration_s": 8, "interval_s": 1, "damage": 92, "tower_damage": 20, "move_slow_pct": 15}
+        }
+      }
+    },
+    "prince": {
+      "id": 26000016,
+      "name_zh": "王子",
+      "source_key": "Prince",
+      "type": "troop",
+      "rarity": "epic",
+      "cost": 5,
+      "name_en": "Prince",
+      "forms": {
+        "base": {
+          "sim_id": 14,
+          "units": [
+            {"key": "Prince", "name_zh": "王子", "role": "deploy", "count": 1, "hp": 1920, "movement": "ground", "move_tiles_s": 1.2, "sight_tiles": 5.5, "collision_tiles": 0.6, "mass": 6, "deploy_s": 1.0, "jumps_river": true, "knockback_immune": true, "attack": {"method": "melee", "pattern": "single", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 1.6, "interval_s": 1.4, "windup_s": 0.5, "damage": 391}, "charge": {"distance_tiles": 2.5, "speed_pct": 200, "damage": 783}}
+          ]
+        }
+      }
+    },
+    "princess": {
+      "id": 26000026,
+      "name_zh": "公主",
+      "source_key": "Princess",
+      "type": "troop",
+      "rarity": "legendary",
+      "cost": 3,
+      "name_en": "Princess",
+      "forms": {
+        "base": {
+          "sim_id": 61,
+          "units": [
+            {"key": "Princess", "name_zh": "公主", "role": "deploy", "count": 1, "hp": 261, "movement": "ground", "move_tiles_s": 1.2, "sight_tiles": 9.5, "collision_tiles": 0.5, "mass": 3, "deploy_s": 1.2, "attack": {"method": "projectile", "pattern": "splash", "targets": ["ground", "air", "building", "tower"], "priority": "nearest_valid", "range_tiles": 9.0, "interval_s": 3.0, "windup_s": 0.3, "damage": 168, "radius_tiles": 2.0, "projectile_tiles_s": 12.0}}
+          ]
+        },
+        "ev1": {
+          "sim_id": 145,
+          "units": [
+            {"key": "Princess_EV1", "name_zh": "公主", "role": "deploy", "count": 1, "hp": 261, "movement": "ground", "move_tiles_s": 1.2, "sight_tiles": 9.5, "collision_tiles": 0.5, "mass": 3, "deploy_s": 1.2, "attack": {"method": "projectile", "pattern": "splash", "targets": ["ground", "air", "building", "tower"], "priority": "nearest_valid", "range_tiles": 9.0, "interval_s": 3.0, "windup_s": 0.3, "damage": 168, "radius_tiles": 2.0, "projectile_tiles_s": 12.0}}
+          ],
+          "cycles": 2,
+          "evolution": {"description": "每隔一次攻击释放减速箭雨，阵亡时冰冻周围。", "every_hits": 2, "slow_s": 5.5}
+        }
+      }
+    },
+    "rage": {
+      "id": 28000002,
+      "name_zh": "狂暴法术",
+      "source_key": "Rage",
+      "type": "spell",
+      "rarity": "epic",
+      "cost": 2,
+      "name_en": "Rage",
+      "aliases": ["狂暴法術"],
+      "deploy_anywhere": true,
+      "forms": {
+        "base": {
+          "sim_id": 108,
+          "units": [],
+          "notes": "对敌方造成一次伤害，区域内友军加速。",
+          "spell": {"method": "rage", "targets": ["ground", "air", "building", "tower"], "priority": "area", "radius_tiles": 3, "damage": 179, "tower_damage": 46, "duration_s": 4.5, "ally_speed_bonus_pct": 30}
+        }
+      }
+    },
+    "ram-rider": {
+      "id": 26000051,
+      "name_zh": "蛮羊骑士",
+      "source_key": "RamRider",
+      "type": "troop",
+      "rarity": "legendary",
+      "cost": 5,
+      "name_en": "Ram Rider",
+      "aliases": ["蠻羊騎士"],
+      "forms": {
+        "base": {
+          "sim_id": 87,
+          "units": [
+            {"key": "Ram", "name_zh": "蛮羊", "role": "deploy", "count": 1, "hp": 1861, "movement": "ground", "move_tiles_s": 1.2, "sight_tiles": 7.5, "collision_tiles": 0.6, "mass": 4, "deploy_s": 1.0, "jumps_river": true, "attack": {"method": "melee", "pattern": "single", "targets": ["building", "tower"], "priority": "buildings_only", "range_tiles": 0.8, "interval_s": 1.7, "windup_s": 0.6, "damage": 271}, "charge": {"distance_tiles": 2.5, "speed_pct": 200, "damage": 542}},
+            {"key": "RamRider", "name_zh": "骑手", "role": "rider", "count": 1, "hp": 593, "movement": "attached", "sight_tiles": 5.5, "collision_tiles": 0.6, "mass": 3, "move_tiles_s": null, "attack": {"method": "projectile", "pattern": "single", "targets": ["ground", "air"], "priority": "unsnared_first", "range_tiles": 5.5, "interval_s": 1.0, "windup_s": 0.3, "damage": 104, "projectile_tiles_s": 12.0, "snare_s": 2}}
+          ],
+          "notes": "蛮羊冲向建筑，骑手单独投掷套索，优先尚未被缠住的敌兵。"
+        }
+      }
+    },
+    "rascals": {
+      "id": 26000053,
+      "name_zh": "绿林团伙",
+      "source_key": "Rascals",
+      "type": "troop",
+      "rarity": "common",
+      "cost": 5,
+      "name_en": "Rascals",
+      "aliases": ["惡棍小隊"],
+      "forms": {
+        "base": {
+          "sim_id": 113,
+          "units": [
+            {"key": "RascalBoy", "name_zh": "绿林小哥", "role": "deploy", "count": 1, "hp": 1832, "movement": "ground", "move_tiles_s": 1.2, "sight_tiles": 5.5, "collision_tiles": 0.75, "mass": 10, "deploy_s": 1.0, "attack": {"method": "melee", "pattern": "single", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 0.8, "interval_s": 1.5, "windup_s": 0.4, "damage": 217}},
+            {"key": "RascalGirl", "name_zh": "绿林小妹", "role": "deploy", "count": 2, "hp": 261, "movement": "ground", "move_tiles_s": 1.2, "sight_tiles": 5.5, "collision_tiles": 0.5, "mass": 2, "deploy_s": 1.0, "attack": {"method": "projectile", "pattern": "single", "targets": ["ground", "air", "building", "tower"], "priority": "nearest_valid", "range_tiles": 5.0, "interval_s": 1.0, "windup_s": 0.5, "damage": 125, "projectile_tiles_s": 16.0}}
+          ],
+          "notes": "前排男孩近战，两名女孩远程对空。"
+        }
+      }
+    },
+    "rocket": {
+      "id": 28000003,
+      "name_zh": "火箭",
+      "source_key": "Rocket",
+      "type": "spell",
+      "rarity": "rare",
+      "cost": 6,
+      "name_en": "Rocket",
+      "deploy_anywhere": true,
+      "forms": {
+        "base": {
+          "sim_id": 30,
+          "units": [],
+          "spell": {"method": "blast", "targets": ["ground", "air", "building", "tower"], "priority": "area", "radius_tiles": 2, "projectile_tiles_s": 7, "damage": 1484, "tower_damage": 342, "pushback_tiles": 1.8}
+        }
+      }
+    },
+    "ronin": {
+      "id": 26000106,
+      "name_zh": "浪人",
+      "source_key": "Ronin",
+      "type": "troop",
+      "rarity": "legendary",
+      "cost": 5,
+      "name_en": "Ronin",
+      "forms": {
+        "base": {
+          "sim_id": 54,
+          "units": [
+            {"key": "Ronin", "name_zh": "浪人", "role": "deploy", "count": 1, "hp": 1779, "movement": "ground", "move_tiles_s": 1.8, "sight_tiles": 5.5, "collision_tiles": 0.6, "mass": 6, "deploy_s": 1.0, "attack": {"method": "melee", "pattern": "single", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 1.2, "interval_s": 1.3, "windup_s": 0.4, "damage": 371}, "parry": {"cooldown_s": 3.5, "reflected_pct": 200, "melee_only": true}}
+          ],
+          "notes": "周期性格挡近战并反击。"
+        }
+      }
+    },
+    "royal-delivery": {
+      "id": 28000018,
+      "name_zh": "皇家速递",
+      "source_key": "RoyalDelivery",
+      "type": "spell",
+      "rarity": "common",
+      "cost": 3,
+      "name_en": "Royal Delivery",
+      "aliases": ["皇家快遞"],
+      "forms": {
+        "base": {
+          "sim_id": 111,
+          "units": [
+            {"key": "DeliveryRecruit", "name_zh": "皇家卫队", "role": "spell", "count": 1, "hp": 547, "shield_hp": 240, "movement": "ground", "move_tiles_s": 1.2, "sight_tiles": 5.5, "collision_tiles": 0.5, "mass": 5, "deploy_s": 0.25, "attack": {"method": "melee", "pattern": "single", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 1.6, "interval_s": 1.3, "windup_s": 0.5, "damage": 133}}
+          ],
+          "notes": "己方半场延迟落地，范围打击后留下皇家卫队。",
+          "spell": {"method": "drop", "targets": ["ground", "air"], "priority": "area", "radius_tiles": 3, "damage": 384, "delay_s": 2, "own_side_only": true}
+        }
+      }
+    },
+    "royal-ghost": {
+      "id": 26000050,
+      "name_zh": "皇家幽灵",
+      "source_key": "Ghost",
+      "type": "troop",
+      "rarity": "legendary",
+      "cost": 3,
+      "name_en": "Royal Ghost",
+      "aliases": ["皇家幽靈"],
+      "forms": {
+        "base": {
+          "sim_id": 47,
+          "units": [
+            {"key": "Ghost", "name_zh": "皇家幽灵", "role": "deploy", "count": 1, "hp": 1152, "movement": "ground", "move_tiles_s": 1.8, "sight_tiles": 5.5, "collision_tiles": 0.6, "mass": 3, "deploy_s": 1.0, "hovering": true, "attack": {"method": "melee", "pattern": "splash", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 1.2, "interval_s": 1.8, "windup_s": 0.6, "damage": 263, "radius_tiles": 1.0}}
+          ],
+          "notes": "停止攻击一段时间后隐身。"
+        },
+        "ev1": {
+          "sim_id": 136,
+          "units": [
+            {"key": "Ghost_EV1", "name_zh": "皇家幽灵", "role": "deploy", "count": 1, "hp": 1152, "movement": "ground", "move_tiles_s": 1.8, "sight_tiles": 5.5, "collision_tiles": 0.6, "mass": 3, "deploy_s": 1.0, "hovering": true, "attack": {"method": "melee", "pattern": "splash", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 1.2, "interval_s": 1.8, "windup_s": 0.6, "damage": 263, "radius_tiles": 1.0}},
+            {"key": "Ghost_EV1_Clone", "name_zh": "幽灵分身", "role": "on_hit", "count": 2, "hp": 1152, "movement": "ground", "move_tiles_s": 1.8, "sight_tiles": 5.5, "collision_tiles": 0.6, "mass": 3, "deploy_s": 1.0, "hovering": true, "attack": {"method": "melee", "pattern": "splash", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 1.2, "interval_s": 1.8, "windup_s": 0.6, "damage": 263, "radius_tiles": 1.0}}
+          ],
+          "notes": "停止攻击一段时间后隐身。",
+          "cycles": 2,
+          "evolution": {"description": "出手时在两侧召来分身。", "clones": 2}
+        }
+      }
+    },
+    "royal-giant": {
+      "id": 26000024,
+      "name_zh": "皇家巨人",
+      "source_key": "RoyalGiant",
+      "type": "troop",
+      "rarity": "common",
+      "cost": 6,
+      "name_en": "Royal Giant",
+      "forms": {
+        "base": {
+          "sim_id": 18,
+          "units": [
+            {"key": "RoyalGiant", "name_zh": "皇家巨人", "role": "deploy", "count": 1, "hp": 3164, "movement": "ground", "move_tiles_s": 0.9, "sight_tiles": 7.5, "collision_tiles": 0.75, "mass": 18, "deploy_s": 1.0, "knockback_immune": true, "stride_s": 0.64, "pause_s": 0.1, "attack": {"method": "projectile", "pattern": "single", "targets": ["building", "tower"], "priority": "buildings_only", "range_tiles": 5.0, "interval_s": 1.8, "windup_s": 0.9, "damage": 307, "projectile_tiles_s": 20.0}}
+          ]
+        },
+        "ev1": {
+          "sim_id": 143,
+          "units": [
+            {"key": "RoyalGiant_EV1", "name_zh": "皇家巨人", "role": "deploy", "count": 1, "hp": 3164, "movement": "ground", "move_tiles_s": 0.9, "sight_tiles": 7.5, "collision_tiles": 0.75, "mass": 18, "deploy_s": 1.0, "knockback_immune": true, "stride_s": 0.64, "pause_s": 0.1, "attack": {"method": "projectile", "pattern": "splash", "targets": ["building", "tower"], "priority": "buildings_only", "range_tiles": 5.0, "interval_s": 1.8, "windup_s": 0.9, "damage": 307, "radius_tiles": 0.25, "projectile_tiles_s": 20.0}}
+          ],
+          "cycles": 1,
+          "evolution": {"description": "每次开火时在自身周围造成击退和伤害。", "radius_tiles": 3, "damage": 81}
+        }
+      }
+    },
+    "royal-hogs": {
+      "id": 26000059,
+      "name_zh": "皇家野猪",
+      "source_key": "RoyalHogs",
+      "type": "troop",
+      "rarity": "rare",
+      "cost": 5,
+      "name_en": "Royal Hogs",
+      "aliases": ["皇家野豬"],
+      "forms": {
+        "base": {
+          "sim_id": 82,
+          "units": [
+            {"key": "RoyalHog", "name_zh": "皇家野猪", "role": "deploy", "count": 4, "hp": 837, "movement": "ground", "move_tiles_s": 2.4, "sight_tiles": 9.5, "collision_tiles": 0.6, "mass": 2, "deploy_s": 1.0, "jumps_river": true, "attack": {"method": "melee", "pattern": "single", "targets": ["building", "tower"], "priority": "buildings_only", "range_tiles": 0.75, "interval_s": 1.2, "windup_s": 0.4, "damage": 74}}
+          ],
+          "stagger_s": 0.1
+        },
+        "ev1": {
+          "sim_id": 162,
+          "units": [
+            {"key": "RoyalHog_EV1", "name_zh": "皇家野猪", "role": "deploy", "count": 4, "hp": 837, "movement": "air", "move_tiles_s": 2.4, "sight_tiles": 9.5, "collision_tiles": 0.6, "mass": 2, "deploy_s": 1.0, "jumps_river": true, "attack": {"method": "melee", "pattern": "single", "targets": ["building", "tower"], "priority": "buildings_only", "range_tiles": 0.75, "interval_s": 1.2, "windup_s": 0.4, "damage": 74}},
+            {"key": "RoyalHog_EV1_Grounded", "name_zh": "落地皇家野猪", "role": "transform", "count": 4, "hp": 837, "movement": "air", "move_tiles_s": 2.4, "sight_tiles": 9.5, "collision_tiles": 0.6, "mass": 2, "deploy_s": 1.0, "jumps_river": true, "attack": {"method": "melee", "pattern": "single", "targets": ["building", "tower"], "priority": "buildings_only", "range_tiles": 0.75, "interval_s": 1.2, "windup_s": 0.4, "damage": 74}}
+          ],
+          "stagger_s": 0.1,
+          "cycles": 2,
+          "evolution": {"description": "起初飞行，受伤或攻击时落地。", "transition_s": 0.5}
+        }
+      }
+    },
+    "royal-recruits": {
+      "id": 26000047,
+      "name_zh": "皇家卫队",
+      "source_key": "RoyalRecruits",
+      "type": "troop",
+      "rarity": "common",
+      "cost": 7,
+      "name_en": "Royal Recruits",
+      "aliases": ["皇家衛隊"],
+      "forms": {
+        "base": {
+          "sim_id": 77,
+          "units": [
+            {"key": "Recruit", "name_zh": "皇家卫队", "role": "deploy", "count": 6, "hp": 547, "shield_hp": 240, "movement": "ground", "move_tiles_s": 1.2, "sight_tiles": 5.5, "collision_tiles": 0.5, "mass": 5, "deploy_s": 1.0, "attack": {"method": "melee", "pattern": "single", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 1.6, "interval_s": 1.3, "windup_s": 0.5, "damage": 133}}
+          ],
+          "stagger_s": 0.1
+        },
+        "ev1": {
+          "sim_id": 150,
+          "units": [
+            {"key": "Recruit_EV1", "name_zh": "皇家卫队", "role": "deploy", "count": 6, "hp": 547, "shield_hp": 240, "movement": "ground", "move_tiles_s": 1.2, "sight_tiles": 5.5, "collision_tiles": 0.5, "mass": 5, "deploy_s": 1.0, "attack": {"method": "melee", "pattern": "single", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 1.6, "interval_s": 1.3, "windup_s": 0.5, "damage": 133}, "charge": {"distance_tiles": 2.5, "speed_pct": 200, "damage": 266}}
+          ],
+          "stagger_s": 0.1,
+          "cycles": 1,
+          "evolution": {"description": "失去护盾后可发起冲锋。", "charge_after_shield": true}
+        }
+      }
+    },
+    "rune-giant": {
+      "id": 26000101,
+      "name_zh": "符文巨人",
+      "source_key": "GiantBuffer",
+      "type": "troop",
+      "rarity": "epic",
+      "cost": 4,
+      "name_en": "Rune Giant",
+      "forms": {
+        "base": {
+          "sim_id": 86,
+          "units": [
+            {"key": "GiantBuffer", "name_zh": "符文巨人", "role": "deploy", "count": 1, "hp": 2816, "movement": "ground", "move_tiles_s": 1.2, "sight_tiles": 7.5, "collision_tiles": 0.75, "mass": 18, "deploy_s": 1.0, "knockback_immune": true, "attack": {"method": "melee", "pattern": "single", "targets": ["building", "tower"], "priority": "buildings_only", "range_tiles": 1.2, "interval_s": 1.5, "windup_s": 0.5, "damage": 153}, "enchant": {"max_allies": 2, "pick_radius_tiles": 7, "linger_s": 0.5}}
+          ],
+          "notes": "只打建筑，可强化附近两名友军，每三击附加伤害。"
+        }
+      }
+    },
+    "skeleton-army": {
+      "id": 26000012,
+      "name_zh": "骷髅军团",
+      "source_key": "SkeletonArmy",
+      "type": "troop",
+      "rarity": "epic",
+      "cost": 3,
+      "name_en": "Skeleton Army",
+      "aliases": ["骷髏軍團"],
+      "forms": {
+        "base": {
+          "sim_id": 12,
+          "units": [
+            {"key": "Skeleton", "name_zh": "骷髅军团", "role": "deploy", "count": 15, "hp": 81, "movement": "ground", "move_tiles_s": 1.8, "sight_tiles": 5.5, "collision_tiles": 0.5, "mass": 1, "deploy_s": 1.0, "attack": {"method": "melee", "pattern": "single", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 0.5, "interval_s": 1.1, "windup_s": 0.5, "damage": 81}}
+          ]
+        },
+        "ev1": {
+          "sim_id": 133,
+          "units": [
+            {"key": "SkeletonArmy_EV1_Soldier", "name_zh": "骷髅军团", "role": "deploy", "count": 15, "hp": 81, "movement": "ground", "move_tiles_s": 1.8, "sight_tiles": 5.5, "collision_tiles": 0.5, "mass": 1, "deploy_s": 1.0, "attack": {"method": "melee", "pattern": "single", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 0.5, "interval_s": 1.1, "windup_s": 0.5, "damage": 81}},
+            {"key": "SkeletonArmy_EV1_General", "name_zh": "骷髅将军", "role": "deploy", "count": 1, "hp": 81, "shield_hp": 81, "movement": "ground", "move_tiles_s": 1.8, "sight_tiles": 5.5, "collision_tiles": 0.5, "mass": 2, "deploy_s": 1.0, "attack": {"method": "melee", "pattern": "single", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 1.6, "interval_s": 1.0, "windup_s": 0.5, "damage": 81}},
+            {"key": "SkeletonArmy_EV1_Spectral", "name_zh": "幽灵骷髅兵", "role": "rebirth", "count": 1, "hp": 2, "movement": "ground", "move_tiles_s": 1.2, "sight_tiles": 5.5, "collision_tiles": 0.5, "mass": 1, "deploy_s": 1.0, "attack": {"method": "melee", "pattern": "single", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 0.5, "interval_s": 1.1, "windup_s": 0.5, "damage": 81}}
+          ],
+          "cycles": 2,
+          "evolution": {"description": "将军存活期间，阵亡的骷髅兵能以幽灵形态继续作战。", "generals": 1}
+        }
+      }
+    },
+    "skeleton-barrel": {
+      "id": 26000056,
+      "name_zh": "骷髅气球",
+      "source_key": "SkeletonBalloon",
+      "type": "troop",
+      "rarity": "common",
+      "cost": 3,
+      "name_en": "Skeleton Barrel",
+      "aliases": ["骷髏氣球"],
+      "forms": {
+        "base": {
+          "sim_id": 89,
+          "units": [
+            {"key": "SkeletonBalloon", "name_zh": "骷髅气球", "role": "deploy", "count": 1, "hp": 532, "movement": "air", "move_tiles_s": 1.8, "sight_tiles": 7.7, "collision_tiles": 0.5, "mass": 7, "deploy_s": 1.0, "attack": {"method": "release", "pattern": "splash", "targets": ["building", "tower"], "priority": "buildings_only", "range_tiles": 0.35, "windup_s": 0.1, "damage": 163, "radius_tiles": 2.0, "single_use": true, "interval_s": null, "splash_targets": ["ground", "air", "building", "tower"]}},
+            {"key": "Skeleton", "name_zh": "每桶骷髅兵", "role": "death", "count": 7, "hp": 81, "movement": "ground", "move_tiles_s": 1.8, "sight_tiles": 5.5, "collision_tiles": 0.5, "mass": 1, "deploy_s": 0.5, "attack": {"method": "melee", "pattern": "single", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 0.5, "interval_s": 1.1, "windup_s": 0.5, "damage": 81}}
+          ],
+          "notes": "只追建筑，破裂造成范围伤害并释放骷髅。"
+        },
+        "ev1": {
+          "sim_id": 134,
+          "units": [
+            {"key": "SkeletonBalloon_EV1", "name_zh": "骷髅气球", "role": "deploy", "count": 1, "hp": 665, "movement": "air", "move_tiles_s": 1.8, "sight_tiles": 7.7, "collision_tiles": 0.5, "mass": 7, "deploy_s": 1.0, "attack": {"method": "release", "pattern": "splash", "targets": ["building", "tower"], "priority": "buildings_only", "range_tiles": 0.35, "windup_s": 0.1, "damage": 163, "radius_tiles": 2.0, "single_use": true, "interval_s": null, "splash_targets": ["ground", "air", "building", "tower"]}},
+            {"key": "Skeleton", "name_zh": "每桶骷髅兵", "role": "death", "count": 7, "hp": 81, "movement": "ground", "move_tiles_s": 1.8, "sight_tiles": 5.5, "collision_tiles": 0.5, "mass": 1, "deploy_s": 0.5, "attack": {"method": "melee", "pattern": "single", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 0.5, "interval_s": 1.1, "windup_s": 0.5, "damage": 81}}
+          ],
+          "notes": "只追建筑，破裂造成范围伤害并释放骷髅。",
+          "cycles": 2,
+          "evolution": {"description": "达到生命阈值时额外投下一桶骷髅。", "threshold_hp_pct": 75, "death_damage": 163}
+        }
+      }
+    },
+    "skeleton-dragons": {
+      "id": 26000080,
+      "name_zh": "骷髅飞龙",
+      "source_key": "SkeletonDragons",
+      "type": "troop",
+      "rarity": "common",
+      "cost": 4,
+      "name_en": "Skeleton Dragons",
+      "aliases": ["骷髏飛龍"],
+      "forms": {
+        "base": {
+          "sim_id": 65,
+          "units": [
+            {"key": "SkeletonDragon", "name_zh": "骷髅飞龙", "role": "deploy", "count": 2, "hp": 560, "movement": "air", "move_tiles_s": 1.8, "sight_tiles": 5.5, "collision_tiles": 0.9, "mass": 4, "deploy_s": 1.0, "attack": {"method": "projectile", "pattern": "splash", "targets": ["ground", "air", "building", "tower"], "priority": "nearest_valid", "range_tiles": 3.5, "interval_s": 2.0, "windup_s": 0.4, "damage": 151, "radius_tiles": 1.5, "projectile_tiles_s": 10.0}}
+          ],
+          "stagger_s": 0.1
+        }
+      }
+    },
+    "skeleton-king": {
+      "id": 26000069,
+      "name_zh": "骷髅帝王",
+      "source_key": "SkeletonKing",
+      "type": "troop",
+      "rarity": "champion",
+      "cost": 4,
+      "name_en": "Skeleton King",
+      "aliases": ["骷髏之王"],
+      "forms": {
+        "base": {
+          "sim_id": 117,
+          "units": [
+            {"key": "SkeletonKing", "name_zh": "骷髅帝王", "role": "deploy", "count": 1, "hp": 2298, "movement": "ground", "move_tiles_s": 1.2, "sight_tiles": 5.5, "collision_tiles": 1.0, "mass": 10, "deploy_s": 1.0, "knockback_immune": true, "attack": {"method": "melee", "pattern": "splash", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 1.2, "interval_s": 1.6, "windup_s": 0.3, "damage": 222, "radius_tiles": 1.3}},
+            {"key": "SkeletonKingSkeleton", "name_zh": "召唤骷髅兵", "role": "ability", "count": 6, "hp": 81, "movement": "ground", "move_tiles_s": 1.8, "sight_tiles": 5.5, "collision_tiles": 0.5, "mass": 1, "deploy_s": 0.4, "attack": {"method": "melee", "pattern": "single", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 0.5, "interval_s": 1.1, "windup_s": 0.5, "damage": 81}, "max_count": 16}
+          ],
+          "ability": {"method": "soul_summon", "description": "按收集到的灵魂数量召唤骷髅。", "cost": 2, "uses": 1, "cast_s": 0.933, "delay_s": 0.5, "min_summons": 6, "max_summons": 16, "interval_s": 0.25, "radius_tiles": 3.5}
+        }
+      }
+    },
+    "skeletons": {
+      "id": 26000010,
+      "name_zh": "骷髅兵",
+      "source_key": "Skeletons",
+      "type": "troop",
+      "rarity": "common",
+      "cost": 1,
+      "name_en": "Skeletons",
+      "aliases": ["骷髏兵"],
+      "forms": {
+        "base": {
+          "sim_id": 24,
+          "units": [
+            {"key": "Skeleton", "name_zh": "骷髅兵", "role": "deploy", "count": 3, "hp": 81, "movement": "ground", "move_tiles_s": 1.8, "sight_tiles": 5.5, "collision_tiles": 0.5, "mass": 1, "deploy_s": 1.0, "attack": {"method": "melee", "pattern": "single", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 0.5, "interval_s": 1.1, "windup_s": 0.5, "damage": 81}}
+          ],
+          "notes": "三只骷髅独立索敌。"
+        },
+        "ev1": {
+          "sim_id": 125,
+          "units": [
+            {"key": "Skeleton_EV1", "name_zh": "骷髅兵", "role": "deploy", "count": 3, "hp": 81, "movement": "ground", "move_tiles_s": 1.8, "sight_tiles": 5.5, "collision_tiles": 0.5, "mass": 1, "deploy_s": 1.0, "attack": {"method": "melee", "pattern": "single", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 0.5, "interval_s": 1.1, "windup_s": 0.5, "damage": 81}}
+          ],
+          "notes": "三只骷髅独立索敌。",
+          "cycles": 2,
+          "evolution": {"description": "攻击后复制，数量有上限。", "max_total": 8}
+        }
+      }
+    },
+    "sparky": {
+      "id": 26000033,
+      "name_zh": "电磁炮",
+      "source_key": "ZapMachine",
+      "type": "troop",
+      "rarity": "legendary",
+      "cost": 6,
+      "name_en": "Sparky",
+      "aliases": ["電磁炮"],
+      "forms": {
+        "base": {
+          "sim_id": 60,
+          "units": [
+            {"key": "ZapMachine", "name_zh": "电磁炮", "role": "deploy", "count": 1, "hp": 1451, "movement": "ground", "move_tiles_s": 0.9, "sight_tiles": 5.0, "collision_tiles": 1.0, "mass": 18, "deploy_s": 1.0, "knockback_immune": true, "attack": {"method": "projectile", "pattern": "splash", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 5.0, "interval_s": 4.0, "windup_s": 1.0, "damage": 1331, "radius_tiles": 1.8, "projectile_tiles_s": 28.0, "charge_s": 4}}
+          ],
+          "notes": "需要蓄能，满能后发射范围炮击。"
+        }
+      }
+    },
+    "spear-goblins": {
+      "id": 26000019,
+      "name_zh": "哥布林投矛手",
+      "source_key": "SpearGoblins",
+      "type": "troop",
+      "rarity": "common",
+      "cost": 2,
+      "name_en": "Spear Goblins",
+      "forms": {
+        "base": {
+          "sim_id": 23,
+          "units": [
+            {"key": "SpearGoblin", "name_zh": "哥布林投矛手", "role": "deploy", "count": 3, "hp": 133, "movement": "ground", "move_tiles_s": 2.4, "sight_tiles": 5.5, "collision_tiles": 0.5, "mass": 1, "deploy_s": 1.0, "attack": {"method": "projectile", "pattern": "single", "targets": ["ground", "air", "building", "tower"], "priority": "nearest_valid", "range_tiles": 5.0, "interval_s": 1.6, "windup_s": 0.5, "damage": 81, "projectile_tiles_s": 10.0}}
+          ],
+          "stagger_s": 0.1
+        }
+      }
+    },
+    "spirit-empress": {
+      "id": 28000025,
+      "name_zh": "灵体女皇",
+      "source_key": "MergeMaiden",
+      "type": "troop",
+      "rarity": "legendary",
+      "cost": null,
+      "name_en": "Spirit Empress",
+      "cost_rule": "ground_3_air_6",
+      "forms": {
+        "base": {
+          "sim_id": 165,
+          "units": [
+            {"key": "MergeMaiden_Normal", "name_zh": "地面形态", "role": "choice", "count": 1, "hp": 1121, "movement": "ground", "move_tiles_s": 1.8, "sight_tiles": 5.5, "collision_tiles": 0.5, "mass": 5, "deploy_s": 1.0, "attack": {"method": "melee", "pattern": "single", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 1.2, "interval_s": 1.2, "windup_s": 0.4, "damage": 320}, "cost": 3},
+            {"key": "MergeMaiden_Mounted", "name_zh": "飞行形态", "role": "choice", "count": 1, "hp": 1121, "movement": "air", "move_tiles_s": 1.2, "sight_tiles": 5.5, "collision_tiles": 0.6, "mass": 5, "deploy_s": 1.0, "attack": {"method": "projectile", "pattern": "single", "targets": ["ground", "air", "building", "tower"], "priority": "nearest_valid", "range_tiles": 5.0, "interval_s": 1.4, "windup_s": 0.5, "damage": 320, "projectile_tiles_s": 12.0}, "cost": 6}
+          ],
+          "notes": "根据部署时可用费用在地面近战与飞行远程之间二选一。"
+        }
+      }
+    },
+    "suspicious-bush": {
+      "id": 26000097,
+      "name_zh": "可疑草丛",
+      "source_key": "SuspiciousBush",
+      "type": "troop",
+      "rarity": "rare",
+      "cost": 2,
+      "name_en": "Suspicious Bush",
+      "forms": {
+        "base": {
+          "sim_id": 85,
+          "units": [
+            {"key": "SuspiciousBush", "name_zh": "可疑草丛", "role": "deploy", "count": 1, "hp": 81, "movement": "ground", "move_tiles_s": 1.2, "sight_tiles": 7.5, "collision_tiles": 0.5, "mass": 2, "deploy_s": 1.0, "attack": {"method": "release", "pattern": "summon", "targets": ["building", "tower"], "priority": "buildings_only", "range_tiles": 1.6, "windup_s": 0.0, "damage": 0, "single_use": true, "interval_s": null}},
+            {"key": "BushGoblin", "name_zh": "草丛哥布林", "role": "death", "count": 2, "hp": 337, "movement": "ground", "move_tiles_s": 1.2, "sight_tiles": 5.5, "collision_tiles": 0.5, "mass": 2, "deploy_s": 1.0, "attack": {"method": "melee", "pattern": "single", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 0.8, "interval_s": 1.4, "windup_s": 0.3, "damage": 256}}
+          ],
+          "notes": "潜行接近建筑或被击破时放出哥布林，本体不造成伤害。"
+        }
+      }
+    },
+    "tesla": {
+      "id": 27000006,
+      "name_zh": "特斯拉电磁塔",
+      "source_key": "Tesla",
+      "type": "building",
+      "rarity": "common",
+      "cost": 4,
+      "name_en": "Tesla",
+      "aliases": ["特斯拉電磁塔"],
+      "forms": {
+        "base": {
+          "sim_id": 26,
+          "units": [
+            {"key": "Tesla", "name_zh": "特斯拉电磁塔", "role": "deploy", "count": 1, "hp": 1182, "movement": "fixed", "move_tiles_s": 0, "sight_tiles": 5.5, "collision_tiles": 0.5, "deploy_s": 1.0, "lifetime_s": 25.0, "attack": {"method": "electric", "pattern": "single", "targets": ["ground", "air", "building", "tower"], "priority": "nearest_valid", "range_tiles": 5.5, "interval_s": 1.1, "windup_s": 0.4, "damage": 220}, "hide_s": 0.8}
+          ],
+          "notes": "待机时潜地，出土后可对空。"
+        },
+        "ev1": {
+          "sim_id": 154,
+          "units": [
+            {"key": "Tesla_EV1", "name_zh": "特斯拉电磁塔", "role": "deploy", "count": 1, "hp": 1182, "movement": "fixed", "move_tiles_s": 0, "sight_tiles": 5.5, "collision_tiles": 0.5, "deploy_s": 1.0, "lifetime_s": 25.0, "attack": {"method": "electric", "pattern": "single", "targets": ["ground", "air", "building", "tower"], "priority": "nearest_valid", "range_tiles": 5.5, "interval_s": 1.1, "windup_s": 0.4, "damage": 220}, "hide_s": 0.8}
+          ],
+          "notes": "待机时潜地，出土后可对空。",
+          "cycles": 2,
+          "evolution": {"description": "出土时释放向外扩散的眩晕电环。", "max_radius_tiles": 6, "stun_s": 0.5, "damage": 148}
+        }
+      }
+    },
+    "the-log": {
+      "id": 28000011,
+      "name_zh": "复仇滚木",
+      "source_key": "Log",
+      "type": "spell",
+      "rarity": "legendary",
+      "cost": 2,
+      "name_en": "The Log",
+      "aliases": ["滚木", "復仇滾木"],
+      "forms": {
+        "base": {
+          "sim_id": 33,
+          "units": [],
+          "notes": "沿直线路径打击并击退地面单位。",
+          "spell": {"method": "roll", "targets": ["ground", "building", "tower"], "priority": "path", "travel_tiles": 10.1, "width_tiles": 3.9, "projectile_tiles_s": 4, "damage": 268, "tower_damage": 35, "pushback_tiles": 0.7}
+        }
+      }
+    },
+    "three-musketeers": {
+      "id": 26000028,
+      "name_zh": "三个火枪手",
+      "source_key": "ThreeMusketeers",
+      "type": "troop",
+      "rarity": "rare",
+      "cost": 9,
+      "name_en": "Three Musketeers",
+      "aliases": ["三個火槍手"],
+      "forms": {
+        "base": {
+          "sim_id": 80,
+          "units": [
+            {"key": "ThreeMusketeer_Rework_Character_1", "name_zh": "火枪手（含刺刀）", "role": "deploy", "count": 3, "hp": 906, "movement": "ground", "move_tiles_s": 1.2, "sight_tiles": 6.0, "collision_tiles": 0.5, "mass": 5, "deploy_s": 1.0, "attack": {"method": "projectile", "pattern": "single", "targets": ["ground", "air", "building", "tower"], "priority": "nearest_valid", "range_tiles": 6.0, "interval_s": 1.3, "windup_s": 0.6, "damage": 204, "projectile_tiles_s": 20.0}, "secondary_attack": {"method": "melee", "pattern": "single", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 1.6, "interval_s": 1.3, "damage": 314}}
+          ],
+          "stagger_s": 0.1,
+          "notes": "三名火枪手各自射击，近身时可用刺刀攻击地面目标。"
+        }
+      }
+    },
+    "tombstone": {
+      "id": 27000009,
+      "name_zh": "骷髅墓碑",
+      "source_key": "Tombstone",
+      "type": "building",
+      "rarity": "rare",
+      "cost": 3,
+      "name_en": "Tombstone",
+      "aliases": ["骷髏墓碑"],
+      "forms": {
+        "base": {
+          "sim_id": 96,
+          "units": [
+            {"key": "Tombstone", "name_zh": "骷髅墓碑", "role": "deploy", "count": 1, "hp": 529, "movement": "fixed", "move_tiles_s": 0, "collision_tiles": 1.0, "deploy_s": 1.0, "lifetime_s": 30.0, "attack": null},
+            {"key": "Skeleton", "name_zh": "骷髅兵", "role": "spawn", "count": 2, "hp": 81, "movement": "ground", "move_tiles_s": 1.8, "sight_tiles": 5.5, "collision_tiles": 0.5, "mass": 1, "deploy_s": 1.0, "attack": {"method": "melee", "pattern": "single", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 0.5, "interval_s": 1.1, "windup_s": 0.5, "damage": 81}, "spawn_interval_s": 4, "stagger_s": 0.5},
+            {"key": "Skeleton", "name_zh": "骷髅兵", "role": "death", "count": 4, "hp": 81, "movement": "ground", "move_tiles_s": 1.8, "sight_tiles": 5.5, "collision_tiles": 0.5, "mass": 1, "deploy_s": 1.0, "attack": {"method": "melee", "pattern": "single", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 0.5, "interval_s": 1.1, "windup_s": 0.5, "damage": 81}}
+          ],
+          "notes": "周期性产出骷髅，损毁时额外释放一组。"
+        },
+        "hero": {
+          "sim_id": null,
+          "units": [
+            {"key": "TombstoneHero", "name_zh": "骷髅墓碑", "role": "deploy", "count": 1, "hp": 529, "movement": "fixed", "move_tiles_s": 0, "collision_tiles": 1.0, "deploy_s": 1.0, "lifetime_s": 30.0, "attack": null},
+            {"key": "Skeleton", "name_zh": "骷髅兵", "role": "spawn", "count": 2, "hp": 81, "movement": "ground", "move_tiles_s": 1.8, "sight_tiles": 5.5, "collision_tiles": 0.5, "mass": 1, "deploy_s": 1.0, "attack": {"method": "melee", "pattern": "single", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 0.5, "interval_s": 1.1, "windup_s": 0.5, "damage": 81}, "spawn_interval_s": 4, "stagger_s": 0.5},
+            {"key": "Skeleton", "name_zh": "骷髅兵", "role": "death", "count": 4, "hp": 81, "movement": "ground", "move_tiles_s": 1.8, "sight_tiles": 5.5, "collision_tiles": 0.5, "mass": 1, "deploy_s": 1.0, "attack": {"method": "melee", "pattern": "single", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 0.5, "interval_s": 1.1, "windup_s": 0.5, "damage": 81}},
+            {"key": "TombstoneHero_Monster_Active", "name_zh": "墓碑女王", "role": "ability", "count": 1, "hp": 4224, "movement": "ground", "move_tiles_s": 1.2, "sight_tiles": 7.0, "collision_tiles": 0.75, "mass": 18, "lifetime_s": 0.0, "knockback_immune": true, "attack": {"method": "melee", "pattern": "single", "targets": ["building", "tower"], "priority": "buildings_only", "range_tiles": 1.6, "interval_s": 2.1, "windup_s": 0.5, "damage": 422}}
+          ],
+          "notes": "周期性产出骷髅，损毁时额外释放一组。",
+          "ability": {"method": "tomb_monster", "description": "召出只追建筑的巨型骷髅。", "cost": 5, "uses": 1, "cast_s": 0.0, "delay_s": 0.0}
+        }
+      }
+    },
+    "tornado": {
+      "id": 28000012,
+      "name_zh": "飓风法术",
+      "source_key": "Tornado",
+      "type": "spell",
+      "rarity": "epic",
+      "cost": 3,
+      "name_en": "Tornado",
+      "aliases": ["旋風法術"],
+      "deploy_anywhere": true,
+      "forms": {
+        "base": {
+          "sim_id": 106,
+          "units": [],
+          "notes": "牵引敌兵至中心，建筑不位移。",
+          "spell": {"method": "pull", "targets": ["ground", "air", "building", "tower"], "priority": "area", "radius_tiles": 5.5, "duration_s": 1.05, "interval_s": 0.55, "damage": 84, "tower_damage": 23}
+        }
+      }
+    },
+    "valkyrie": {
+      "id": 26000011,
+      "name_zh": "女武神",
+      "source_key": "Valkyrie",
+      "type": "troop",
+      "rarity": "rare",
+      "cost": 4,
+      "name_en": "Valkyrie",
+      "aliases": ["瓦基丽武神", "瓦基麗武神"],
+      "forms": {
+        "base": {
+          "sim_id": 10,
+          "units": [
+            {"key": "Valkyrie", "name_zh": "女武神", "role": "deploy", "count": 1, "hp": 1907, "movement": "ground", "move_tiles_s": 1.2, "sight_tiles": 5.5, "collision_tiles": 0.5, "mass": 5, "deploy_s": 1.0, "attack": {"method": "melee", "pattern": "radial", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 1.2, "interval_s": 1.5, "windup_s": 0.1, "damage": 266, "radius_tiles": 2.0}}
+          ]
+        },
+        "ev1": {
+          "sim_id": 147,
+          "units": [
+            {"key": "Valkyrie_EV1", "name_zh": "女武神", "role": "deploy", "count": 1, "hp": 1907, "movement": "ground", "move_tiles_s": 1.2, "sight_tiles": 5.5, "collision_tiles": 0.5, "mass": 5, "deploy_s": 1.0, "attack": {"method": "melee", "pattern": "radial", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 1.2, "interval_s": 1.5, "windup_s": 0.1, "damage": 266, "radius_tiles": 2.0}}
+          ],
+          "cycles": 2,
+          "evolution": {"description": "旋转攻击附带向内牵引的旋风。", "radius_tiles": 5, "damage": 40, "tower_damage": 10}
+        },
+        "hero": {
+          "sim_id": null,
+          "units": [
+            {"key": "ValkyrieHero", "name_zh": "女武神", "role": "deploy", "count": 1, "hp": 1907, "movement": "ground", "move_tiles_s": 1.2, "sight_tiles": 5.5, "collision_tiles": 0.5, "mass": 5, "deploy_s": 1.0, "attack": {"method": "melee", "pattern": "radial", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 1.2, "interval_s": 1.5, "windup_s": 0.1, "damage": 266, "radius_tiles": 2.0}}
+          ],
+          "ability": {"method": "spin_chain", "description": "向敌人突进并持续旋转，期间减伤。", "cost": 3, "uses": 1, "cast_s": 0.0, "delay_s": 0.0, "damage": 87, "tower_damage": 40, "interval_s": 0.25, "damage_per_s": 348, "damage_reduction_pct": 10, "range_tiles": 5, "duration_s": 3.5}
+        }
+      }
+    },
+    "vines": {
+      "id": 28000026,
+      "name_zh": "藤蔓法术",
+      "source_key": "Vines",
+      "type": "spell",
+      "rarity": "epic",
+      "cost": 3,
+      "name_en": "Vines",
+      "deploy_anywhere": true,
+      "forms": {
+        "base": {
+          "sim_id": 105,
+          "units": [],
+          "notes": "优先缠绕高生命目标，拉下空军并定身。",
+          "spell": {"method": "grounding", "targets": ["ground", "air", "building", "tower"], "priority": "highest_hp", "radius_tiles": 2.5, "duration_s": 2, "first_hit_s": 0.9, "max_targets": 3, "catch_interval_s": 0.25, "interval_s": 1, "damage": 153, "tower_damage": 35}
+        }
+      }
+    },
+    "void": {
+      "id": 28000023,
+      "name_zh": "虚空法术",
+      "source_key": "DarkMagic",
+      "type": "spell",
+      "rarity": "epic",
+      "cost": 5,
+      "name_en": "Void",
+      "deploy_anywhere": true,
+      "forms": {
+        "base": {
+          "sim_id": 104,
+          "units": [],
+          "notes": "每波按区域内目标数重新确定伤害档位。",
+          "spell": {"method": "tiered", "targets": ["ground", "air", "building", "tower"], "priority": "area", "radius_tiles": 2.5, "first_hit_s": 0.8, "interval_s": 1, "waves": 3, "target_bands": ["1", "2-4", "5+"], "damage_by_targets": [696, 335, 168], "tower_damage_by_targets": [97, 51, 35]}
+        }
+      }
+    },
+    "wall-breakers": {
+      "id": 26000058,
+      "name_zh": "攻城炸弹人",
+      "source_key": "Wallbreakers",
+      "type": "troop",
+      "rarity": "epic",
+      "cost": 2,
+      "name_en": "Wall Breakers",
+      "aliases": ["攻城炸彈人"],
+      "forms": {
+        "base": {
+          "sim_id": 83,
+          "units": [
+            {"key": "Wallbreaker", "name_zh": "攻城炸弹人", "role": "deploy", "count": 2, "hp": 330, "movement": "ground", "move_tiles_s": 2.4, "sight_tiles": 7.0, "collision_tiles": 0.4, "mass": 4, "deploy_s": 1.0, "attack": {"method": "impact", "pattern": "splash", "targets": ["building", "tower"], "priority": "buildings_only", "range_tiles": 0.5, "windup_s": 0.2, "damage": 302, "radius_tiles": 1.5, "single_use": true, "interval_s": null, "splash_targets": ["ground", "air", "building", "tower"]}}
+          ],
+          "stagger_s": 0.1
+        },
+        "ev1": {
+          "sim_id": 123,
+          "units": [
+            {"key": "Wallbreaker_EV1", "name_zh": "攻城炸弹人", "role": "deploy", "count": 2, "hp": 330, "movement": "ground", "move_tiles_s": 2.4, "sight_tiles": 7.0, "collision_tiles": 0.4, "mass": 4, "deploy_s": 1.0, "attack": {"method": "impact", "pattern": "splash", "targets": ["building", "tower"], "priority": "buildings_only", "range_tiles": 0.5, "windup_s": 0.2, "damage": 302, "radius_tiles": 1.5, "single_use": true, "interval_s": null, "splash_targets": ["ground", "air", "building", "tower"]}, "death": {"damage": 192, "radius_tiles": 2.0}},
+            {"key": "Wallbreaker_mini", "name_zh": "小炸弹人", "role": "death", "count": 1, "hp": 163, "movement": "ground", "move_tiles_s": 2.4, "sight_tiles": 7.0, "collision_tiles": 0.4, "mass": 4, "deploy_s": 1.0, "attack": {"method": "impact", "pattern": "splash", "targets": ["building", "tower"], "priority": "buildings_only", "range_tiles": 0.5, "windup_s": 0.2, "damage": 184, "radius_tiles": 1.5, "single_use": true, "interval_s": null, "splash_targets": ["ground", "air", "building", "tower"]}}
+          ],
+          "stagger_s": 0.1,
+          "cycles": 2,
+          "evolution": {"description": "被击破后释放继续冲向建筑的小炸弹人。"}
+        }
+      }
+    },
+    "witch": {
+      "id": 26000007,
+      "name_zh": "女巫",
+      "source_key": "Witch",
+      "type": "troop",
+      "rarity": "epic",
+      "cost": 5,
+      "name_en": "Witch",
+      "forms": {
+        "base": {
+          "sim_id": 71,
+          "units": [
+            {"key": "Witch", "name_zh": "女巫", "role": "deploy", "count": 1, "hp": 839, "movement": "ground", "move_tiles_s": 1.2, "sight_tiles": 5.5, "collision_tiles": 0.5, "mass": 8, "deploy_s": 1.0, "attack": {"method": "projectile", "pattern": "splash", "targets": ["ground", "air", "building", "tower"], "priority": "nearest_valid", "range_tiles": 5.5, "interval_s": 1.1, "windup_s": 0.7, "damage": 135, "radius_tiles": 1.5, "projectile_tiles_s": 12.0}},
+            {"key": "Skeleton", "name_zh": "骷髅兵", "role": "spawn", "count": 4, "hp": 81, "movement": "ground", "move_tiles_s": 1.8, "sight_tiles": 5.5, "collision_tiles": 0.5, "mass": 1, "deploy_s": 1.0, "attack": {"method": "melee", "pattern": "single", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 0.5, "interval_s": 1.1, "windup_s": 0.5, "damage": 81}, "spawn_interval_s": 7}
+          ]
+        },
+        "ev1": {
+          "sim_id": 142,
+          "units": [
+            {"key": "Witch_EV1", "name_zh": "女巫", "role": "deploy", "count": 1, "hp": 839, "movement": "ground", "move_tiles_s": 1.2, "sight_tiles": 5.5, "collision_tiles": 0.5, "mass": 8, "deploy_s": 1.0, "attack": {"method": "projectile", "pattern": "splash", "targets": ["ground", "air", "building", "tower"], "priority": "nearest_valid", "range_tiles": 5.5, "interval_s": 1.1, "windup_s": 0.7, "damage": 135, "radius_tiles": 1.5, "projectile_tiles_s": 12.0}},
+            {"key": "Skeleton", "name_zh": "骷髅兵", "role": "spawn", "count": 4, "hp": 81, "movement": "ground", "move_tiles_s": 1.8, "sight_tiles": 5.5, "collision_tiles": 0.5, "mass": 1, "deploy_s": 1.0, "attack": {"method": "melee", "pattern": "single", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 0.5, "interval_s": 1.1, "windup_s": 0.5, "damage": 81}, "spawn_interval_s": 7}
+          ],
+          "cycles": 1,
+          "evolution": {"description": "仅第一波骷髅死亡能回复女巫生命。", "heal_per_skeleton": 153, "max_hp": 1451}
+        }
+      }
+    },
+    "wizard": {
+      "id": 26000017,
+      "name_zh": "法师",
+      "source_key": "Wizard",
+      "type": "troop",
+      "rarity": "rare",
+      "cost": 5,
+      "name_en": "Wizard",
+      "aliases": ["法師"],
+      "forms": {
+        "base": {
+          "sim_id": 11,
+          "units": [
+            {"key": "Wizard", "name_zh": "法师", "role": "deploy", "count": 1, "hp": 755, "movement": "ground", "move_tiles_s": 1.2, "sight_tiles": 5.5, "collision_tiles": 0.5, "mass": 5, "deploy_s": 1.0, "attack": {"method": "projectile", "pattern": "splash", "targets": ["ground", "air", "building", "tower"], "priority": "nearest_valid", "range_tiles": 5.5, "interval_s": 1.4, "windup_s": 0.5, "damage": 304, "radius_tiles": 1.5, "projectile_tiles_s": 12.0}}
+          ]
+        },
+        "ev1": {
+          "sim_id": 141,
+          "units": [
+            {"key": "Wizard_EV1", "name_zh": "法师", "role": "deploy", "count": 1, "hp": 755, "shield_hp": 176, "movement": "ground", "move_tiles_s": 1.2, "sight_tiles": 5.5, "collision_tiles": 0.5, "mass": 5, "deploy_s": 1.0, "attack": {"method": "projectile", "pattern": "splash", "targets": ["ground", "air", "building", "tower"], "priority": "nearest_valid", "range_tiles": 5.5, "interval_s": 1.4, "windup_s": 0.5, "damage": 304, "radius_tiles": 1.5, "projectile_tiles_s": 12.0}}
+          ],
+          "cycles": 1,
+          "evolution": {"description": "护盾破裂时爆炸。", "shield_hp": 176}
+        },
+        "hero": {
+          "sim_id": 167,
+          "units": [
+            {"key": "WizardHero", "name_zh": "法师", "role": "deploy", "count": 1, "hp": 755, "movement": "ground", "move_tiles_s": 1.2, "sight_tiles": 5.5, "collision_tiles": 0.5, "mass": 5, "deploy_s": 1.0, "attack": {"method": "projectile", "pattern": "splash", "targets": ["ground", "air", "building", "tower"], "priority": "nearest_valid", "range_tiles": 5.5, "interval_s": 1.4, "windup_s": 0.5, "damage": 304, "radius_tiles": 1.5, "projectile_tiles_s": 12.0}},
+            {"key": "WizardHero_air", "name_zh": "飞行法师", "role": "ability", "count": 1, "hp": 755, "movement": "air", "move_tiles_s": 1.8, "sight_tiles": 5.5, "collision_tiles": 0.5, "mass": 5, "deploy_s": 1.0, "attack": {"method": "projectile", "pattern": "splash", "targets": ["ground", "air", "building", "tower"], "priority": "nearest_valid", "range_tiles": 5.5, "interval_s": 1.4, "windup_s": 0.5, "damage": 261, "radius_tiles": 1.5, "projectile_tiles_s": 12.0}}
+          ],
+          "ability": {"method": "ground_to_air", "description": "升空期间移速提高 50%，用旋风将敌军聚拢。", "cost": 1, "uses": 1, "cast_s": 0.95, "delay_s": 0.2, "duration_s": 3.5, "radius_tiles": 4}
+        }
+      }
+    },
+    "x-bow": {
+      "id": 27000008,
+      "name_zh": "X连弩",
+      "source_key": "Xbow",
+      "type": "building",
+      "rarity": "epic",
+      "cost": 6,
+      "name_en": "X-Bow",
+      "aliases": ["十字连弩", "X連弩"],
+      "forms": {
+        "base": {
+          "sim_id": 92,
+          "units": [
+            {"key": "Xbow", "name_zh": "X连弩", "role": "deploy", "count": 1, "hp": 1600, "movement": "fixed", "move_tiles_s": 0, "sight_tiles": 11.5, "collision_tiles": 0.6, "deploy_s": 3.5, "lifetime_s": 30.0, "attack": {"method": "projectile", "pattern": "single", "targets": ["ground", "building", "tower"], "priority": "nearest_valid", "range_tiles": 11.5, "interval_s": 0.4, "windup_s": 0.4, "damage": 61, "projectile_tiles_s": 32.0}}
+          ],
+          "notes": "长射程持续攻击地面，能锁定防御塔。"
+        }
+      }
+    },
+    "zap": {
+      "id": 28000008,
+      "name_zh": "电击法术",
+      "source_key": "Zap",
+      "type": "spell",
+      "rarity": "common",
+      "cost": 2,
+      "name_en": "Zap",
+      "aliases": ["電擊法術"],
+      "deploy_anywhere": true,
+      "forms": {
+        "base": {
+          "sim_id": 29,
+          "units": [],
+          "spell": {"method": "stun", "targets": ["ground", "air", "building", "tower"], "priority": "area", "radius_tiles": 2.5, "damage": 192, "tower_damage": 48, "stun_s": 0.5}
+        },
+        "ev1": {
+          "sim_id": 124,
+          "units": [],
+          "spell": {"method": "stun", "targets": ["ground", "air", "building", "tower"], "priority": "area", "radius_tiles": 2.5, "damage": 192, "tower_damage": 48, "stun_s": 0.5},
+          "cycles": 2,
+          "evolution": {"description": "第二次电击的半径扩大。", "second_radius_tiles": 3, "second_delay_s": 1.45}
+        }
+      }
+    },
+    "zappies": {
+      "id": 26000052,
+      "name_zh": "电击车小队",
+      "source_key": "MiniSparkys",
+      "type": "troop",
+      "rarity": "rare",
+      "cost": 4,
+      "name_en": "Zappies",
+      "aliases": ["電擊車小隊"],
+      "forms": {
+        "base": {
+          "sim_id": 79,
+          "units": [
+            {"key": "MiniZapMachine", "name_zh": "电击车小队", "role": "deploy", "count": 3, "hp": 529, "movement": "ground", "move_tiles_s": 1.2, "sight_tiles": 5.0, "collision_tiles": 0.6, "mass": 4, "deploy_s": 1.0, "attack": {"method": "electric", "pattern": "single", "targets": ["ground", "air", "building", "tower"], "priority": "nearest_valid", "range_tiles": 4.5, "interval_s": 2.3, "windup_s": 0.8, "damage": 117, "stun_s": 0.5}}
+          ],
+          "stagger_s": 0.1
+        }
+      }
+    }
+  },
+  "towers": {
+    "king": {
+      "key": "KingTower",
+      "name_zh": "国王塔",
+      "role": "tower",
+      "count": 1,
+      "hp": 4824,
+      "movement": "fixed",
+      "move_tiles_s": 0,
+      "sight_tiles": 7.0,
+      "collision_tiles": 1.4,
+      "attack": {
+        "method": "projectile",
+        "pattern": "single",
+        "targets": ["ground", "air", "building", "tower"],
+        "priority": "nearest_valid",
+        "range_tiles": 7.0,
+        "interval_s": 1.0,
+        "windup_s": 0.5,
+        "damage": 109,
+        "projectile_tiles_s": 20.0
+      },
+      "activation_required": true
+    },
+    "princess": {
+      "key": "PrincessTower",
+      "name_zh": "公主塔",
+      "role": "tower",
+      "count": 1,
+      "hp": 3052,
+      "movement": "fixed",
+      "move_tiles_s": 0,
+      "sight_tiles": 7.5,
+      "collision_tiles": 1.0,
+      "attack": {
+        "method": "projectile",
+        "pattern": "single",
+        "targets": ["ground", "air", "building", "tower"],
+        "priority": "nearest_valid",
+        "range_tiles": 7.5,
+        "interval_s": 0.8,
+        "windup_s": 0.8,
+        "damage": 109,
+        "projectile_tiles_s": 12.0
+      }
+    },
+    "cannoneer": {
+      "key": "Cannoneer",
+      "name_zh": "炮塔",
+      "role": "tower",
+      "count": 1,
+      "hp": 2616,
+      "movement": "fixed",
+      "move_tiles_s": 0,
+      "sight_tiles": 7.5,
+      "collision_tiles": 1.0,
+      "attack": {
+        "method": "projectile",
+        "pattern": "single",
+        "targets": ["ground", "air", "building", "tower"],
+        "priority": "nearest_valid",
+        "range_tiles": 7.5,
+        "interval_s": 2.2,
+        "windup_s": 0.8,
+        "damage": 320,
+        "projectile_tiles_s": 20.0
+      }
+    },
+    "dagger-duchess": {
+      "key": "DaggerDuchess",
+      "name_zh": "飞刀女爵",
+      "role": "tower",
+      "count": 1,
+      "hp": 2768,
+      "movement": "fixed",
+      "move_tiles_s": 0,
+      "sight_tiles": 7.5,
+      "collision_tiles": 1.0,
+      "attack": {
+        "method": "projectile",
+        "pattern": "single",
+        "targets": ["ground", "air", "building", "tower"],
+        "priority": "nearest_valid",
+        "range_tiles": 7.5,
+        "interval_s": 0.5,
+        "windup_s": 0.5,
+        "damage": 107,
+        "projectile_tiles_s": 20.0
+      },
+      "ammo": 8,
+      "recharge_s": 0.9,
+      "name_en": "Dagger Duchess",
+      "aliases": ["飞刀塔", "飞刀女爵塔", "飞刀公爵", "飞刀公爵塔"]
+    },
+    "royal-chef": {
+      "key": "ChefTower",
+      "name_zh": "皇家厨师",
+      "role": "tower",
+      "count": 1,
+      "hp": 2703,
+      "movement": "fixed",
+      "move_tiles_s": 0,
+      "sight_tiles": 7.5,
+      "collision_tiles": 1.0,
+      "attack": {
+        "method": "projectile",
+        "pattern": "single",
+        "targets": ["ground", "air", "building", "tower"],
+        "priority": "nearest_valid",
+        "range_tiles": 7.5,
+        "interval_s": 1.0,
+        "windup_s": 0.8,
+        "damage": 109,
+        "projectile_tiles_s": 12.0
+      },
+      "first_level_up_delay_s": 13,
+      "cooking_while_attacking_s": 76,
+      "cooking_while_idle_s": 23,
+      "cooking_one_idle_estimate_s": 35.4,
+      "name_en": "Royal Chef",
+      "aliases": ["煎饼塔", "厨师塔", "皇家厨师塔"]
+    }
+  }
+}

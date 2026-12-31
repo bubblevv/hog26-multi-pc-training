@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2.6 速猪 · 蒸馏对战复盘</title>
+<style>
+:root{color-scheme:dark;--bg:#090f19;--ink:#eef5fe;--muted:#a4b6c9;--mint:#6ce4bd;--line:#293a50;--panel:#111d2d;--blue:#95c8ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Microsoft YaHei UI","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+main{margin:auto;padding:14px 14px 32px;max-width:min(1430px,max(980px,calc(177.78vh - 340px)))}
+button,select,input{font:inherit;cursor:pointer;color:inherit;accent-color:var(--mint)}
+button,select{border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:6px 12px;line-height:1.45;min-height:35px}
+button:hover,select:hover,button[aria-pressed=true]{border-color:var(--mint);color:var(--mint);background:#133132}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #f3cf82;outline-offset:3px}
+nav,.controls,.scrub,.presets,.case,.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+nav{justify-content:space-between;margin-bottom:10px}
+.presets{gap:5px}
+.presets button{padding:6px 10px;font-size:14px}
+#seat,#play{font-weight:bold}
+canvas{display:block;width:100%;background:#101b2a;border:1px solid var(--line);border-radius:14px;cursor:pointer;touch-action:manipulation}
+#play{background:var(--mint);color:#062b29;min-width:84px}
+.controls{font-size:14px;justify-content:space-between}
+.scrub{height:37px;flex-wrap:nowrap}
+.scrub input{width:100%;margin:0 6px;height:24px}
+time{font:600 14px Consolas,monospace;color:var(--muted);min-width:4em}
+#now{color:var(--mint)}
+.case{margin:15px 0;padding:14px 0;border-top:1px solid var(--line);color:var(--muted)}
+.case select{color:var(--ink);max-width:100%}
+#sample{flex:1;min-width:min(100%,250px)}
+#hand{font-size:14px;color:#b8cce2}
+#story{font-size:16px;margin:13px 0 6px}
+#result{color:var(--ink);font-size:15px;font-weight:600}
+p{margin:.5em 0}
+small,.note{font-size:14px;color:var(--muted)}
+.explain{margin-top:18px;padding:16px 20px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+table{width:100%;font-size:15px;text-align:left;border-collapse:collapse;margin:10px 0}
+th,td{padding:9px 6px;border-bottom:1px solid var(--line)}
+th,summary{font-weight:600}
+summary{cursor:pointer;color:var(--blue)}
+td strong{color:var(--mint)}
+h2{font-size:18px;line-height:1.35;margin:0 0 8px}
+details{margin-top:14px}
+@media(max-width:900px){
+  main{padding:10px}
+  .presets{flex-wrap:nowrap;overflow-x:auto;max-width:100%;padding-bottom:2px}
+  .presets button{white-space:nowrap}
+  .controls,.row,.case{gap:6px}
+  nav{gap:6px}
+  button,select{font-size:14px;padding:6px 9px}
+}
+@media(max-width:680px){
+  .explain{padding:12px}
+  td,th{font-size:13px;padding:7px 3px}
+  .controls{margin-bottom:4px}
+  .scrub{height:33px}
+  #seat{margin-left:auto}
+  #story{font-size:15px}
+  #hand{width:100%}
+}
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="快速选择">
+  <div class="presets" id="presets"></div>
+  <div class="row"><button id="seat" aria-pressed="false">换边</button>
+  <button id="view" aria-pressed="false">看全场</button></div>
+</nav>
+<canvas id="screen" width="1440" height="810" aria-label="两套防守同一时刻的战术图，速猪一方始终在下方。单击播放或暂停。"></canvas>
+<div class="scrub"><time id="now">0.00 s</time><input id="slider" aria-label="进度，每格 0.05 秒" min="0" value="0" type="range"><time id="end"></time></div>
+<section class="controls" aria-label="播放控制">
+  <div class="row">
+    <button id="play">播放</button><button id="reset">重播</button>
+    <button id="back" title="左方向键" aria-label="前一刻">−0.05</button><button id="step" title="右方向键" aria-label="后一刻">+0.05</button>
+    <select id="speed" aria-label="播放速度"><option value=".25">0.25 倍</option><option value=".5">0.5 倍</option><option value="1" selected>1 倍</option><option value="2">2 倍</option><option value="4">4 倍</option></select>
+  </div>
+  <div class="row">
+    <button id="first" title="绿色方案的第一手">第一手</button><button id="second" title="绿色方案的第二手">第二手</button><button id="contact">首次掉血</button><button id="clear">清场</button><button id="finish">结算</button>
+  </div>
+</section>
+<div class="case">
+  <select id="group" aria-label="对照类别"></select>
+  <select id="sample" aria-label="起手及种子"></select>
+  <button id="prev" aria-label="上一组">上一组</button><button id="next" aria-label="下一组">下一组</button>
+  <div id="hand"></div>
+</div>
+<section aria-label="本局要点">
+  <div id="result" aria-live="polite"></div>
+  <p id="story"></p>
+  <p class="note" id="check"></p>
+</section>
+<section class="explain">
+  <h2>同一起手，换边再守一次</h2>
+  <p class="note">一组含原席、换边两局。两次都没掉塔血才计入零损。平均用费按每组的实际出牌计算。</p>
+  <table><thead><tr><th>测试范围</th><th>对照零损</th><th>专项零损</th><th>平均用费</th></tr></thead><tbody id="summary"></tbody></table>
+  <div class="note" id="limits"></div>
+  <details><summary>怎样读图和复现这次对照</summary>
+    <p>红色代表对手，蓝色或绿色代表速猪。圆点旁的短线显示行进路径，黄环标记点击格。缩放视图跟随本路，另一座塔的输出和所有塔伤都计入结算。点击「看全场」可固定全图。</p>
+    <p>时间从敌方点击起算。每刻 0.05 秒，格子以速猪视角左下角为原点。换边交换物理席位，统一让己方在图下方。「第一手」「第二手」跳到绿色方案的出牌时刻，单位生效有部署延迟。空格播放或暂停，方向键逐刻查看。</p>
+    <p>桥头两模型在相同候选中选第一名，含预先设计的左右两条卡位路线。专项只对精确桥头、两张牌都在手的场景验证。延迟与邻格对照是人为改动的脚本，不计入模型成绩。</p>
+    <p>巨人组比较冻结试训模型与时机蒸馏模型。两边各自排序后用引擎从 8 条候选中挑选，蒸馏侧有额外架炮时间可选。双方都是 16 级，公主塔。对手只下第一张牌，直到双方残兵和弹道消失都不再补牌。结算仅反映本波。</p>
+    <p class="note" id="source"></p>
+  </details>
+</section>
+</main>
+<script>
+'use strict';
+const db=/*REPLAY_DATA*/;
+const $=id=>document.getElementById(id), canvas=$('screen'), ctx=canvas.getContext('2d');
+const ink='#f1f6ff', muted='#a9bbd1', mint='#66e2b6', red='#ff827a', blue='#8ec6ff', gold='#ffda88';
+const color=[blue,mint], names=['野猪','火枪手','冰人','加农炮','小骷髅','冰灵','火球','滚木','巨人'];
+const pieces=['猪','枪','冰','炮','骷','灵','火','木','巨'];
+const groups={archive:'桥头野猪 · 原存档',fresh:'桥头野猪 · 新起手',delay:'两手一起延迟',shift:'敌人横移一格',giant:'巨人 · 时机蒸馏'};
+const presets=[
+  ['左桥卡位','archive',2026134006],['右桥换序','archive',2026135006],
+  ['新起手','fresh',2026160080],['晚 0.10 秒','delay',2026134006,2],
+  ['横移一格','shift',2026134006],['巨人架炮','giant',1841006067],['巨人省费','giant',1841006269]
+];
+const time=t=>(t/20).toFixed(2), clamp=(x,l,h)=>Math.min(h,Math.max(l,x));
+const shortCost=n=>Number(n.toFixed(3)).toString();
+const engine='RoyaleSim '+db.engine;
+let row, seat=0, runs, last, tick=0, full=false, small=false, playing=false, anchor=0, start=0, rate=1;
+const isRight=()=>row.enemy[2]>=9;
+function sides(){
+  if(row.kind==='delay')return ['准时卡位','两手晚 '+time(row.lag)+' 秒'];
+  if(row.kind==='shift')return ['通用单牌模型','照搬桥头卡位'];
+  if(row.kind==='giant')return ['冻结试训模型','时机蒸馏模型'];
+  return ['通用单牌模型','桥头专项模型'];
+}
+function title(){
+  const lane=isRight()?'右':'左';
+  if(row.kind==='giant')return lane+'路'+({base:'',ev1:'觉醒',hero:'精英'})[row.enemy[1]]+'巨人  /  防守时机';
+  if(row.kind==='delay')return lane+'桥野猪  /  两手晚 '+time(row.lag)+' 秒';
+  if(row.kind==='shift')return lane+'桥野猪  /  进场横移一格';
+  return lane+'桥野猪  /  3 费卡位';
+}
+function text(s,x,y,size=20,c=ink,w=500,align='left'){
+  ctx.fillStyle=c;ctx.textAlign=align;ctx.textBaseline='middle';
+  ctx.font=w+' '+size+'px "Microsoft YaHei UI","Microsoft YaHei","PingFang SC",sans-serif';
+  ctx.fillText(s,x,y);
+}
+function box(x,y,w,h,r,c,border){
+  ctx.beginPath();ctx.roundRect(x,y,w,h,r);
+  if(c){ctx.fillStyle=c;ctx.fill()}
+  if(border){ctx.strokeStyle=border;ctx.lineWidth=1.5;ctx.stroke()}
+}
+function dot(x,y,r,c,stroke,line=1.5){
+  ctx.beginPath();ctx.arc(x,y,r,0,2*Math.PI);
+  if(c){ctx.fillStyle=c;ctx.fill()}
+  if(stroke){ctx.lineWidth=line;ctx.strokeStyle=stroke;ctx.stroke()}
+}
+function line(x,y,u,v,c,w=1){
+  ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(u,v);ctx.lineWidth=w;ctx.strokeStyle=c;ctx.stroke();
+}
+function hpAt(run,t){
+  const hp=[...run.hp];
+  for(const [when,i,dmg] of run.hits){if(when>t)break;hp[i]-=dmg}
+  return hp;
+}
+function damage(run,t,foe){
+  return run.hits.reduce((a,[when,i,v])=>a+(when<=t&&(i>=3)===foe?v:0),0);
+}
+function map(run,t,accent,hp){
+  const f=run.frames[Math.min(t,run.frames.length-1)];
+  const width=388,height=442;
+  ctx.save();ctx.beginPath();ctx.roundRect(0,0,width,height,14);ctx.clip();
+  const right=isRight();
+  const after=Math.max(...runs.map(r=>r.clear));
+  const travel=clamp((t-after-5)/118,0,1);
+  const scale=full?height/32:height/16.8;
+  const middle=full?9:(right?11.9:6.1);
+  const high=full?32:(19.7+10.4*travel);
+  const X=x=>width*.5+(x-middle)*scale, Y=y=>(high-y)*scale;
+  box(0,0,width,height,0,'#101a29');
+  ctx.save();ctx.beginPath();ctx.rect(X(0),Y(32),18*scale,32*scale);ctx.clip();
+  box(X(0),Y(32),18*scale,32*scale,0,'#183443');
+  box(X(0),Y(32),18*scale,16*scale,0,'#343143');
+  for(let x=0;x<=18;x++)line(X(x),Y(32),X(x),Y(0),'#c8e5f318');
+  for(let y=0;y<=32;y++)line(X(0),Y(y),X(18),Y(y),'#c8e5f318');
+  for(const x of [3.5,14.5]){
+    line(X(x),Y(8),X(x),Y(24),'#b6cedb0c',scale*3);
+    ctx.setLineDash([5,8]);line(X(x),Y(8),X(x),Y(24),'#b6cedb38',2);ctx.setLineDash([]);
+  }
+  box(X(0),Y(17),18*scale,2*scale,0,'#13506a');
+  for(let i=0;i<30;i++){
+    const x=(i*3.83+t*.012)%19-1,y=15.25+(i*2.78)%1.5;
+    line(X(x),Y(y),X(x+.46),Y(y),'#3e8aa883',2);
+  }
+  for(const x of [3.5,14.5]){
+    box(X(x-1.46),Y(17.12),2.92*scale,2.24*scale,4,'#725f4a','#b6a080');
+    for(let i=-2;i<=2;i++)line(X(x-1.32),Y(16+i*.36),X(x+1.32),Y(16+i*.36),'#ad977a',scale*.24);
+  }
+  ctx.restore();
+  const towers=[[9,3],[3.5,6.5],[14.5,6.5],[9,29],[3.5,25.5],[14.5,25.5]];
+  towers.forEach(([gx,gy],i)=>{
+    let x=X(gx),y=Y(gy),d=scale*(i%3===0?1.52:1.22);
+    if(y<-d||y>height+d||x<0||x>width)return;
+    const fg=i<3?accent:red;
+    const hit=run.hits.findLast(h=>h[1]===i&&h[0]<=t&&t-h[0]<18);
+    box(x-d,y-d,d*2,d*2,7,hit?'#6c3b43':'#101f30',fg+'ad');
+    box(x-d*.77,y-d*.77,d*1.54,d*1.54,6,fg+'23');
+    const u=d*.1;
+    ctx.fillStyle=fg;ctx.beginPath();
+    for(const [a,b] of [[-5,4],[-4,-2],[-6,-2],[-6,-5],[-3,-5],[-3,-3],[-1,-3],[-1,-5],[1,-5],[1,-3],[3,-3],[3,-5],[6,-5],[6,-2],[4,-2],[5,4]])ctx.lineTo(x+a*u,y+b*u);
+    ctx.fill();
+    if(i%3!==0){
+      const yy=y+(i<3?1:-1)*(d+13);
+      box(x-31,yy-11,62,22,5,'#0b1421');
+      text(hp[i],x,yy,16,fg,700,'center');
+      if(hit){
+        const alpha=1-(t-hit[0])/18;
+        ctx.save();ctx.globalAlpha=alpha;
+        text('−'+hit[2],x+Math.sign(width/2-x)*(d+35),y-18*(1-alpha),23,gold,800,'center');ctx.restore();
+      }
+    }
+  });
+  const latest=run.events.findLast(e=>e.t<=t);
+  for(const e of run.events){
+    const age=t-e.t;if(age<0||age>18)continue;
+    const x=X(e.tap[0]+.5),y=Y(e.tap[1]+.5);
+    ctx.save();ctx.globalAlpha=1-age/20;
+    dot(x,y,scale*(.7+age*.05),gold+'30',gold,2.4);ctx.restore();
+    if(age<10&&e===latest){
+      const label=names[CARDS_BY_KEY[e.key]],u=clamp(x,40,width-40),v=Math.max(17,y-45);
+      box(u-35,v-12,70,24,6,'#172132ee');
+      text(label,u,v,17,gold,700,'center');
+    }
+  }
+  for(const [side,,x,y,r] of f[4])if(r>0&&r<10)dot(X(x),Y(y),r*scale,(side?red:accent)+'30');
+  for(const [side,id,x,y,tx,ty,radius] of f[3]){
+    const col=side?red:gold;
+    if(id===7)box(X(x)-scale*1.6,Y(y)-5,scale*3.2,10,5,'#bd895c',gold);
+    else{dot(X(tx),Y(ty),scale*(radius||1),col+'23',col+'a0');dot(X(x),Y(y),8,col)}
+  }
+  for(const [side,x,y,tx,ty] of f[2]){
+    const a=Math.atan2(ty-y,tx-x),col=side?'#ffb29c':'#d0f6fe';
+    line(X(x),Y(y),X(x)-Math.cos(a)*9,Y(y)+Math.sin(a)*9,col,2.5);
+    dot(X(x),Y(y),3,col);
+  }
+  for(const [uid,side] of f[1]){
+    ctx.beginPath();
+    for(let i=Math.max(0,t-30);i<=t&&i<run.frames.length;i+=2){
+      const a=run.frames[i][1].find(u=>u[0]===uid);
+      if(a)ctx.lineTo(X(a[3]),Y(a[4]));
+    }
+    ctx.strokeStyle=side?'#ff8b84ac':accent+'77';ctx.lineWidth=side?3:2;ctx.stroke();
+  }
+  for(const [,side,id,gx,gy,hp,max,delay] of [...f[1]].sort((a,b)=>a[1]-b[1])){
+    const x=X(gx),y=Y(gy),c=side?red:accent;
+    const r=(full ? .76 : 1)*(id===4?10.8:id===5?11.5:id===8?21:side?18:16);
+    ctx.save();if(delay>0)ctx.globalAlpha=.72;
+    dot(x,y,r+2,'#0b1927');
+    if(id===3)box(x-r,y-r,r*2,r*2,6,'#163445',c);
+    else dot(x,y,r,side?'#713543':'#11364b',c,2.2);
+    text(pieces[id],x,y,Math.round(r*1.08),ink,700,'center');
+    if(delay>0){ctx.beginPath();ctx.arc(x,y,r+4,-Math.PI/2,Math.PI*(1.5-delay/10));ctx.strokeStyle=gold;ctx.lineWidth=2.5;ctx.stroke()}
+    else if(id!==4 || hp<max){
+      box(x-r,y-r-8,r*2,5,2,'#0a1221');box(x-r,y-r-8,r*2*hp/max,5,2,c);
+    }
+    ctx.restore();
+  }
+  ctx.restore();
+}
+
+const CARDS_BY_KEY={'hog-rider':0,musketeer:1,'ice-golem':2,cannon:3,skeletons:4,'ice-spirit':5,fireball:6,'the-log':7,giant:8};
+function panel(i,t){
+  const accent=color[i],run=runs[i],side=row.sides[i],hp=hpAt(run,t);
+  const loss=damage(run,t,false),gain=damage(run,t,true);
+  const spent=run.events.filter(e=>!e.side&&e.t<=t).reduce((a,e)=>a+e.cost,0);
+  const frame=run.frames[Math.min(t,run.frames.length-1)];
+  const enemy=frame[1].filter(u=>u[1]);
+  box(0,0,682,582,18,'#132136','#304158');
+  box(22,22,7,26,3,accent);
+  text(sides()[i],42,35,26,accent,700);
+  text('本波结算',420,35,17,muted,500);
+  text(side.cost+' 费   /   掉 '+side.loss[seat]+' 血',656,35,21,ink,700,'right');
+  ctx.save();ctx.translate(18,68);map(run,t,accent,hp);ctx.restore();
+  text('出牌时刻',431,82,18,muted,600);
+  text('点击格',654,82,17,muted,500,'right');
+  const events=run.events.filter(e=>!e.side);
+  events.forEach((e,k)=>{
+    const y=118+53*k, past=t>=e.t,active=past&&t-e.t<21;
+    if(active)box(420,y-21,248,43,8,'#253b4e');
+    text(time(e.t),430,y,20,past?accent:muted,600);
+    text(names[CARDS_BY_KEY[e.key]],492,y,20,past?ink:muted,600);
+    text('('+e.tap.join(',')+')',655,y,18,past?ink:muted,500,'right');
+  });
+  line(428,273,657,273,'#32445b',1.4);
+  const status=t>=run.clear?'已清场':enemy.length?'剩 '+enemy.reduce((a,u)=>a+u[5],0)+' 血':'部署中';
+  text(row.kind==='giant'?'巨人':'野猪',430,302,19,muted,600);
+  text(status,655,302,21,t>=run.clear?mint:red,700,'right');
+  text('当前已用',430,346,19,muted,600);text(spent+' 费',655,346,23,ink,700,'right');
+  text('我方塔损',430,392,19,muted,600);text(loss,655,392,28,loss?red:accent,750,'right');
+  text('对方塔损',430,437,19,muted,600);text(gain,655,437,24,gain?gold:ink,700,'right');
+  const mana=frame[0]/1000;
+  text(t>=run.frames.length?'结算余费':'当前圣水',430,480,18,muted,600);text(mana.toFixed(1),655,480,20,'#ddb5fa',650,'right');
+  for(let k=0;k<10;k++){
+    const x=431+k*22.5;
+    box(x,498,19,9,3,'#34445a');
+    if(mana>k)box(x,498,19*Math.min(1,mana-k),9,3,'#cd9ef8');
+  }
+  const clear=t>=run.clear;
+  dot(32,546,5,clear?mint:gold);
+  text(clear?time(run.clear)+' 秒清场':'进攻单位在场或部署中',49,546,19,clear?mint:muted,600);
+  text('反打共 '+side.gain[seat]+' 点',656,546,19,muted,500,'right');
+}
+function cue(t){
+  const a=row.sides[0],b=row.sides[1],k=row.kind,clear=Math.max(...runs.map(r=>r.clear));
+  const live=runs.flatMap(r=>r.hits.filter(h=>h[1]<3)).sort((x,y)=>x[0]-y[0]);
+  const defense=live.length?live[0][0]:clear;
+  if(t>=clear){
+    const diff=b.gain[seat]-a.gain[seat];
+    if(t>=last-1)return '结算  /  '+(k==='delay'?'准时与延迟':k==='shift'?'通用与照搬':'对照与专项')+'分别掉 '+a.loss[seat]+'、'+b.loss[seat]+' 血，反打分别造成 '+a.gain[seat]+'、'+b.gain[seat]+' 点伤害。';
+    if(!a.gain[seat]&&!b.gain[seat])return '结算  /  这波都守住了，双方方案都未对敌塔造成伤害。';
+    if(k==='delay'||k==='shift')return '结算  /  本波双方都已清场。继续看存活部队能打多少塔血。';
+    return '反打  /  对手不再补牌。'+(diff?'本席专项残兵最终'+(diff<0?'少打':'多打')+'了 '+Math.abs(diff)+' 点塔血。':'两套方案最后打出的塔伤相同。');
+  }
+  if(k==='shift')return '邻格  /  对面横移一格。绿色方案照搬原路线，专项模型在这个格子不会触发。';
+  if(k==='delay')return '时机  /  保持落点和顺序，只把两次点击都推迟 '+time(row.lag)+' 秒。'+(t>=defense?'这席多掉 '+(b.loss[seat]-a.loss[seat])+' 血。':'注意野猪离塔的距离。');
+  if(k==='giant')return row.seed===1841006067?'时机  /  加农炮位置相同。蒸馏模型晚架 1.50 秒，两席也都守住了。':
+    row.seed===1841006269?'省费  /  蒸馏模型在小骷髅后直接下火枪手，省下了中间的 3 费加农炮。':'巨人  /  两边都能零损守塔。比较出牌顺序、加农炮位置与消耗。';
+  if(t>=defense&&live.length)return '塔伤  /  '+time(defense)+' 秒，通用方案首次掉 '+live[0][2]+' 血。专项用两张小牌把野猪挡在塔前。';
+  if(t<b.plan[0][0])return '观察  /  '+(isRight()?'右路等到第 2.00 秒，先冰人，再小骷髅。':'小骷髅和冰人都在手。看野猪过桥后，两边怎样接第一波。');
+  if(t<=b.plan[1][0]+24)return '落点  /  '+(isRight()?'冰人靠外侧，小骷髅补在内侧。两次点击只隔 0.05 秒。':'两张牌都点在 (3,10)，小骷髅先下，冰人只晚 0.05 秒。');
+  return '走位  /  红色轨迹是野猪的实际路径。看小骷髅和冰人怎样挡住野猪，给塔争取时间。';
+}
+function draw(t){
+  tick=clamp(Math.round(t),0,last);
+  const W=canvas.width,H=canvas.height;
+  box(0,0,W,H,0,'#0c1626');
+  text('2.6 速猪    /    '+(row.kind==='giant'?'时机蒸馏':'桥头专项')+'    /    '+engine,32,28,18,muted,600);
+  text(title(),30,72,small?26:34,ink,750);
+  if(!small){
+    text((seat?'换边':'原席')+'     ·     '+row.mana/1000+' 费起手     ·     16 级公主塔     ·     种子 '+row.seed,1172,51,19,muted,500,'right');
+    box(1202,20,206,63,12,'#182b42');
+    text(time(tick)+' s',1223,52,28,ink,700);text('#'+tick,1389,52,18,mint,650,'right');
+  }else text((seat?'换边':'原席')+'  '+time(tick)+' s',W-28,69,22,mint,600,'right');
+  for(let i=0;i<2;i++){
+    ctx.save();ctx.translate(small?19:28+i*700,small?98+i*596:105);
+    panel(i,tick);ctx.restore();
+  }
+  const y=small?1306:719;
+  const note=cue(tick);
+  if(small){
+    const n=28;
+    text(note.slice(0,n),25,y,22,ink,600);
+    text(note.slice(n),25,y+32,22,ink,600);
+  }else{
+    const [key,body]=note.split('  /  ');
+    box(30,711,85,37,8,'#1b3840');
+    text(key,72,729,20,mint,700,'center');text(body,133,729,23,ink,550);
+    text('敌方落点  ('+row.enemy.slice(2).join(',')+')      ·      我方起手  '+row.blue.slice(0,4).map(i=>names[i]).join('  /  ')+'      ·      下一张  '+names[row.blue[4]],31,778,19,muted,500);
+    text('单波模拟    ·    速猪视角',1407,778,18,muted,550,'right');
+  }
+  const progress=tick/last;
+  box(0,H-5,W,5,0,'#23364c');box(0,H-5,W*progress,5,0,mint);
+  $('now').textContent=time(tick)+' s';$('slider').value=tick;
+}
+
+function pause(){
+  playing=false;$('play').textContent=tick>=last?'重播':'播放';
+}
+function seek(t){
+  draw(t);pause();
+}
+function animate(now){
+  if(!playing)return;
+  const at=Math.floor(start+(now-anchor)*rate/50);
+  if(at!==tick)draw(at);
+  if(tick>=last)pause();
+  else requestAnimationFrame(animate);
+}
+function play(){
+  if(playing)return;
+  if(tick>=last)draw(0);
+  playing=true;start=tick;anchor=performance.now();
+  $('play').textContent='暂停';
+  requestAnimationFrame(animate);
+}
+function toggle(){if(playing)pause();else play()}
+function layout(){
+  small=window.innerWidth<=680;
+  canvas.width=small?720:1440;canvas.height=small?1372:810;
+  draw(tick);
+}
+function describe(){
+  const [a,b]=row.sides, kind=row.kind;
+  const drop=a.loss[seat]-b.loss[seat],saved=a.cost-b.cost;
+  $('result').textContent=sides().map((n,i)=>{
+    const r=row.sides[i];return n+' · '+r.cost+' 费，掉 '+r.loss[seat]+' 血，反打 '+r.gain[seat];
+  }).join('　 / 　');
+  let story='';
+  if(kind==='delay')story='两张牌都晚 '+time(row.lag)+' 秒。'+(b.loss[0]!==b.loss[1]?'只看一席会得出不同结论。':'原席和换边的塔损相同。')+'两次点击间隔仍为 0.05 秒。';
+  else if(kind==='shift')story='野猪从外侧向内横移一格。专项模型在邻格不会触发，绿色方案仅演示照搬原路线的后果。';
+  else if(kind==='giant')story='这组两席都零损。'+(saved?'蒸馏模型省了 '+saved+' 费。':'两边花费相同。')+'17 组里只有一组少花了 3 费，整体塔损持平。';
+  else story=(kind==='fresh'?'这四张起手牌的组合未参与桥头专项拟合。':'这组的可见局面在拟合时出现过。')+
+    (drop?'专项少掉 '+drop+' 点塔血。':'两边都没掉血。')+
+    (saved>0?'专项还省了 '+saved+' 费。':saved<0?'专项多用 '+(-saved)+' 费。':'两边花费相同。')+
+    (b.gain[seat]<a.gain[seat]?'这一席的代价是残兵少打了 '+(a.gain[seat]-b.gain[seat])+' 点塔血。':'');
+  $('story').textContent=story;
+  $('check').textContent='两席塔损（原席 / 换边）　'+sides().map((n,i)=>n+' '+row.sides[i].loss.join(' / ')).join('　·　');
+  $('hand').textContent='起手　'+row.blue.slice(0,4).map(i=>db.cards[i]).join('、')+'　·　下一张 '+db.cards[row.blue[4]]+'　·　'+row.mana/1000+' 费　·　敌方 ('+row.enemy.slice(2).join(',')+')';
+}
+function choice(r){
+  let title=(r.enemy[2]<9?'左':'右')+'路 '+r.seed;
+  if(r.kind==='delay')title+=' · 晚 '+time(r.lag)+' 秒';
+  if(r.kind==='giant')title+=' · '+({base:'普通',ev1:'觉醒',hero:'精英'})[r.enemy[1]];
+  return title+'　'+r.sides.map(m=>m.cost+'费 / '+Math.max(...m.loss)+'伤').join('  →  ');
+}
+function loadRow(next,at=0){
+  pause();
+  row=next;
+  runs=row.sides.map(s=>db.traces[s.traces[seat]]);
+  last=Math.max(...runs.map(r=>r.frames.length-1));
+  $('slider').max=last;$('end').textContent=time(last)+' s';
+  $('seat').textContent=seat?'返回原席':'换边';$('seat').setAttribute('aria-pressed',String(Boolean(seat)));
+  const contact=runs.flatMap(r=>r.hits.filter(h=>h[1]<3).map(h=>h[0]));
+  $('contact').textContent=contact.length?'首次掉血':'看防守';
+  $('contact').onclick=()=>seek(contact.length?Math.min(...contact):Math.min(...runs.map(r=>r.clear))-10);
+  const times=row.sides[1].plan.map(m=>m[0]);
+  for(const [i,id] of ['first','second'].entries()){
+    $(id).disabled=times[i]===undefined;
+    $(id).textContent=['第一手','第二手'][i]+(times[i]===undefined?'':' '+time(times[i]));
+    $(id).onclick=()=>seek(times[i]);
+  }
+  $('group').value=row.kind;
+  $('sample').replaceChildren(...db.rows.flatMap((r,i)=>r.kind===row.kind?[new Option(choice(r),i)]:[]));
+  $('sample').value=db.rows.indexOf(row);
+  for(const [i,button] of [...$('presets').children].entries()){
+    const [,k,s,l=0]=presets[i];
+    button.setAttribute('aria-pressed',String(k===row.kind&&s===row.seed&&l===row.lag));
+  }
+  describe();seek(at);
+}
+function choose(kind,seed,lag=0){
+  return db.rows.find(r=>r.kind===kind&&r.seed===seed&&r.lag===lag);
+}
+function cycle(delta){
+  const list=$('sample');
+  list.selectedIndex=(list.selectedIndex+delta+list.length)%list.length;list.onchange();
+}
+for(const [k,name] of Object.entries(groups)){
+  $('group').add(new Option(name+' · '+db.rows.filter(r=>r.kind===k).length+' 组',k));
+}
+for(const [name,k,seed,lag] of presets){
+  const b=document.createElement('button');b.textContent=name;
+  b.onclick=()=>{loadRow(choose(k,seed,lag));play()};$('presets').append(b);
+}
+for(const [k,summary] of Object.entries(db.summary)){
+  const [a,b]=summary.sides,n=summary.n;
+  const tr=$('summary').insertRow();
+  tr.insertCell().textContent=groups[k];
+  tr.insertCell().textContent=a.zero+' / '+n;
+  const strong=document.createElement('strong');strong.textContent=b.zero+' / '+n;tr.insertCell().append(strong);
+  tr.insertCell().textContent=shortCost(a.cost/n)+' → '+shortCost(b.cost/n);
+}
+$('limits').textContent='原存档 16 组只有 '+db.bridge.uniquePublic+' 种可见局面，都在拟合中出现过，其中 '+db.bridge.repeatedSeeds.length+' 个种子编号与开发集重合，来路不同。新起手用另外 '+db.summary.fresh.hands+' 种四张组合，每种轮换 4 张可见下一张，左右桥各测一次。只验证两处精确桥头，不能推算整局胜率。';
+$('source').textContent=engine+' · '+db.rows.length+' 组，每组两种方案各换边复算。桥头模型 '+db.bridge.modelHash.slice(0,12)+'，巨人时机模型 '+db.giant.modelHash.slice(0,12)+'。';
+$('play').onclick=canvas.onclick=toggle;
+$('reset').onclick=()=>{seek(0);play()};
+$('slider').oninput=e=>seek(+e.target.value);
+$('back').onclick=()=>seek(tick-1);$('step').onclick=()=>seek(tick+1);
+$('clear').onclick=()=>seek(Math.max(...runs.map(r=>r.clear)));
+$('finish').onclick=()=>seek(last);
+$('view').onclick=()=>{full=!full;$('view').textContent=full?'看局部':'看全场';$('view').setAttribute('aria-pressed',String(full));draw(tick)};
+$('seat').onclick=()=>{seat=1-seat;loadRow(row,tick)};
+$('speed').onchange=()=>{rate=+$('speed').value;start=tick;anchor=performance.now()};
+$('group').onchange=()=>loadRow(db.rows.find(r=>r.kind===$('group').value));
+$('sample').onchange=()=>loadRow(db.rows[+$('sample').value]);
+$('prev').onclick=()=>cycle(-1);$('next').onclick=()=>cycle(1);
+document.addEventListener('keydown',e=>{
+  if(e.altKey||e.metaKey||e.ctrlKey||['INPUT','SELECT'].includes(e.target.tagName))return;
+  if(e.code==='Space'){e.preventDefault();toggle()}
+  if(e.code==='ArrowLeft'||e.code==='ArrowRight'){e.preventDefault();seek(tick+(e.code==='ArrowRight'?1:-1))}
+});
+window.addEventListener('resize',layout);
+const args=new URLSearchParams(location.search);
+seat=Number(args.get('seat')==='1');
+loadRow(choose(args.get('kind'),Number(args.get('seed')),Number(args.get('lag')))||choose('archive',2026134006),Number(args.get('tick'))||0);
+layout();
+if(!args.has('tick')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)play();
+</script>
+</body>
+</html>

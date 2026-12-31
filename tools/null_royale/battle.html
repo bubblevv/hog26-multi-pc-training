@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2.6 速猪 · 皇家巨人桥头防守</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;color:#e8f2f7;background:#09131f;font:15px/1.4 "Microsoft YaHei UI","Microsoft YaHei",sans-serif}
+main{width:min(100%,1600px,calc((100dvh - 143px)*1.6));min-width:min(900px,100%);margin:0 auto;padding:0 12px}
+nav,footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 0}
+nav strong{font-size:17px;letter-spacing:.06em;margin-right:auto}
+nav a{margin:0 6px;color:#91e7d0;text-decoration:none}button,select{background:#1e3244;border:1px solid #32495c;color:inherit;font:inherit;font-size:14px;border-radius:8px;cursor:pointer;padding:7px 11px}
+button:hover{background:#33516a}button[aria-pressed=true],#play{background:#8de9d0;color:#082a29;border-color:transparent;font-weight:bold}
+#play{min-width:76px}#wrap{position:relative;aspect-ratio:8/5;overflow:hidden;border-radius:16px;background:#132331}
+canvas,#poster{display:block;width:100%;height:100%;object-fit:contain}
+#poster{position:absolute;inset:0;pointer-events:none}#poster[hidden]{display:none}
+#seek{flex:1;min-width:85px;accent-color:#8de9d0;cursor:pointer}
+#time{font-size:13px;font-variant-numeric:tabular-nums}
+small{display:block;color:#a5bace;font-size:12px;margin-bottom:7px}
+a{color:#8de9d0}
+#options{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:0 0 8px;color:#c6d6df}
+#options[hidden]{display:none}
+#options select{margin-left:5px;padding:4px 8px}
+#options span{font-size:13px}
+main:has(#options:not([hidden])){width:min(100%,1600px,calc((100dvh - 186px)*1.6))}
+#wrap:fullscreen{border-radius:0;background:#09131f}
+@media(max-width:830px){main{width:100%;padding:0 7px}nav strong{width:100%}nav,footer{gap:5px}button,select{font-size:13px;padding:7px}#seek{flex-basis:48%}nav a{margin-left:auto}small{line-height:1.75}#wrap{border-radius:6px}#wrap:not(:fullscreen){overflow-x:auto;aspect-ratio:auto;}#wrap:not(:fullscreen) canvas,#wrap:not(:fullscreen) #poster{width:max(100%,785px);height:auto}#wrap:not(:fullscreen) canvas{aspect-ratio:8/5}}
+</style>
+<main>
+<nav><a href="index.html">‹ 总览</a><strong>2.6 速猪　 /　 防守复盘</strong>
+<button data-mode="auto" aria-pressed="true">模型出牌</button>
+<button data-mode="equal">同费换位</button>
+<button data-mode="single">单炮全程</button>
+<button data-mode="lane">换路试解</button>
+<a href="models.html">三维模型 ↗</a></nav>
+<div id="options" hidden>
+<label>皇家巨人<select id="lane"><option value="3">左桥</option><option value="8">中路</option><option value="14">右桥</option></select></label>
+<label>固定炮位<select id="gun"><option value="19">左前</option><option value="20">左后</option><option value="22">右前</option><option value="23">右后</option></select></label>
+<span>两边只差火枪手横移一格。可随时切换，保持当前时间。</span>
+</div>
+<div id="wrap">
+<canvas id="stage" width="1600" height="1000" aria-label="左、右两块同步战场，速猪在下方，敌方皇家巨人从中路向左桥进攻"></canvas>
+<img id="poster" src="preview.jpg" alt="速猪防守全场预览">
+</div>
+<footer>
+<button id="play">播放</button><button id="prev" aria-label="上一帧">− 帧</button><button id="next" aria-label="下一帧">+ 帧</button>
+<input type="range" id="seek" min="0" max="280" value="0" aria-label="对战进度">
+<span id="time" role="timer"></span>
+<select id="rate" aria-label="播放速度"><option value=".25">¼×</option><option value=".5">½×</option><option selected value="1">1×</option><option value="2">2×</option></select>
+<button id="late">最后一发</button><button id="zoom" aria-pressed="false">左桥近景</button>
+<button id="fullscreen">全屏</button>
+</footer>
+<small id="status">正在读取本地回放…　<a href="defense.mp4">直接看视频</a></small>
+<small>Null’s Royale 15.535.13 提供素材。RoyaleSim 0.1.76 离线演算位置、朝向、弹道与伤害。动作按出手标记对齐，光效与镜头由本页绘制。灰色标签表示该组已结束。</small>
+</main>
+<script>const DATA=__ASSETS__</script>
+<script>__CODE__</script>
+</html>

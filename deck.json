@@ -1,0 +1,14 @@
+{
+  "name": "经典 2.6 速猪",
+  "league": "Ultimate Champion",
+  "cards": {
+    "hog-rider": ["野猪骑士", 4],
+    "musketeer": ["火枪手", 4],
+    "ice-golem": ["戈仑冰人", 2],
+    "cannon": ["加农炮", 3],
+    "skeletons": ["骷髅兵", 1],
+    "ice-spirit": ["冰雪精灵", 1],
+    "fireball": ["火球", 4],
+    "the-log": ["复仇滚木", 2]
+  }
+}

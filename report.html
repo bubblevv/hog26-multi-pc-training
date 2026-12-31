@@ -1,0 +1,637 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>2.6 速猪 · 离线训练报告</title>
+<style>
+:root{
+  --ink:#142f3a; --hint:#506470; --rule:#dce4e6; --bg:#f2f5f5;
+  --teal:#006f66; --tint:#e3f4ef; --amber:#a7460d; --indigo:#5749ad;
+  font:16px/1.6 "Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;
+  font-variant-numeric:tabular-nums; color:var(--ink); background:var(--bg);
+}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,ul,figure,fieldset{margin:0}
+h1,h2,h3,strong,b,th{font-weight:700}
+h1{font-size:clamp(1.9rem,4vw,2.65rem);line-height:1.3;letter-spacing:-.03em}
+h2{font-size:1.3rem;line-height:1.5}
+h3{font-size:1rem}
+p+ p,li+li{margin-top:.4rem}
+ul{padding-inline-start:1.2em}
+li::marker{color:var(--teal)}
+a{color:var(--teal);text-underline-offset:4px}
+button,select,input{font:inherit;color:inherit;accent-color:var(--teal)}
+select{background:white;border:1px solid #afc0c3;max-width:100%;min-height:38px;border-radius:6px;padding:5px 8px;cursor:pointer}
+:focus-visible{outline:3px solid #e2781f;outline-offset:2px}
+.wrap{max-width:1136px;padding:0 26px;margin:auto}
+.between,.row,nav{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.between{justify-content:space-between}
+.muted,small,.note{color:var(--hint)}
+.note,small,nav,.controls,select,label{font-size:.86rem}
+.pos{color:var(--teal)}
+.neg{color:var(--amber)}
+.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+header{background:#102d39;color:#fff}
+header a{color:#e1ecee;text-decoration:none}
+header a:hover{text-decoration:underline}
+header .top{min-height:54px;padding:12px 0;border-bottom:1px solid #34515b;font-size:.85rem}
+header .top b{display:flex;align-items:center;letter-spacing:.08em;gap:9px;color:#96e8d8}
+nav{gap:18px}
+header .lead{padding:27px 0 29px}
+header p{margin-top:9px;color:#c8d9dc;font-size:.92rem}
+#count{font-size:.9rem;line-height:1.45;color:#c8d9dc}
+#count strong{color:#96e8d8;font-size:1.85rem;letter-spacing:-.02em;display:block}
+.controls{background:white;border-bottom:1px solid var(--rule);position:sticky;z-index:3;top:0}
+.controls .wrap{padding-block:12px}
+fieldset{display:flex;border:1px solid #b6c7ca;border-radius:8px;padding:0;background:#f6f8f8}
+fieldset span{display:block;cursor:pointer;padding:7px 16px;border-radius:6px;line-height:1.6;white-space:nowrap}
+input[type=radio]:checked+span{color:#fff;background:var(--teal);font-weight:bold}
+input[type=radio]:focus-visible+span{outline:3px solid #e2781f;outline-offset:2px}
+section,footer{scroll-margin-top:80px;margin-top:24px}
+section{padding:26px 28px;background:#fff;border:1px solid var(--rule);border-radius:14px}
+section>h2,section>.between:first-child{margin-bottom:8px}
+.split{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr);gap:36px}
+.hero{align-items:center}
+.hero h2{font-size:1rem}
+.hero #score{font-size:clamp(3rem,6vw,4.7rem);font-weight:bold;line-height:1.18;color:var(--teal);letter-spacing:-.045em}
+.hero #outcomes{margin:6px 0}
+.compact-tip{display:none}
+.hero .subscores{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px;padding-top:15px;border-top:1px solid var(--rule)}
+.subscores strong{font-size:1.45rem;display:block}
+#findings{margin-top:20px;padding-top:18px;border-top:1px solid var(--rule);font-size:.93rem}
+#replication .split{gap:18px;margin-top:16px;grid-template-columns:1fr 1fr}
+.retest{background:#f3f7f7;padding:16px;border-radius:8px;min-width:0}
+.retest h3{font-size:.94rem}
+.retest strong{font-size:1.6rem}
+.retest p{font-size:.89rem}
+.retest .between{gap:3px 10px}
+#replication tr.active th{background:var(--tint)}
+#replication td:last-child{font-size:.84rem}
+#replication summary,#recruits summary{font-size:.93rem;color:var(--teal);cursor:pointer;margin-top:14px}
+#splitStats table{font-size:.86rem}
+figure{min-width:0}
+.chart{position:relative;margin:16px 9px 4px 42px;height:145px;border-bottom:1px solid var(--rule)}
+.chart .tick{height:1px;position:absolute;left:0;right:0;background:var(--rule);font-size:.75rem;color:var(--hint)}
+.tick span{display:block;position:absolute;right:calc(100% + 8px);transform:translateY(-50%)}
+#plot{width:100%;height:100%;position:relative;overflow:visible}
+#step{display:block;width:calc(100% - 34px);margin:0 0 0 34px;cursor:pointer;height:25px}
+#legend{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.82rem;line-height:1.4}
+#legend span:before{content:"";display:inline-block;width:13px;border-top:3px solid;vertical-align:middle;margin-right:5px}
+#legend span:nth-child(2):before{border-top-style:dashed}
+#legend span:nth-child(3):before{border-top-style:dotted}
+.scroll{overflow:auto;margin:14px 0;scrollbar-color:#a4b8ba #f0f3f3}
+table{width:100%;border-collapse:collapse;font-size:.93rem;line-height:1.5;text-align:right}
+caption{text-align:left;font-weight:bold;margin-top:10px}
+td,th{padding:11px 10px;white-space:nowrap;border-bottom:1px solid var(--rule)}
+thead th{background:#f0f4f4;font-size:.83rem;color:#3f535e}
+tbody th{text-align:left}
+tr>:first-child{text-align:left}
+tbody tr:hover{background:#f6f9f9}
+tr.total{border-top:2px solid #aebfc2;font-weight:bold}
+tr .chosen{background:var(--tint);font-weight:bold;color:#064f49}
+.by-deck{min-width:740px}
+.scorebar{height:4px;background:#dce7e8;display:block;margin-top:4px;border-radius:2px;overflow:hidden}
+.scorebar i{display:block;height:100%;background:#879ca4}
+.chosen .scorebar i{background:var(--teal)}
+.under{margin-top:14px}
+.cards{display:grid;grid-template-columns:1fr 1fr;column-gap:40px;row-gap:15px;margin:22px 0}
+.card{display:grid;grid-template-columns:5em 1fr 6.6em;gap:10px;align-items:center;font-size:.92rem}
+.bar{background:#edf2f2;display:block;border-radius:2px;height:7px}
+.bar+.bar{height:10px;margin-top:3px}
+.bar i{display:block;height:100%;border-radius:2px;background:#8a9da8}
+.bar:last-child i{background:var(--teal)}
+.card .numbers{text-align:right;white-space:nowrap}
+.card .numbers b{display:inline-block;min-width:3.2em}
+#observations td,#observations th{vertical-align:top;text-align:left;white-space:normal}
+#observations tr>:first-child{width:13em}
+#observations tr>:nth-child(2),#observations tr>:nth-child(3){width:9em}
+#observations td:last-child{font-size:.86rem;color:var(--hint)}
+#observations tr>:nth-child(3){font-weight:bold;color:var(--teal)}
+.traceFilters{margin-top:16px}
+#end{display:flex;align-items:center;flex-wrap:wrap;gap:7px 20px;background:#f2f6f6;padding:11px 14px;border-radius:8px;margin-top:14px;font-size:.9rem}
+#history{max-height:420px;overscroll-behavior:contain}
+#history th{position:sticky;top:0}
+#history tr>:nth-child(3),#history tr>:nth-child(4){text-align:left}
+#history td{padding-block:8px;font-size:.88rem}
+#history tr.mine{color:#00554e;background:#f1faf7}
+#history tr:hover{background:#fef4dc}
+#models button{background:transparent;display:block;border:0;border-radius:4px;cursor:pointer;padding:6px;color:var(--teal);text-decoration:underline;text-underline-offset:4px}
+#models button[aria-pressed="true"]{background:var(--teal);color:white;text-decoration:none}
+#models tr.active>:is(th,td){background:var(--tint)}
+#models th,#models td{padding-block:6px}
+.resources{padding:0 4px 36px;font-size:.9rem}
+.resources details{line-height:1.8}
+.resources summary{cursor:pointer;font-weight:bold;margin-bottom:8px}
+.resources .row{margin:14px 0;gap:8px 18px}
+code{font: .9em Consolas,monospace;overflow-wrap:anywhere}
+@media(max-width:880px){
+  .split,#replication .split{grid-template-columns:1fr;gap:24px}
+  .hero .subscores{max-width:450px}
+  .cards{grid-template-columns:1fr}
+  .wrap{padding:0 18px}
+  section{padding:22px}
+  #version{display:none}
+}
+@media(max-width:640px){
+  :root{font-size:15px}
+  .wrap{padding:0 12px}
+  header .lead{padding:18px 0}
+  #count strong{display:inline;font-size:1.1rem}
+  header .top b{display:none}
+  header .top{min-height:44px}
+  nav{width:100%;justify-content:space-between;gap:8px}
+  .controls .wrap{padding-block:8px}
+  .controls .row{justify-content:space-between;gap:6px;width:100%}
+  fieldset span{padding:8px 12px}
+  .controls label{gap:5px}
+  section,footer{margin-top:14px}
+  section{padding:16px 13px;border-radius:10px}
+  h2{font-size:1.16rem}
+  .card{font-size:.87rem;gap:6px;grid-template-columns:4.5em 1fr 6.6em}
+  .scroll{margin-inline:-3px}
+  td,th{padding:9px 7px}
+  .traceFilters,.traceFilters label{gap:6px}
+  .chart{height:120px}
+  #legend{gap:6px}
+  #legend span:before{width:10px}
+  .compact-tip{display:block;margin-top:.6em}
+  #observations table,#observations thead,#observations tbody{display:block}
+  #observations tr{display:grid;grid-template-columns:minmax(0,1.3fr) 1fr 1fr}
+  #observations tr>:is(:first-child,:nth-child(2),:nth-child(3)){width:auto}
+  #observations tr>:is(:nth-child(2),:nth-child(3)){text-align:right}
+  #observations td,#observations tbody th{border:none;padding-bottom:4px}
+  #observations td:last-child{grid-column:1/-1;padding:0 7px 10px;border-bottom:1px solid var(--rule)}
+  #observations th:last-child{display:none}
+  .by-deck{min-width:0}
+  .by-deck tr>:first-child small{display:block}
+  .by-deck tr>:first-child{position:sticky;left:0;background:#fff;box-shadow:1px 0 var(--rule)}
+  .by-deck thead tr>:first-child{background:#f0f4f4}
+  #replication tr>:first-child{position:sticky;left:0;background:white;box-shadow:1px 0 var(--rule)}
+  #replication thead tr>:first-child{background:#f0f4f4}
+  .retest{padding:12px}
+  #replication .split{gap:10px}
+  .models tr>:first-child{position:sticky;left:0;background:white;box-shadow:1px 0 var(--rule)}
+  .models thead tr>:first-child{background:#f0f4f4}
+  .models :is(td,th){font-size:.82rem;padding:6px 5px}
+  #models button{min-height:36px}
+}
+@media(max-width:360px){
+  .controls .wrap,.controls .row{gap:4px}
+  .controls select{padding-inline:4px}
+  fieldset span{padding-inline:9px}
+  nav{gap:4px}
+  #legend{font-size:.77rem}
+  #observations td,#observations th{padding-inline:5px}
+}
+@media print{
+  :root{font-size:10pt;--bg:#fff}
+  .wrap{padding:0}
+  header,header p,#count,#count strong{background:white;color:var(--ink)}
+  .controls{position:static}
+  .controls input:not(:checked)+span,header .top,nav,#step,.resources .row,#history{display:none}
+  .controls input:checked+span{color:var(--ink);background:white}
+  .scroll{overflow:visible}
+  .split{grid-template-columns:1fr 1fr}
+  .by-deck{min-width:0}
+  section{break-inside:avoid;padding:14px}
+  td,th{padding:5px}
+  .cards{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="between top">
+      <b><svg aria-hidden="true" width="23" height="20" viewBox="0 0 23 20" fill="currentColor"><path d="M0 20V9h5v11zm9 0V4h5v16zm9 0V0h5v20z"/></svg>离线自对弈</b>
+      <nav aria-label="章节"><a href="#overview">总览</a><a href="#scores">对阵</a><a href="#replication">复测</a><a href="#usage">用牌</a><a href="#recruits">卫队猪</a><a href="#trace">出牌记录</a><a href="#roundrobin">循环赛</a></nav>
+    </div>
+    <div class="between lead">
+      <div>
+        <h1>2.6 速猪训练报告</h1>
+        <p>基础卡与公主塔 · 所有结果仅限本地模拟，不能推算真人天梯胜率。</p>
+      </div>
+      <div id="count"></div>
+    </div>
+  </div>
+</header>
+<noscript>本地查看报告需要浏览器启用 JavaScript。也可以直接打开同目录的 games.csv。</noscript>
+<div class="controls">
+  <div class="wrap between">
+    <div class="row">
+      <fieldset><legend class="sr">训练方式</legend>
+        <label><input class="sr" name="mode" type="radio" value="standard" checked><span>常规</span></label>
+        <label><input class="sr" name="mode" type="radio" value="balanced"><span>均衡</span></label>
+      </fieldset>
+      <label for="seed">训练种子</label>
+      <select id="seed"></select>
+    </div>
+    <div id="version"></div>
+  </div>
+</div>
+<main class="wrap">
+  <section id="overview" aria-label="评测总览">
+    <div class="split hero">
+      <div aria-live="polite" aria-atomic="true">
+        <h2 id="scoreTitle"></h2>
+        <div id="score"></div>
+        <div id="outcomes" class="note"></div>
+        <div id="delta"></div>
+        <div id="subscores" class="subscores"></div>
+      </div>
+      <figure>
+        <figcaption class="between"><h3>训练期间的验证得分率</h3><label for="step" id="stepLabel"></label></figcaption>
+        <div class="chart">
+          <div class="tick" style="top:0"><span>100%</span></div>
+          <div class="tick" style="top:50%"><span>50%</span></div>
+          <div class="tick" style="top:100%"><span>0%</span></div>
+          <svg id="plot" viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="三个验证对手的得分率随训练代数变化"></svg>
+        </div>
+        <input type="range" id="step" min="0" step="1" aria-label="查看各代验证得分率">
+        <div id="legend"></div>
+        <p class="note under" id="curveNote"></p>
+      </figure>
+    </div>
+    <ul id="findings"></ul>
+  </section>
+  <section id="scores">
+    <h2>初测 · 六套固定对手</h2>
+    <p class="note" id="testNote"></p>
+    <p class="note compact-tip">向左滑动表格可查看变化幅度和胜平负局数。</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="六套对手的得分率比较，可横向滚动">
+      <table class="by-deck">
+        <thead><tr id="scoreCols"></tr></thead>
+        <tbody id="matchups"></tbody>
+      </table>
+    </div>
+    <p id="comparison"></p>
+    <p class="note under">得分率 =（胜局数 + 平局数 × 0.5）÷ 总局数。先逐局计算两组的得分差，再将同一种子换边的两局取平均，用这些均值估计差值的近似 95% 置信区间。区间只反映测试种子的变化，未涵盖更换训练种子或对手策略的影响。</p>
+  </section>
+  <section id="replication">
+    <h2>复测 · 换一批起手，结果如何？</h2>
+    <p class="note" id="retestIntro"></p>
+    <div class="scroll" tabindex="0" role="region" aria-label="复测中常规组与均衡组的得分率">
+      <table>
+        <thead><tr><th>训练种子</th><th>常规</th><th>均衡</th><th>均衡减常规<br>（百分点）</th><th>差值的 95% 区间<br>（百分点）</th></tr></thead>
+        <tbody id="retestScores"></tbody>
+      </table>
+    </div>
+    <details>
+      <summary id="retestTitle"></summary>
+      <div class="scroll" tabindex="0" role="region" aria-label="各对手复测明细">
+        <table>
+          <thead><tr><th>固定对手</th><th>常规</th><th>均衡</th><th>差值（百分点）</th><th>95% 区间</th></tr></thead>
+          <tbody id="retestRows"></tbody>
+        </table>
+      </div>
+    </details>
+    <h3 class="under">同种子的两个模型直接交手</h3>
+    <div id="retestDuels" class="split"></div>
+    <p id="limitNote" class="note under">直接交手统一从均衡组看。每个起手换边两局，按起手估算得分率的 95% 区间。模拟器在 300 秒时先比存活塔数，再比剩余血量最低的存活塔，血量相同才判平。把打满时间的对局全部算平，只用于检查结果对结算规则有多敏感。</p>
+  </section>
+  <section id="usage">
+    <div class="between"><h2>八张牌怎么用</h2><label>对手 <select id="cardDeck"></select></label></div>
+    <p class="note" id="cardNote"></p>
+    <div id="cards" class="cards"></div>
+    <p class="note">灰条为初始策略，绿条为当前模型。各行共用同一刻度。场均次数也受对局时长影响。</p>
+  </section>
+  <section id="recruits">
+    <h2>对卫队猪变体的打法</h2>
+    <p class="note" id="tacticNote"></p>
+    <div class="scroll" id="observations" tabindex="0" role="region" aria-label="卫队猪出牌统计，可横向滚动">
+      <table>
+        <thead><tr><th>观察项</th><th>初始</th><th id="tacticModel"></th><th>所选模型的统计依据</th></tr></thead>
+        <tbody id="metrics"></tbody>
+      </table>
+    </div>
+    <ul class="note" id="tacticNotes"></ul>
+    <details>
+      <summary>按胜负拆开看所选模型的出牌</summary>
+      <div class="scroll" id="splitStats" tabindex="0" role="region" aria-label="按最终结果分组的出牌统计">
+        <table>
+          <thead><tr><th>结果</th><th>局数</th><th>首次下猪<br>中位时间</th><th>下猪后<br>留费中位数</th><th>至少留 3 费</th><th>5 秒内出炮</th></tr></thead>
+          <tbody id="resultRows"></tbody>
+        </table>
+      </div>
+      <p class="note">每局可贡献多次出牌，长局权重更高。按终局分组只能比较出牌分布，无法确定哪个动作造成了胜负。</p>
+    </details>
+  </section>
+  <section id="trace">
+    <h2>逐局出牌记录</h2>
+    <p class="note">对每套固定对手，按测试顺序各取首场胜局和首场负局。只出现一种胜负结果时仅列该结果，若全平则展示首局。时间从开局起算，同一时刻双方同时决策。切换模型后，示例起手可能不同。</p>
+    <div class="row traceFilters">
+      <label>对手 <select id="traceDeck"></select></label>
+      <label>样例 <select id="traceCase"></select></label>
+      <label>记录 <select id="side"><option>双方</option><option>我方</option><option>对手</option></select></label>
+    </div>
+    <div id="end" aria-live="polite"></div>
+    <div class="scroll" id="history" tabindex="0" role="region" aria-label="按时间排列的动作，可上下左右滚动">
+      <table>
+        <thead><tr><th>时间</th><th>出牌方</th><th>卡牌</th><th>落点 (x, y)</th><th>出牌前圣水</th><th>出牌方左塔</th><th>出牌方右塔</th></tr></thead>
+        <tbody id="actions"></tbody>
+      </table>
+    </div>
+    <p class="note">每行塔血属于该行出牌方。落点以我方在下的视角显示，x 从左向右、y 从我方向对手递增。坐标只用于本地模拟。</p>
+  </section>
+  <section id="roundrobin">
+    <h2>训练后的速猪互打</h2>
+    <p class="note">各模型都用同一套八张牌，两两换边交手。前三列为初测，循环赛只对阵其他训练模型，最后一列为新起手复测。点击模型名可切换整份报告。</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="所有模型的得分率对照，可横向滚动">
+      <table class="models">
+        <thead><tr><th>切换模型</th><th>初测六套</th><th>未参训三套</th><th>卫队猪变体</th><th>循环赛</th><th>复测六套</th></tr></thead>
+        <tbody id="models"></tbody>
+      </table>
+    </div>
+    <h3 id="duelTitle"></h3>
+    <div class="scroll" tabindex="0" role="region" aria-label="模型间的循环赛，可横向滚动">
+      <table>
+        <thead><tr><th>对手模型</th><th>局数</th><th>我方胜</th><th>平</th><th>我方负</th><th>我方得分率</th></tr></thead>
+        <tbody id="duels"></tbody>
+      </table>
+    </div>
+    <p id="duelNote"></p>
+  </section>
+</main>
+<footer class="wrap resources">
+  <details>
+    <summary>训练设置、局限与数据文件</summary>
+    <p id="runInfo"></p>
+    <p>程序用进化策略调整 56 个参数，决定何时等圣水、选什么牌、走哪一路及出牌位置。可选位置有限。常规组主要优化胜负，兼顾塔数和塔血。均衡组另对一批对局内场均使用不足一次的卡牌扣分，允许某一局不用某张牌。</p>
+    <p>选代时，速猪镜像、卫队猪变体和巨人的验证得分率分别占 50%、30% 和 20%。均衡组再减去用牌不足的扣分。固定对手采用预设出牌规则，速猪镜像采用初始策略。模拟对手、卡牌形态、数值和结算规则与实际游戏有差异。</p>
+    <div class="row">
+      <a id="modelFile">所选模型</a><a href="comparison.json">比较数据</a>
+      <a href="games.csv">逐局结果</a><a href="actions.csv.gz">卫队猪动作记录（压缩）</a><a href="duels.csv">循环赛结果</a>
+      <a id="retestFile">复测逐局结果</a>
+    </div>
+    <p class="note">以上链接使用报告所在目录的本地文件。单独复制 HTML 仍可交互查看页面。</p>
+  </details>
+</footer>
+<script id="reportData" type="application/json">__REPORT_JSON__</script>
+<script>
+const payload = document.getElementById("reportData").textContent.trim();
+const data = payload.startsWith("{") ? JSON.parse(payload) : null;
+if (!data) {
+  document.querySelector("main").innerHTML='<section><a href="output/arena/report.html">打开已生成的训练报告</a></section>';
+  document.querySelectorAll("nav, .controls, footer").forEach(e=>e.hidden=true);
+} else {
+const el = id => document.getElementById(id);
+const number = n => n.toLocaleString("zh-CN");
+// Avoid displaying a perfect or zero score when a rounded rate is close to the boundary.
+const pct = x => {
+  const rounded=(100*x).toFixed(2);
+  if(x>0 && rounded==="0.00") return "低于 0.01%";
+  if(x<1 && rounded==="100.00") return "高于 99.99%";
+  return rounded+"%";
+};
+const pp = x => (x > 0 ? "+" : "") + (100*x).toFixed(2);
+const sign = x => x > 0 ? "pos" : x < 0 ? "neg" : "";
+const label = run => run.balanced ? "均衡" : "常规";
+const key = run => `${label(run)} · ${run.seed}`;
+const retest = r => data.confirmations.find(c=>c.seed===r.seed);
+const rate = (n,d) => d ? pct(n/d) : "无样本";
+const esc = text => String(text).replace(/[&<>"']/g, c =>
+  ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const list = lines => lines.map(line => `<li>${esc(line)}</li>`).join("");
+const clock = seconds => `${Math.floor(seconds/60)}:${(seconds%60).toFixed(1).padStart(4,"0")}`;
+const choose = id => el(id).value;
+const addOption = (id,text,value) => el(id).add(new Option(text,value));
+let run, pair, samples;
+
+function overview(){
+  const ev=run.evaluation, {total,held_out,matchups}=ev;
+  el("version").textContent=`第 ${run.generation} 代 / 共 ${run.generations} 代 · ${number(run.train_games)} 局训练`;
+  el("scoreTitle").textContent=`${key(run)} · 第 ${run.generation} 代 · 初测六套得分率`;
+  el("score").textContent=pct(total.trained.score);
+  const {wins,draws,losses,games}=total.trained;
+  el("outcomes").textContent=`${number(wins)} 胜 · ${number(draws)} 平 · ${number(losses)} 负，胜率 ${pct(wins/games)}。平局按半分计入得分率。`;
+  el("delta").innerHTML=`初始 ${pct(total.initial.score)}，变化 <strong class="${sign(total.change)}">${pp(total.change)}</strong> 个百分点`;
+  const lowest=matchups.reduce((a,b)=>a.trained.score<=b.trained.score?a:b);
+  el("subscores").innerHTML=`<div><span class="note">未参训的三套对手</span><strong>${pct(held_out.trained.score)}</strong></div>
+    <div><span class="note">最低 · ${esc(lowest.opponent)}</span><strong>${pct(lowest.trained.score)}</strong></div>`;
+  const c=retest(run), column=run.balanced?"trained":"initial", repeated=c.total[column];
+  const hardest=c.matchups.reduce((a,b)=>a[column].score<=b[column].score?a:b);
+  el("findings").innerHTML=list([
+    `${key(run)} 换新起手复测 ${number(repeated.games)} 局，六套得分率 ${pct(repeated.score)}。最低的是${hardest.opponent}，得分率 ${pct(hardest[run.balanced?"trained":"initial"].score)}。`,
+    `同种子直接交手，均衡组对常规组的复测得分率分别为${data.confirmations.map(d=>d.seed+" 组 "+pct(d.duel.score)).join("、")}。打满 5 分钟的对局占比和结算方式见复测。`
+  ]);
+  el("curveNote").textContent=`滑块仅切换验证曲线上的读数。对阵、用牌和出牌记录均来自第 ${run.generation} 代模型的独立测试。`;
+  const step=el("step");
+  step.max=run.curve.length-1;
+  step.value=run.curve.findIndex(p=>p.generation===run.generation);
+  drawCurve();
+}
+
+function drawCurve(){
+  const k=Number(choose("step")), sample=run.curve[k];
+  const colors=["var(--indigo)","var(--teal)","var(--amber)"];
+  const dashes=["","8 4","2 3"];
+  // Each slider position corresponds to a saved checkpoint.
+  const at=i=>100*i/Math.max(run.curve.length-1,1);
+  const y=v=>100*(1-v);
+  el("stepLabel").textContent=`第 ${sample.generation} 代`;
+  el("step").setAttribute("aria-valuetext",`第 ${sample.generation} 代，`+
+    sample.validation.map((v,i)=>data.opponents[i]+pct(v)).join("，"));
+  const attr='fill="none" vector-effect="non-scaling-stroke"';
+  el("plot").innerHTML=`<path d="M${at(k)} 0v100" stroke="#798b90" ${attr}/>`+
+    colors.map((c,i)=>{
+      const points=run.curve.map((v,j)=>`${at(j)},${y(v.validation[i])}`).join(" ");
+      return `<polyline points="${points}" stroke="${c}" stroke-width="2.3" stroke-dasharray="${dashes[i]||"none"}" ${attr}/>
+        <path d="M${at(k)} ${y(sample.validation[i])}h.05" stroke="${c}" stroke-width="7" stroke-linecap="round" ${attr}/>`;
+    }).join("");
+  el("legend").innerHTML=colors.map((c,i)=>
+    `<span style="color:${c}">${esc(data.opponents[i])} <b>${pct(sample.validation[i])}</b></span>`).join("");
+}
+
+function scoreTable(){
+  const ev=run.evaluation;
+  const cols=["固定对手","初始","常规","均衡","对初始变化<br>（百分点）","所选模型<br>胜 / 平 / 负"];
+  el("scoreCols").innerHTML=cols.map((text,i)=>
+    `<th scope="col" class="${i===(run.balanced?3:2)?"chosen":""}">${text}</th>`).join("");
+  const bar=(v,chosen)=>`<td class="${chosen?"chosen":""}">${pct(v)}
+    <span class="scorebar"><i style="width:${100*v}%"></i></span></td>`;
+  function row(title,rec,p,group=false){
+    const {wins,draws,losses}=rec.trained;
+    return `<tr class="${group?"total":""}"><th scope="row">${title}</th>
+      ${bar(rec.initial.score,false)}${bar(p.initial.score,!run.balanced)}${bar(p.trained.score,run.balanced)}
+      <td class="${sign(rec.change)}">${pp(rec.change)}</td>
+      <td>${number(wins)} / ${number(draws)} / ${number(losses)}</td></tr>`;
+  }
+  el("matchups").innerHTML=ev.matchups.map((m,i)=>
+    row(esc(m.opponent)+(m.held_out_deck?"<small> · 未参训</small>":""),m,pair.matchups[i])).join("")+
+    row("未参训三套",ev.held_out,pair.held_out,true)+row("全部",ev.total,pair.total,true);
+  const change=c=>`<b class="${sign(c.change)}">${pp(c.change)}</b> 个百分点（95% 区间 ${c.paired_95.map(pp).join(" 至 ")}）`;
+  el("comparison").innerHTML=`同一训练种子下，均衡组相对常规组的总得分率变化为 ${change(pair.total)}，对卫队猪变体的变化为 ${change(pair.matchups[1])}。`;
+}
+
+function replication(){
+  const c=retest(run);
+  el("retestIntro").textContent=`四个模型保持原有参数。每个模型对每套固定对手再测 ${number(c.deals)} 个新起手，换边共 ${number(c.total.trained.games)} 局。以下数据单独统计，未参与训练或选代。`;
+  const row=(name,m,active=false)=>`<tr class="${active?"active":""}"><th scope="row">${esc(name)}</th>
+    <td>${pct(m.initial.score)}</td><td>${pct(m.trained.score)}</td>
+    <td class="${sign(m.change)}"><b>${pp(m.change)}</b></td><td>${m.paired_95.map(pp).join(" 至 ")}</td></tr>`;
+  el("retestScores").innerHTML=data.confirmations.map(d=>row(d.seed,d.total,d===c)).join("");
+  el("retestTitle").textContent=`查看训练种子 ${c.seed} 的六套对手复测明细`;
+  el("retestRows").innerHTML=c.matchups.map(m=>row(m.opponent,m)).join("")+row("未参训三套",c.held_out);
+  el("retestDuels").innerHTML=data.confirmations.map(d=>{
+    const s=d.duel, early=d.before_limit, neutral=.5+(early.wins-early.losses)/(2*s.games);
+    return `<div class="retest">
+      <h3>${d.seed} · 均衡对常规</h3>
+      <div class="between"><strong class="${sign(s.score-.5)}">${pct(s.score)}</strong>
+      <small>95% 区间 ${s.paired_95.map(pct).join(" 至 ")}</small></div>
+      <p>${number(s.games)} 局，共 ${number(s.wins)} 胜、${number(s.draws)} 平、${number(s.losses)} 负。</p>
+      <p>${number(s.at_limit)} 局打满 5 分钟（${pct(s.at_limit/s.games)}）。如果这些局全部算平，得分率为 <b>${pct(neutral)}</b>。</p>
+    </div>`;
+  }).join("");
+  el("retestFile").textContent=`${c.seed} 复测逐局结果`;
+  el("retestFile").href=`confirmation_${c.seed}.csv`;
+}
+
+function drawCards(){
+  const deck=Number(choose("cardDeck"));
+  const {initial,trained}=deck<0?run.evaluation.total:run.evaluation.matchups[deck];
+  const max=Math.max(...Object.values(initial.cards),...Object.values(trained.cards),1);
+  el("cardNote").textContent=`按 ${number(trained.games)} 局统计。场均出牌从 ${initial.mean_plays.toFixed(2)} 次变为 ${trained.mean_plays.toFixed(2)} 次，平均时长从 ${initial.seconds.toFixed(1)} 秒变为 ${trained.seconds.toFixed(1)} 秒。`;
+  const bar=v=>`<span class="bar"><i style="width:${100*v/max}%"></i></span>`;
+  el("cards").innerHTML=data.cards.map(card=>{
+    const a=initial.cards[card], b=trained.cards[card];
+    return `<div class="card"><strong>${esc(card)}</strong><div>${bar(a)}${bar(b)}</div>
+      <span class="numbers"><span class="sr">初始场均</span><span class="muted">${a.toFixed(2)}</span>
+      <b class="pos"><span class="sr">当前场均</span>${b.toFixed(2)}</b></span></div>`;
+  }).join("");
+}
+
+function tactics(){
+  el("tacticNote").textContent=`固定对手使用皇家卫队、皇家野猪、飞行器、哥布林牢笼、野蛮人滚桶、雷电精灵、火球和骷髅兵。每个版本各测 ${number(run.evaluation.matchups[1].trained.games)} 局。表中的次数和下方说明均对应所选模型。`;
+  el("tacticModel").textContent=key(run);
+  el("metrics").innerHTML=run.tactics.metrics.map((m,i)=>{
+    const base=data.baseline_tactics.metrics[i];
+    return `<tr><th scope="row">${esc(m.label)}</th><td>${esc(base.value)}</td>
+      <td>${esc(m.value)}</td><td>${esc(m.note)}</td></tr>`;
+  }).join("");
+  el("tacticNotes").innerHTML=list(run.tactics.notes);
+  const groups=data.tactics_by_result[run.id];
+  el("resultRows").innerHTML=["胜","平","负"].filter(k=>groups[k].games).map(k=>{
+    const v=groups[k];
+    return `<tr><th scope="row">${k}</th><td>${number(v.games)}</td>
+      <td>${v.first_hog_seconds===null?"无样本":v.first_hog_seconds+" 秒"}</td>
+      <td>${v.reserve_median===null?"无样本":v.reserve_median+" 费"}</td>
+      <td>${rate(v.reserve_ge3,v.hog_plays)}</td>
+      <td>${rate(v.windows_with_cannon,v.windows)}</td></tr>`;
+  }).join("");
+}
+
+function chooseSample(){
+  const prior=choose("traceCase");
+  samples=run.traces.filter(t=>t.deck===Number(choose("traceDeck")));
+  el("traceCase").replaceChildren();
+  for (const t of samples) addOption("traceCase",t.case,t.case);
+  if(samples.some(t=>t.case===prior)) el("traceCase").value=prior;
+  showLog();
+}
+
+function showLog(){
+  const game=samples.find(t=>t.case===choose("traceCase"));
+  const side=choose("side");
+  const rows=game.events.filter(e=>side==="双方"||side===e.side);
+  el("end").innerHTML=`<b>${esc(game.case)} · ${clock(game.seconds)}</b>
+    <span>种子 ${game.seed} · 席位 ${game.seat}</span><span>${rows.length} 条出牌</span>
+    <span>终局塔血（国王 / 左 / 右）</span><span>我方 ${game.towers[0].join(" / ")}</span>
+    <span>对手 ${game.towers[1].join(" / ")}</span>`;
+  el("actions").innerHTML=rows.map(e=>`<tr class="${e.side==="我方"?"mine":""}">
+    <td>${clock(e.seconds)}</td><td>${esc(e.side)}</td><td><b>${esc(e.card)}</b></td>
+    <td>(${e.x}, ${e.y})</td><td>${e.elixir_before.toFixed(2)}</td>
+    <td>${e.own_towers[0]}</td><td>${e.own_towers[1]}</td></tr>`).join("");
+  el("history").scrollTop=0;
+  el("history").scrollLeft=0;
+}
+
+function duels(){
+  let games=0,points=0;
+  el("duels").innerHTML=data.duels.filter(d=>d.a===run.id||d.b===run.id).map(d=>{
+    const reverse=d.b===run.id;
+    const opponent=data.runs.find(r=>r.id===(reverse?d.a:d.b));
+    const s=d.stats;
+    const wins=reverse?s.losses:s.wins, losses=reverse?s.wins:s.losses;
+    const score=(wins+s.draws/2)/s.games;
+    games+=s.games;
+    points+=wins+s.draws/2;
+    return `<tr><th scope="row">${key(opponent)} · 第 ${opponent.generation} 代</th>
+      <td>${number(s.games)}</td><td>${number(wins)}</td><td>${number(s.draws)}</td>
+      <td>${number(losses)}</td><td class="${sign(score-.5)}"><b>${pct(score)}</b></td></tr>`;
+  }).join("");
+  el("duelTitle").textContent=`${key(run)} · 第 ${run.generation} 代的循环赛明细`;
+  el("duelNote").textContent=`${key(run)} 共打 ${number(games)} 局循环赛，得分率为 ${pct(points/games)}。`;
+  el("models").querySelectorAll("button").forEach((button,i)=>{
+    const selected=data.runs[i]===run;
+    button.setAttribute("aria-pressed",String(selected));
+    button.closest("tr").classList.toggle("active",selected);
+  });
+}
+
+function modelTable(){
+  el("models").innerHTML=data.runs.map(r=>{
+    const ev=r.evaluation;
+    let games=0, points=0;
+    for(const {a,b,stats:s} of data.duels){
+      if(a!==r.id && b!==r.id) continue;
+      games+=s.games;
+      points+=(a===r.id?s.wins:s.losses)+s.draws/2;
+    }
+    return `<tr><th scope="row"><button type="button">${key(r)}</button></th>
+      <td>${pct(ev.total.trained.score)}</td><td>${pct(ev.held_out.trained.score)}</td>
+      <td>${pct(ev.matchups[1].trained.score)}</td><td>${pct(points/games)}</td>
+      <td>${pct(retest(r).total[r.balanced?"trained":"initial"].score)}</td></tr>`;
+  }).join("");
+  el("models").querySelectorAll("button").forEach((button,i)=>{
+    button.addEventListener("click",()=>{
+      const selected=data.runs[i];
+      el("seed").value=String(selected.seed);
+      document.querySelector(`input[name="mode"][value="${selected.balanced?"balanced":"standard"}"]`).checked=true;
+      refresh();
+    });
+  });
+}
+
+function refresh(){
+  const seed=Number(choose("seed"));
+  const balanced=document.querySelector('input[name="mode"]:checked').value==="balanced";
+  run=data.runs.find(r=>r.seed===seed&&r.balanced===balanced);
+  pair=data.pairs.find(p=>p.seed===seed);
+  overview();
+  scoreTable();
+  replication();
+  drawCards();
+  tactics();
+  chooseSample();
+  duels();
+  el("runInfo").textContent=`存档 ${run.id}，训练种子 ${seed}。${run.workers} 个进程完成 ${number(run.train_games)} 局训练、${number(run.validation_games)} 局验证，耗时 ${run.seconds.toFixed(1)} 秒。引擎 ClashRoyaleAi，提交 ${data.engine.slice(0,12)}。`;
+  el("modelFile").href=`${encodeURIComponent(run.id)}/g${String(run.generation).padStart(4,"0")}.json`;
+}
+
+el("count").innerHTML=`<strong>${number(data.runs.reduce((n,r)=>n+r.train_games,0))}</strong> 局训练 · ${data.runs.length} 个模型`;
+el("testNote").textContent=`每套对手使用 ${number(data.deals)} 个测试种子，每个种子换边打两局。各策略共用相同的种子与席位。三列百分比均为得分率，变化及胜平负对应所选模型。速猪镜像使用未经训练的初始策略，其余对手使用预设规则。`;
+data.pairs.forEach(p=>addOption("seed",p.seed,p.seed));
+const best=data.runs.reduce((a,b)=>a.evaluation.total.trained.score>=b.evaluation.total.trained.score?a:b);
+el("seed").value=String(best.seed);
+document.querySelector(`input[name="mode"][value="${best.balanced?"balanced":"standard"}"]`).checked=true;
+addOption("cardDeck","全部六套",-1);
+data.opponents.forEach((name,i)=>{
+  addOption("cardDeck",name,i);
+  addOption("traceDeck",name,i);
+});
+el("traceDeck").value=1;
+el("seed").addEventListener("change",refresh);
+document.querySelectorAll('input[name="mode"]').forEach(input=>input.addEventListener("change",refresh));
+el("cardDeck").addEventListener("change",drawCards);
+el("traceDeck").addEventListener("change",chooseSample);
+el("traceCase").addEventListener("change",showLog);
+el("side").addEventListener("change",showLog);
+el("step").addEventListener("input",drawCurve);
+modelTable();
+refresh();
+}
+</script>
+</body>
+</html>

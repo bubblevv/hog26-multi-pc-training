@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2.6 速猪 · 开局点位与解牌</title>
+<style>
+:root{font-family:system-ui,"Microsoft YaHei",sans-serif;color:#193c36;background:#f4f7f3}*{box-sizing:border-box}body{margin:0}main{max-width:1180px;margin:auto;padding:20px}header{display:flex;justify-content:space-between;gap:12px;align-items:end;flex-wrap:wrap}h1{margin:0;font-size:28px}h2{margin:0 0 6px}p{line-height:1.7}.note{color:#5d706b;font-size:14px}.summary{background:#123e37;color:white;border-radius:12px;padding:15px 18px;margin:16px 0;line-height:1.9}.controls{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}select,button{font:inherit;border:1px solid #b8cbc2;background:white;border-radius:8px;padding:8px 12px;cursor:pointer}button.active{background:#0d705e;color:white;border-color:#0d705e}.layout{display:grid;grid-template-columns:260px 1fr;gap:15px}.panel{background:white;border:1px solid #dae5dd;border-radius:12px;padding:15px}.cards button{display:block;width:100%;text-align:left;margin:7px 0}.pointbar{display:flex;gap:8px;flex-wrap:wrap}.point{border:1px solid #c99734;background:#fff3bd;color:#624406}.point.active{background:#af3b23;color:white;border-color:#af3b23}.stat{font-size:13px;color:#5c6d68}.deal{border-left:4px solid #176ca2;background:#f5f9fc;padding:10px 12px;margin:10px 0}.deal b{color:#176ca2}.metric{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}.metric span{background:#edf4ef;border-radius:6px;padding:6px}.render{display:inline-block;margin-top:8px;color:#075c9c}.good{color:#087453}.warn{color:#a13a25}@media(max-width:700px){main{padding:12px}.layout{grid-template-columns:1fr}.metric{grid-template-columns:repeat(2,minmax(0,1fr))}h1{font-size:22px}}
+
+@media(max-width:700px){.cards{display:none}.panel{min-width:0}select{max-width:100%}}
+</style></head><body><main>
+<header><div><h1>2.6 速猪 · 开局点位与解牌</h1><div class="note">对手先出牌 · 左右合并统计 · 同一起手换边</div></div></header>
+<div id="summary" class="summary"></div>
+<div class="controls"><select id="card" aria-label="开局敌牌"></select></div>
+<div class="layout">
+<section class="panel cards"><h2>开局常见敌牌</h2><div id="cards"></div></section>
+<section class="panel"><h2 id="title"></h2><p id="source" class="stat"></p><div id="points" class="pointbar"></div><div id="deals"></div></section>
+</div>
+<script type="application/json" id="payload">__DATA__</script><script>
+const D=JSON.parse(document.getElementById('payload').textContent), $=id=>document.getElementById(id)
+const cards=Object.keys(D.cards), params=new URLSearchParams(location.search)
+const start=cards.includes(params.get('card'))?params.get('card'):cards.includes('hog-rider')?'hog-rider':cards[0]
+function render(key,point=0){
+ const c=D.cards[key]
+ if(!c.train[point])point=0
+ $('card').value=key
+ $('title').textContent=c.name+' · 首牌点位'
+ $('source').textContent='对手先手 '+c.samples+' 次。每对点位显示左右合计次数，塔损依次为原席和换边。'
+ document.querySelectorAll('#cards button').forEach(b=>b.classList.toggle('active',b.value===key))
+ $('points').replaceChildren(...c.train.map((p,i)=>{
+   const b=document.createElement('button')
+   b.className='point'+(i===point?' active':'')
+   b.textContent='('+p.join(', ')+') · '+c.pairs[Math.floor(i/2)].count+' 次'
+   b.onclick=()=>render(key,i)
+   return b
+ }))
+ $('deals').replaceChildren(...D.rows.filter(r=>r.enemy===key&&String(r.point)===String(c.train[point])).map(r=>{
+   const div=document.createElement('div')
+   div.className='deal'
+   const title=document.createElement('b')
+   title.textContent=r.hand.map(i=>D.deck[i]).join('、')+' · '+(r.mana/1000).toFixed(2)+' 费'
+   const plan=r.model_plan.map(([t,i,x,y])=>(t/20).toFixed(2)+' 秒 '+D.deck[i]+' ('+x+', '+y+')').join(' → ')
+   div.append(title,document.createElement('br'),plan||'留费，不出牌')
+   const metrics=document.createElement('div')
+   metrics.className='metric'
+   for(const text of ['模型塔损 '+r.model_loss.join('/'),'参考塔损 '+r.best_loss.join('/'),'模型 '+r.model_cost+' 费','参考 '+r.best_cost+' 费']){
+     const item=document.createElement('span')
+     item.textContent=text
+     metrics.append(item)
+   }
+   const link=document.createElement('a')
+   link.className='render';link.target='_blank';link.rel='noopener'
+   link.href='http://127.0.0.1:8772/opening.html?'+new URLSearchParams({seed:r.seed,variant:'model',seat:0,play:1})
+   link.textContent='播放这组起手 →'
+   div.append(metrics,link)
+   return div
+ }))
+}
+for(const k of cards){
+ const label=D.cards[k].name+' · '+D.cards[k].samples+' 次'
+ $('card').add(new Option(label,k))
+ const b=document.createElement('button')
+ b.textContent=label;b.value=k;b.onclick=()=>render(k)
+ $('cards').append(b)
+}
+$('card').onchange=e=>render(e.target.value)
+render(start,Number(params.get('point')))
+$('summary').textContent='真人训练区有 '+D.source.views.toLocaleString()+' 个可用的对手先手视角。选取 '+cards.length+' 张高频敌牌，推演 '+D.groups+' 组起手，其中 '+D.fit.train+' 组拟合，'+D.rows.length+' 组留作抽查。播放前请双击项目根目录的「速猪开局复盘.cmd」。'
+</script></main></body></html>

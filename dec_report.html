@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>2.6 速猪 · 12 月离线评测</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#142f3a;--teal:#006d62;--muted:#536976;--rule:#d2dfdf;--soft:#f0f6f4;--paper:#fff;--orange:#96491d}
+body{margin:0;background:#f2f5f3;color:var(--ink);font:16px/1.72 "Microsoft YaHei","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+main,header>div,footer{margin:auto;width:min(1120px,94%)}
+header{background:#0f313c;color:white;padding:22px 0 34px}
+nav,.row,.filters,.hero,.value,.score{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+nav{color:#aee0d7;font-size:14px;border-bottom:1px solid #38606b;padding-bottom:16px}
+nav a{color:#d9f2ed;text-decoration:none;margin-right:18px}
+a{color:var(--teal);text-underline-offset:4px}
+nav a:hover,a:focus-visible{text-decoration:underline}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(27px,4vw,43px);letter-spacing:-.025em;margin:20px 0 7px;line-height:1.35}
+h2{font-size:22px;line-height:1.4}h3{font-size:16px}strong,b{font-weight:700}
+.hero p{color:#daecea;max-width:680px;font-size:15px}
+.headline{color:#93eed3;font-size:clamp(35px,5vw,54px);font-weight:700;line-height:1.3}
+.headnote{color:#c8e0de;font-size:14px}
+section{margin:20px 0;background:var(--paper);border-radius:15px;border:1px solid var(--rule);padding:clamp(15px,3vw,32px)}
+.index{color:var(--teal);font-size:13px;letter-spacing:.1em;display:block;margin-bottom:3px}
+.filters{justify-content:flex-start}
+label{display:grid;gap:3px;font-size:13px;color:var(--muted)}
+select{max-width:100%;font:inherit;font-size:15px;border:1px solid #afc4c4;border-radius:7px;padding:7px 26px 7px 10px;background:#fff;color:var(--ink)}
+.mainpair,.half,.placement{display:grid;gap:26px;margin-top:24px;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+.half{grid-template-columns:repeat(2,minmax(0,1fr))}
+.score{display:grid;grid-template-columns:100px 1fr 72px;margin:17px 0;font-size:15px}
+.score b{text-align:right;font-size:17px}
+.rail{border-radius:4px;background:#ecf1f2;overflow:hidden;height:18px}
+.rail i{display:block;background:var(--teal);height:100%;border-radius:4px}
+.score.gray i{background:#77939f}.score.trial i{background:repeating-linear-gradient(120deg,#c99552,#c99552 5px,#e2b678 5px,#e2b678 9px)}
+.panel{padding:18px 21px;border-radius:10px;background:var(--soft)}
+.big{font-size:29px;line-height:1.4;color:var(--teal);font-weight:700;margin:1px 0 4px}
+.muted,small{color:var(--muted);font-size:14px;line-height:1.7}
+.value{font-size:15px;border-top:1px solid var(--rule);margin-top:10px;padding-top:9px}
+.note{padding-top:16px;margin-top:16px;border-top:1px solid var(--rule);color:var(--muted);font-size:14px}
+.warn{color:var(--orange)}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:12px 0;white-space:nowrap}
+.scroll{overflow-x:auto;max-width:100%}
+th,td{text-align:right;border-bottom:1px solid #dce5e5;padding:8px 12px}
+th{color:var(--muted);font-size:14px;font-weight:500;background:#f5f8f7}
+th:first-child,td:first-child{text-align:left;padding-left:7px}
+.best{color:var(--teal);font-weight:bold}
+details{margin-top:14px}summary{cursor:pointer;color:var(--teal);font-weight:bold}
+.placement{grid-template-columns:minmax(210px,280px) minmax(0,1fr);align-items:center;gap:34px}
+#heat{display:grid;grid-template-columns:repeat(18,1fr);gap:1px;background:#fff;aspect-ratio:18/32;border:1px solid var(--rule);padding:3px;border-radius:6px}
+#heat i{display:block;background:#f0f4f3}
+#heat i.river{border-top:2px solid #4383aa}
+.axis{text-align:center;font-size:12px;color:var(--muted);margin:4px 0}
+.pair{border-left:3px solid #80b7ac;padding-left:14px;margin:13px 0}
+.pair p{font-size:15px;color:var(--muted);margin-top:3px}
+.spacer{margin-top:20px}
+footer{padding:2px 10px 32px;color:var(--muted);font-size:13px}
+@media(max-width:780px){
+.mainpair,.half{grid-template-columns:minmax(0,1fr);gap:15px;margin-top:15px}
+.score{grid-template-columns:87px 1fr 62px;gap:8px;font-size:14px}.score b{font-size:15px}
+nav{gap:7px}nav a{margin-right:12px}.hero{gap:10px}
+label{max-width:100%}select{padding-right:10px}
+.placement{gap:16px}h2{font-size:20px}.panel{padding:14px}
+}
+@media(max-width:580px){.placement{grid-template-columns:minmax(0,1fr)}.plot{width:min(100%,224px);margin:auto}.filters{gap:8px}th,td{padding:7px 6px}}
+@media print{header{background:white;color:var(--ink)}nav{display:none}.hero p,.headline,.headnote{color:var(--teal)}section{break-inside:avoid}*{print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><div>
+<nav><strong>2.6 速猪　/　离线研究</strong><div><a href="#scores">成绩</a><a href="#matchups">对阵</a><a href="#map">落点</a><a href="#checks">识别与核验</a></div></nav>
+<div class="hero"><div>
+<h1>保留第 96 代作为离线主模型</h1>
+<p>12 月 25 日新增战报中，308 套可模拟对手用于复测。第 96 代在三种己方配置下都超过了第 84 代。复训第 30 代未通过选模，保留作实验对照。</p>
+</div><div><div class="headline" id="lead"></div><div class="headnote">基础对手 · 得分率提升（百分点）</div></div></div>
+</div></header>
+<main>
+<noscript>请在浏览器中启用 JavaScript 以查看内嵌的离线数据。</noscript>
+<section id="scores">
+<div class="row"><div><span class="index">01　新增样本</span><h2>相同起手，换边比较</h2></div>
+<div class="filters">
+<label>对手配置<select id="mode"><option value="base">基础卡组</option><option value="stress">构造觉醒与精英变体</option></select></label>
+<label>己方配置<select id="form"><option value="all">三套等权</option></select></label>
+</div></div>
+<div class="mainpair" aria-live="polite">
+<div><div id="bars"></div><p id="schedule" class="muted"></p><p id="wins" class="muted"></p></div>
+<div class="panel"><h3>第 96 代相对第 84 代</h3><div id="gain" class="big"></div><p class="muted" id="interval"></p>
+<div class="value"><span>换边两局都输</span><b id="double"></b></div>
+<div class="value"><span>落后至少两座塔的败局</span><b id="severe"></b></div>
+</div></div>
+<p id="experiment" class="note"></p>
+<p class="muted">胜、平、负分别记 1、0.5、0 分。战报提供对手卡组频率，双方动作由模拟程序产生。国际服战报没有觉醒槽位，构造变体仅用于压力测试。得分率无法换算为真人天梯胜率。</p>
+<details><summary>原留出集与新增样本的交叉核对</summary>
+<div class="scroll"><table><thead><tr><th>样本 / 条件</th><th>每策略局数</th><th>第 84 代</th><th>第 96 代</th><th>差值（百分点）</th></tr></thead><tbody id="repeat"></tbody></table></div>
+<p class="muted" id="duel"></p>
+<p class="muted">原留出集覆盖 12 月 24 至 25 日首批战报。新增样本只取 25 日 06:01:43 UTC 之后至 22:55:51 UTC 的对局，去重后有 21,483 场，352 个速猪视角中有 12 个涉及缺牌。两批均未用于拟合或选模。未见卡组指 17 至 22 日训练段未出现过的完整八张组合。</p>
+</details>
+</section>
+<section id="matchups">
+<div class="row"><div><span class="index">02　原留出集</span><h2>遇到哪些对手仍然吃力</h2></div>
+<label>对手卡组包含<select id="family"></select></label></div>
+<div class="half" aria-live="polite">
+<div><h3 id="familyTitle"></h3><div id="familyBars"></div><p class="muted" id="familyCI"></p><p class="muted" id="human"></p></div>
+<div class="panel"><h3>11 月高手回放中的第一张后续出牌</h3><div id="answers"></div><p class="muted" id="reply"></p></div>
+</div>
+<p class="note">同一套牌可能进入多个分组。真人战报与模拟成绩分开统计。回放只计对手出牌后能观察满 5 秒的窗口，排除同时刻动作。后续出牌可能是另一路进攻，不能据此认定最佳解法。</p>
+<details><summary>比较全部 12 个对阵分组</summary><div class="scroll"><table><thead><tr><th>对手包含</th><th>卡组数</th><th>第 84 代</th><th>第 96 代</th><th>差值（百分点）</th></tr></thead><tbody id="allGroups"></tbody></table></div></details>
+</section>
+<section id="map">
+<div class="row"><div><span class="index">03　历史回放</span><h2>高手把牌放在哪里</h2></div><label>己方卡牌<select id="card"></select></label></div>
+<div class="placement">
+<div class="plot"><div class="axis">对方底线</div><div id="heat" role="img"></div><div class="axis">己方底线 · 左下角为 (0, 0)</div></div>
+<div><p class="muted" id="cardNote"></p><table><thead><tr><th>常用格点 (列, 行)</th><th>次数</th><th>占比</th></tr></thead><tbody id="cells"></tbody></table>
+<p class="muted">18 × 32 回放网格已统一朝向，蓝线为中线。色深按当前卡牌各格次数的对数缩放，不能跨卡比较。坐标仅用于回放分析。</p>
+<div class="pair"><h3>野猪骑士的换路频率</h3><p id="lanes"></p></div>
+<div class="pair"><h3>防御建筑的轮转窗口</h3><p id="rotation"></p></div>
+<div class="pair"><h3>模仿高手选牌的贡献</h3><p id="teacher"></p></div>
+</div></div>
+<details><summary>对手出牌后 5 秒内的加农炮落点</summary>
+<div class="scroll"><table><thead><tr><th>对手出牌</th><th>完整窗口</th><th>使用加农炮</th><th>其中落在中路</th></tr></thead><tbody id="defence"></tbody></table></div>
+<p class="muted">每个窗口只取第一座加农炮，中路定义为第 7 至 10 列、第 8 至 12 行。窗口可以重叠。记录只能说明落点，无法确认是否成功拉扯。</p></details>
+</section>
+<section id="checks">
+<span class="index">04　使用边界</span><h2>保留离线观察，暂缓实战</h2>
+<div class="half">
+<div><h3>连续帧核对</h3><table><thead><tr><th>400 帧回放</th><th>原始</th><th>核对后</th></tr></thead><tbody id="vision"></tbody></table>
+<p class="muted">只用一段调试回放，跨帧会重复计数。与卡组相符的标签也可能识别错误。该片没有空军正例，无法测量空军召回率。当前视觉模型也无法独立判断觉醒和精英形态。</p></div>
+<div>
+<div class="pair"><h3>圣水与轮转</h3><p id="observer"></p></div>
+<div class="pair"><h3>版本和缺牌</h3><p>训练战报中出现 124 张基础牌，程序支持其中 122 张。野蛮人之王和亡灵巨人的对局单列。国服 12 月同步情况尚未核实，公告能确认的另有 5 种觉醒和 8 种精英形态未覆盖。</p></div>
+<div class="pair"><h3>模拟规则复核</h3><p id="ledger"></p></div>
+</div></div>
+</section>
+</main>
+<footer>2026 年 12 月　·　离线 CPU 评测　·　数据已内嵌，浏览器无需联网。详细来源、复验命令与限制见项目中的 DECEMBER.md。</footer>
+<script id="payload" type="application/json">{{DATA}}</script>
+<script>
+"use strict";
+const d=JSON.parse(document.getElementById("payload").textContent);
+const el=id=>document.getElementById(id),put=(id,s)=>{el(id).textContent=s};
+const num=n=>n.toLocaleString("zh-CN"),pct=n=>(100*n).toFixed(2)+"%",pp=n=>(n>0?"+":"")+(n*100).toFixed(2);
+const range=a=>a.map(pp).join(" 至 ")+" 个百分点";
+const label={ "x-bow":"X 连弩","royal-hogs":"皇家野猪",balloon:"气球兵","hog-rider":"野猪骑士","lava-hound":"熔岩猎犬",ronin:"浪人","mega-knight":"超级骑士",pekka:"皮卡超人",golem:"戈仑石人","goblin-barrel":"哥布林飞桶","royal-giant":"皇家巨人","goblin-drill":"哥布林钻机" };
+function option(id,key,title){el(id).add(new Option(title,key))}
+function cellRow(id,cells){
+ const tr=el(id).insertRow();
+ cells.forEach((value,i)=>{const td=tr.insertCell();td.textContent=value;if(i===3)td.className="best"})
+}
+function bar(id,title,value,style=""){
+ const box=document.createElement("div");box.className="score "+style;
+ const text=document.createElement("span"),rail=document.createElement("div"),i=document.createElement("i"),b=document.createElement("b");
+ text.textContent=title;rail.className="rail";i.style.width=pct(value);b.textContent=pct(value);rail.append(i);box.append(text,rail,b);el(id).append(box)
+}
+put("lead",pp(d.new.base.total.g96_vs_g84.change.score));
+d.forms.forEach((x,i)=>option("form",String(i),x));
+function scores(){
+ const mode=el("mode").value,form=el("form").value,g=d.new[mode],v=form==="all"?g.total:g.forms[Number(form)];
+ const a=v.g84,b=v.g96,r=v.risk_vs_g96;
+ el("bars").replaceChildren();
+ bar("bars","第 84 代",a.score,"gray");bar("bars","第 96 代",b.score);bar("bars","复训第 30 代",v.risk.score,"trial");
+ put("schedule",num(v.decks)+" 套对手，每个策略 "+num(a.games)+" 局。每个视角、每种配置各用四组起手并交换席位。");
+ put("wins","第 96 代取得 "+num(b.wins)+" 胜、"+num(b.draws)+" 平、"+num(b.losses)+" 负。");
+ put("gain",pp(v.g96_vs_g84.change.score)+" 个百分点");
+ put("interval","按对手基础卡组聚类的 95% 区间为 "+range(v.g96_vs_g84.by_deck_ci95.score)+"。");
+ for(const k of ["double_loss","severe"])put(k==="double_loss"?"double":k,pct(a[k])+" → "+pct(b[k]));
+ put("experiment","复训第 30 代相对第 96 代为 "+pp(r.change.score)+" 个百分点，95% 区间为 "+range(r.by_deck_ci95.score)+"。在 23 日选模中，换边两局都输的比例由 7.23% 升至 9.11%，因此未替换主模型。")
+}
+el("form").onchange=el("mode").onchange=scores;scores();
+for(const [name,x] of [["原留出 · 基础",d.previous.base],["原留出 · 压力",d.previous.stress],["新增 · 基础",d.new.base.total],["新增 · 压力",d.new.stress.total],["新增 · 未见卡组",d.new.base.unseen]]){
+ const y=x.learned||x.g96;cellRow("repeat",[name,num(y.games),pct(x.g84.score),pct(y.score),pp(y.score-x.g84.score)])
+}
+put("duel","另有 "+num(d.previous.duel.learned.games)+" 局同配置直接交手，第 96 代对第 84 代得分率 "+pct(d.previous.duel.learned.score)+"。");
+for(const [k,x] of Object.entries(d.groups).sort((a,b)=>a[1].g96-b[1].g96)){
+ option("family",k,label[k]);cellRow("allGroups",[label[k],x.decks,pct(x.g84),pct(x.g96),pp(x.change)])
+}
+function family(){
+ const key=el("family").value,x=d.groups[key],r=x.reply,h=x.human;
+ put("familyTitle",label[key]+" · "+x.decks+" 套卡组，每策略 "+num(x.games)+" 局");
+ el("familyBars").replaceChildren();bar("familyBars","第 84 代",x.g84,"gray");bar("familyBars","第 96 代",x.g96);
+ put("familyCI","第 96 代相对第 84 代的差值为 "+pp(x.change)+" 个百分点，95% 区间为 "+range(x.ci)+"。");
+ put("human","同期真人战报中，速猪视角 "+h.wins+" 胜、"+(h.views-h.wins)+" 负。");
+ el("answers").replaceChildren();
+ for(const [k,n] of Object.entries(r.first).sort((a,b)=>b[1]-a[1]).slice(0,3)){
+  const box=document.createElement("div");box.className="value";const n1=document.createElement("span"),n2=document.createElement("b");
+  n1.textContent=d.cards[k];n2.textContent=n+" 次 · "+pct(n/r.windows);box.append(n1,n2);el("answers").append(box)
+ }
+ put("reply","共 "+num(r.windows)+" 个完整窗口。5 秒内有后续出牌时，首次出牌间隔中位数为 "+r.seconds.toFixed(2)+" 秒。")
+}
+el("family").onchange=family;family();
+for(const [k,title] of Object.entries(d.cards))option("card",k,title);
+function placement(){
+ const k=el("card").value,x=d.placements[k],grid=el("heat"),coords=new Map(x.cells.map(([i,j,n])=>[i+18*j,n]));
+ grid.replaceChildren();el("cells").replaceChildren();grid.setAttribute("aria-label",d.cards[k]+"落点分布，前五位见表格");
+ for(let j=31;j>=0;j--)for(let i=0;i<18;i++){
+  const dot=document.createElement("i"),n=coords.get(i+18*j)||0;
+  if(j===15)dot.className="river";
+  if(n)dot.style.backgroundColor="rgba(0,104,92,"+(.09+.91*Math.log1p(n)/Math.log1p(x.cells[0][2]))+")";
+  dot.title="("+i+", "+j+")　"+num(n)+" 次";grid.append(dot)
+ }
+ for(const [i,j,n] of x.cells.slice(0,5))cellRow("cells",["("+i+", "+j+")",num(n),pct(n/x.n)]);
+ put("cardNote",d.cards[k]+"有 "+num(x.n)+" 次可定位出牌。数据来自 11 月高分回放的训练部分。")
+}
+el("card").onchange=placement;placement();
+const h=d.hog,t=d.teacher,effect=d.previous.base.teacher_effect;
+put("lanes",num(h.consecutive)+" 次相邻下猪中，"+pct(h.switch/h.consecutive)+" 换了路。对方下防御建筑后 10 秒内的 "+num(h.after_building)+" 次下猪中，"+pct(h.other_lane/h.after_building)+" 走了建筑的另一路。");
+const ret=d.patterns.return_hog;
+put("rotation","下猪后，对手在 5 秒内首张出防御建筑且之后还有一次下猪的记录共 "+num(ret.replies)+" 条。其中 "+num(ret.before_four)+" 次（"+pct(ret.before_four/ret.replies)+"）在对手过完四张牌前再次下猪。无法由此判断对手是否已能解牌。");
+for(const [key,v] of Object.entries(d.patterns.cannon))cellRow("defence",[label[key],num(v.windows),num(v.placed),num(v.central)+"（"+pct(v.central/v.placed)+"）"]);
+put("teacher","已知出牌时刻时，留出回放中下一张牌命中率 "+pct(t.teacher.top1)+"，四卡轮转基准 "+pct(t.rotation.top1)+"。关闭高手信号后复测，启用信号的得分率差值为 "+pp(effect.change)+" 个百分点，按换边起手计算的 95% 区间为 "+range(effect.ci95)+"。");
+for(const [k,title] of [["accepted","保留标签"],["outside","卡组外标签"],["compatible","卡组内标签"],["hits","12 个抽查点命中"]])cellRow("vision",[title,d.vision.raw[k],d.vision.filtered[k]]);
+const v=d.audit.observation,c=d.audit.changes;
+put("observer","在已知历史出牌和费用的模拟记录中，核对了 "+num(v.actions)+" 次动作前的圣水。确认出现过觉醒后，"+v.eligible_evolutions+" 次可推算的后续形态均与模拟记录相符。历史缺失时停用推算。");
+put("ledger","排除建筑和塔受到的错误治疗后，原留出集有 "+c.previous.outcomes+" 局、新增样本有 "+c.fresh.outcomes+" 局改变胜负。共逐局复算 "+num(c.previous.games+c.fresh.games)+" 局，抽取 "+d.audit.replayed+" 局重放。");
+</script>
+</body></html>

@@ -1,0 +1,66 @@
+{
+  "archers:base": [
+    [[12,"ice-spirit",8,10], [126,"skeletons",8,10]],
+    [[10,"ice-spirit",8,14], [132,"skeletons",5,9]]
+  ],
+  "barbarian-hut:base": [
+    [[53,"cannon",9,11]]
+  ],
+  "barbarians:base": [
+    [[10,"ice-spirit",6,7], [30,"cannon",8,10]]
+  ],
+  "boss-bandit:base": [
+    [[11,"musketeer",8,7], [60,"ice-spirit",3,9], [80,"skeletons",3,9]]
+  ],
+  "clone:base": [
+    [[10,"ice-golem",3,9], [30,"ice-spirit",3,10], [65,"skeletons",3,13]],
+    [[10,"ice-golem",8,11], [31,"ice-spirit",7,12]]
+  ],
+  "goblin-barrel:ev1": [
+    [[10,"skeletons",16,4], [30,"cannon",1,9], [50,"ice-spirit",5,8], [70,"ice-golem",3,4]],
+    [[10,"musketeer",9,5], [30,"ice-spirit",14,4], [50,"the-log",3,4]]
+  ],
+  "goblin-drill:ev1": [
+    [[20,"skeletons",5,2], [56,"musketeer",2,4]],
+    [[29,"skeletons",1,4], [127,"musketeer",3,4]]
+  ],
+  "graveyard:base": [
+    [[10,"musketeer",8,9], [42,"skeletons",3,5], [132,"cannon",4,4]],
+    [[15,"musketeer",1,4], [79,"cannon",6,4], [184,"ice-spirit",6,4]]
+  ],
+  "lightning:base": [
+    [[10,"skeletons",3,13], [38,"ice-spirit",3,11], [59,"the-log",3,4]]
+  ],
+  "minion-giant:base": [
+    [[10,"skeletons",8,9], [31,"ice-spirit",4,11], [116,"cannon",8,9]]
+  ],
+  "mirror:base": [
+    [[12,"cannon",7,7], [36,"skeletons",3,4], [68,"ice-spirit",2,6]],
+    [[15,"musketeer",2,4], [35,"the-log",3,4], [70,"skeletons",3,5], [95,"ice-spirit",4,8]],
+    [[20,"cannon",1,8], [40,"the-log",3,4], [60,"skeletons",3,5], [95,"ice-spirit",3,8]],
+    [[10,"skeletons",2,4], [30,"cannon",6,5], [95,"the-log",3,4]],
+    [[10,"musketeer",8,7], [70,"skeletons",1,5], [120,"ice-spirit",2,5]],
+    [[25,"cannon",6,5], [45,"skeletons",1,5], [95,"the-log",3,4]]
+  ],
+  "mirror:ev1": [
+    [[10,"cannon",3,8], [40,"the-log",3,4], [64,"ice-spirit",3,8], [95,"skeletons",16,5], [115,"ice-golem",4,4]],
+    [[10,"cannon",4,8], [42,"the-log",3,4], [64,"ice-spirit",2,8], [95,"skeletons",16,5], [115,"ice-golem",3,4]],
+    [[16,"cannon",3,9], [36,"skeletons",1,4], [74,"ice-spirit",3,5], [115,"fireball",14,6]],
+    [[10,"skeletons",2,4], [36,"musketeer",9,5], [75,"ice-spirit",14,8], [95,"the-log",4,3]],
+    [[10,"musketeer",7,7], [30,"skeletons",3,4], [70,"ice-spirit",2,6], [95,"the-log",14,4]],
+    [[10,"skeletons",1,4], [35,"musketeer",9,7], [75,"ice-spirit",16,7], [96,"the-log",2,4]],
+    [[20,"musketeer",8,6], [40,"skeletons",2,4], [70,"ice-spirit",2,6], [103,"the-log",14,4]],
+    [[10,"cannon",2,8], [31,"skeletons",1,4], [67,"ice-spirit",4,8], [103,"fireball",14,7]]
+  ],
+  "three-musketeers:base": [
+    [[28,"musketeer",8,8], [77,"ice-golem",3,11], [106,"skeletons",4,13]],
+    [[35,"musketeer",5,8], [59,"ice-golem",2,10], [85,"cannon",8,12]],
+    [[50,"musketeer",7,7], [120,"cannon",8,10], [144,"ice-spirit",5,9], [164,"skeletons",9,11]]
+  ],
+  "void:base": [
+    [[10,"skeletons",3,4], [33,"musketeer",3,9], [63,"cannon",5,7], [83,"ice-spirit",6,8]]
+  ],
+  "x-bow:base": [
+    [[10,"cannon",8,13], [109,"ice-spirit",8,14]]
+  ]
+}

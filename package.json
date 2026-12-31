@@ -1,0 +1,13 @@
+{
+  "name": "hog26-specialist-tools",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Browser checks for the 2.6 hog specialist replay tools",
+  "scripts": {
+    "test:golden": "node tools/hog_lab/test-golden.cjs",
+    "test:lab-browser": "node tools/hog_lab/test-browser.cjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.1"
+  }
+}

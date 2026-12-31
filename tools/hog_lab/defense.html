@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2.6 速猪 · 解牌训练</title>
+<link rel="icon" href="/card/hog-rider.webp">
+<link rel="stylesheet" href="/lab.css">
+<link rel="stylesheet" href="/defense.css">
+<script type="module" src="/defense.js"></script>
+</head>
+<body data-ready="false">
+<header>
+  <div class="brand"><img src="/card/hog-rider.webp" alt=""><b>2.6 速猪</b><i></i>解牌训练</div>
+  <div class="status"><span class="dot"></span>本机推演 · 同起手换边</div>
+  <div class="file"><a class="defense-link" href="/matches">对局库</a><a class="defense-link" href="/">全卡复盘</a><button class="accent" id="saveMatch" hidden>保存对局</button></div>
+</header>
+<main>
+  <aside class="pane" id="scenarios">
+    <div class="row"><h2>选择进攻</h2><small id="total"></small></div>
+    <div class="tabs" id="stages">
+      <button value="4">逐卡精选</button>
+      <button value="1">单牌</button><button value="2">组合</button><button value="3">未见组合</button>
+    </div>
+    <div id="bestTools" hidden>
+      <div class="tabs" id="scope" hidden>
+        <button value="4">验收精选 · 10 组</button><button value="5">全量示范 · 70 组</button>
+      </div>
+      <div class="tabs" id="forms">
+        <button value="" class="active">全部</button><button value="base">普通</button>
+        <button value="ev1">觉醒</button><button value="hero">精英</button>
+      </div>
+      <small id="scopeNote"></small>
+    </div>
+    <input type="search" id="query" placeholder="搜敌牌，如 皇家巨人" aria-label="搜索敌牌">
+    <div class="row" id="restrictions">
+      <select id="held" aria-label="起手必须有"><option value="">不限起手</option></select>
+      <select id="filterBy" aria-label="筛选结果">
+        <option value="">全部结果</option><option value="complete">零损保兵反打</option>
+        <option value="zero">两席零损</option>
+        <option value="leak">有塔损</option><option value="healthy">两席有健康残兵</option>
+        <option value="safer">比对照少掉血</option><option value="leakier">比对照多掉血</option>
+        <option value="push">可补猪</option><option value="block">有拦截对照</option>
+        <option value="robust">拦截后仍增伤</option>
+        <option value="varied">同手牌换落点</option>
+        <option value="sensitive" hidden>延时会多掉血</option>
+        <option value="revised" hidden>有原示范对照</option>
+      </select>
+    </div>
+    <small id="groupNote" hidden></small>
+    <div id="samples"></div>
+    <div class="row"><button id="prev">上一页</button><small id="page"></small><button id="next">下一页</button></div>
+  </aside>
+  <section id="player">
+    <div class="stage">
+      <canvas id="field" width="1440" height="1920" aria-label="速猪在下方"></canvas>
+      <span id="clock"></span><div class="float"><button id="grid">格线</button></div>
+      <div id="notice" role="status">正在载入已验收的起手…</div>
+    </div>
+    <div id="handbar"><b id="elixir"></b><div id="hand"></div><div id="draw"></div></div>
+    <div class="controls">
+      <div class="row" id="walk" hidden>
+        <button id="priorCard">上一张</button><small id="ordinal"></small><button id="nextCard">下一张</button>
+      </div>
+      <div id="track"><input type="range" id="seek" min="0" value="0" aria-label="回放进度"></div>
+      <div class="row">
+        <button id="play" class="accent">播放</button>
+        <button id="back" aria-label="上一刻">−</button><button id="forward" aria-label="下一刻">＋</button>
+        <button id="jump">清场</button><button id="seat">换边</button>
+        <select id="rate" aria-label="播放速度"><option>0.5</option><option selected>1</option><option>2</option><option>4</option></select>倍
+      </div>
+    </div>
+  </section>
+  <aside class="pane" id="details">
+    <div class="row"><small id="source"></small><button id="edit">换手牌和落点</button></div>
+    <h1 id="title"></h1>
+    <section id="placement" hidden>
+      <h3>敌牌落点 <small>同一起手 · 第一格为原场景</small></h3>
+      <div id="places"></div>
+    </section>
+    <div id="summary"></div>
+    <div id="validation" class="row" hidden>
+      <small id="heldScore" title="三项达标要求两席均零塔损、留有至少半血的参防部队，且清场后反打命中。"></small>
+      <button id="inspect"></button>
+    </div>
+    <div id="guide" hidden></div>
+    <section id="timingCheck" hidden>
+      <label for="late">整套延时 <small>较高塔损</small></label>
+      <select id="late"></select>
+      <small id="risk"></small>
+    </section>
+    <div id="routes"></div>
+    <p id="explain"></p>
+    <h3>参防残兵 <small>清场时剩余血量 / 满血</small></h3>
+    <div id="survivors"></div>
+    <section id="decisions" hidden>
+      <h3>看牌决策 <small>点击查看当时的战场</small></h3>
+      <div id="turns"></div>
+    </section>
+    <section id="sequence">
+      <h3>出牌顺序 <small>点击查看当时的手牌和落点</small></h3>
+      <div id="moves"></div>
+    </section>
+    <p>按速猪视角点格，敌方出牌后 1.05 秒重新决策。双方 16 级，部分单位共用动作素材。点击「清场」查看威胁和持续伤害结清时的战场。</p>
+  </aside>
+</main>
+<dialog id="editor">
+  <form id="changes">
+    <h2>用同一波进攻试牌</h2>
+    <p>选择另一张牌会交换两张牌的位置。前四张为起手，第五张为可见的下一张。</p>
+    <div id="deck"></div>
+    <label>起始圣水 <input type="number" min="0" max="10" step="0.001" id="mana" required></label>
+    <h3>敌方点按格 <small>左下角为 (0, 0)</small></h3>
+    <div id="cells"></div>
+    <p>固定种子和出牌时刻，重新推演两席。试牌结果单独展示，不计入验收。</p>
+    <div class="row"><button type="button" id="cancel">取消</button><button type="button" id="reset">恢复原场景</button><button class="accent">重新解牌</button></div>
+  </form>
+</dialog>
+</body>
+</html>

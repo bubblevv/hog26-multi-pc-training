@@ -1,0 +1,149 @@
+.matches #pick{display:flex;flex-direction:column;overflow:hidden}
+.matches #pick>:not(#games){flex:none}
+.matches #pick .row{flex-wrap:wrap}
+.matches #games{position:relative;overflow:auto;display:flex;flex-direction:column;gap:6px;min-height:0;scrollbar-width:thin}
+.matches #games button{display:grid;gap:4px;padding:8px 10px;text-align:left;white-space:normal;overflow-wrap:anywhere;flex:none}
+.matches #games button:not(.active){background:var(--deep)}
+.matches #games button:hover{border-color:var(--mint)}
+.matches #games .cards{display:flex;gap:4px}
+.matches #libraryError{max-height:86px;overflow:auto;color:var(--red);font-size:13px;overflow-wrap:anywhere}
+.matches #plan .enemy b,.matches #summary.damage b{color:var(--red)}
+.matches #plan .own b{color:var(--mint)}
+.matches #liveScore{position:absolute;bottom:10px;color:var(--mint);font-size:14px;font-weight:600;background:#081321dc;padding:6px 14px;border-radius:8px;pointer-events:none}
+.matches #liveScore.damage{color:var(--red)}
+.matches #routes>*{grid-template-columns:1.65fr 1fr 1fr .7fr}
+.matches #routes span:first-child,.matches #title{white-space:normal;overflow-wrap:anywhere}
+.matches #details{gap:9px}
+.matches #jumps{font-size:13px;gap:5px}
+.matches #jumps label{display:flex;align-items:center;gap:3px;color:var(--sub);cursor:pointer}
+.matches #jumps button{padding:6px 8px}
+.matches #onlyDefense{accent-color:var(--mint)}
+.matches #notice{z-index:3}
+.matches .float{display:flex}
+#clientPanel,.game-client #field,.game-client .float{display:none}
+.game-client .stage{background:radial-gradient(ellipse at top,#204552,#0d1927 78%)}
+.game-client #clientPanel{display:grid;width:min(94%,460px);gap:clamp(12px,3vh,32px);text-align:center;padding:8px}
+#clientPanel .row{flex-wrap:wrap;justify-content:center;gap:6px}
+#clientPanel button{font-size:13px;padding:7px 10px}
+.clientHeading small{color:var(--mint);letter-spacing:1px}
+#clientStatus{font-size:clamp(18px,2vw,24px);margin:4px 0}
+#clientHint{font-size:13px;line-height:1.6;color:var(--sub);overflow-wrap:anywhere}
+#clientTowers{display:grid;grid-template-columns:.85fr repeat(3,1fr) 1.25fr;align-items:center;background:#0c1726b8;border:1px solid var(--line);border-radius:14px;padding:15px 4px;row-gap:13px}
+#clientTowers span{font-weight:600;color:var(--mint)}
+#clientTowers span:nth-child(11){color:var(--red)}
+#clientTowers b:nth-child(5n){color:var(--pink)}
+.game-client #liveScore:empty,#clientJumps:empty{display:none}
+@media(max-width:450px),(max-height:710px){
+  .game-client #clientPanel{gap:10px;padding:2px}
+  #clientTowers{font-size:12px;row-gap:6px;padding-block:8px}
+  #clientPanel button{font-size:12px;padding:5px 8px}
+  #clientStatus{font-size:17px}
+  #clientHint{font-size:12px}
+  .game-client #liveScore{font-size:12px;padding:3px 6px;bottom:4px}
+}
+.matches #clock{font-size:12px;padding-inline:7px}
+.matches #newDuel{font-size:13px;padding-inline:8px;margin-left:auto}
+.matches #duelDialog{border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:16px;width:min(410px,94vw);padding:22px;margin:auto}
+.matches #duelDialog::backdrop{background:#050e1bc2}
+.matches #duelForm{display:grid;gap:14px}
+.matches #duelForm label{display:grid;grid-template-columns:5em 1fr;align-items:center;gap:8px}
+.matches #duelForm :is(input,select){padding:8px;font-size:14px;width:100%}
+.matches #duelForm p{margin:0;color:var(--sub);font-size:14px;line-height:1.6}
+.matches #duelForm .row{justify-content:flex-end}
+.matches #duelForm #duelNote{color:var(--gold)}
+.matches #notice{max-width:94%;white-space:normal;text-align:center}
+.full-battle #plan{position:relative;max-height:clamp(160px,29vh,425px);overflow-y:auto;scrollbar-width:thin;overscroll-behavior:contain}
+.full-battle #plan button{justify-content:space-between;padding-block:3px}
+.full-battle #plan button span{white-space:nowrap}
+.full-battle #plan b{font-size:14px}
+.full-battle #plan img{width:28px;height:33px}
+.full-battle #routes>*{grid-template-columns:1fr .7fr 1.45fr .72fr}
+.full-battle #routes :is(span,button){white-space:nowrap}
+.full-battle #details h3{margin-top:0}
+.full-battle #details #frequency{font-size:13px}
+@media(max-width:400px){
+  .full-battle #plan button{gap:4px}
+  .full-battle #plan b{font-size:12px}
+  .full-battle #plan button span{font-size:11px}
+  .matches #duelDialog{padding:14px}
+}
+@media(max-width:980px){
+  .matches #pick{display:grid;grid-template-columns:1fr 1fr;gap:6px;max-height:none}
+  .matches #pick h2{display:block}
+  .matches #pick .row{grid-column:auto}
+  .matches #libraryError,.matches #games,.matches #pick #pages{grid-column:1/-1}
+  .matches #games{flex-direction:row;overflow-x:auto}
+  .matches #games button{padding:6px 10px;grid-template-columns:1fr auto;align-items:center;gap:3px 8px;font-size:13px}
+  .matches #games .cards{grid-area:1/2/3/3}
+  .matches #games img{width:27px;height:32px}
+}
+@media(max-width:715px){
+  .matches #pick{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:8px}
+  .matches #pick .row{gap:3px}
+  .matches #pick button,.matches #pick input,.matches #group{padding:5px;font-size:12px}
+  .matches #pick .row h2{font-size:14px}
+  .matches #games button{white-space:nowrap;display:flex;flex-direction:column;gap:2px;max-width:260px;align-items:flex-start}
+  .matches #games b{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+  .matches #games .cards{display:none}
+  .matches #games small{font-size:11px}
+  .matches .float button{padding:4px 6px}
+  .matches .file{gap:6px}
+}
+@media(max-width:385px){
+  .matches .file{gap:2px}
+  .matches .brand b{font-size:13px}
+  .matches #pick button{padding-inline:4px}
+  .matches #clock{left:6px}.matches .float{right:6px}
+}
+
+#reviewPanel,.quick-review #field,.quick-review .float,.quick-review #liveScore{display:none}
+.quick-review .stage{background:radial-gradient(ellipse at 45% 30%,#1d384a,#0e1b29)}
+.quick-review #reviewPanel{position:absolute;inset:44px 14px 13px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:12px;color:var(--fg)}
+#reviewHead,#reviewBody{display:flex;align-items:center;justify-content:center;gap:clamp(12px,2vw,24px)}
+#reviewHead{flex-wrap:wrap;gap:6px 10px}
+#reviewHead span{font-size:13px;color:var(--mint);font-weight:600}
+#reviewPanel button,#quickMode{font-size:13px;padding:7px 10px}
+#reviewPanel .row{gap:6px;justify-content:center;flex-wrap:wrap}
+#reviewBody{min-height:0;container-type:size}
+#tapGrid{position:relative;flex:none;aspect-ratio:18/32;width:min(45%,54cqh);border:1px solid #527482;border-radius:7px;
+  background:linear-gradient(to right,#fff1 1px,transparent 1px) 0 0/5.555556% 100%,
+    linear-gradient(to top,#fff1 1px,transparent 1px) 0 0/100% 3.125%,linear-gradient(#442c3b 50%,#123e40 50%)}
+#tapGrid .river{position:absolute;inset:46.875% 0;opacity:.9;background:linear-gradient(90deg,#286289 11.11%,#947b4d 11.11% 22.22%,#286289 22.22% 77.78%,#947b4d 77.78% 88.89%,#286289 88.89%)}
+#tapGrid :is(.north,.south){position:absolute;width:100%;text-align:center;font-size:11px;font-weight:600;letter-spacing:2px}
+#tapGrid .north{top:6%;color:var(--red)}
+#tapGrid .south{bottom:6%;color:var(--mint)}
+.tapMark{position:absolute;display:grid;place-items:center;transform:translate(-50%,50%);background:var(--mint);color:#0b1d25;border-radius:50%;width:20px;height:20px;font-size:11px;font-weight:700;opacity:.6}
+.tapMark.red{background:var(--red)}
+.tapMark.current{opacity:1;box-shadow:0 0 0 2px #fff,0 0 0 5px #0a183b88;z-index:1}
+#tapInfo{display:grid;gap:10px;width:min(48%,220px);min-width:0}
+#tapInfo small,#tapDetail{color:var(--sub);font-size:13px}
+#tapName{color:var(--mint);font-size:clamp(15px,1.5vw,21px)}
+#tapName.red{color:var(--red)}
+#tapInfo .row{justify-content:flex-start}
+#tapResult{border-top:1px solid var(--line);padding-top:12px;display:grid;gap:5px;font-size:14px}
+#tapResult b{color:var(--gold);margin-bottom:6px}
+#tapResult span{font-variant-numeric:tabular-nums}
+#reviewJumps{min-height:0}
+#quickMode{color:var(--mint)}
+@media(max-width:715px){
+  /* On narrow phones the three bridge shortcuts can occupy two rows. */
+  .quick-review #player{min-height:560px}
+}
+@media(max-width:500px),(max-height:760px){
+  .quick-review #reviewPanel{inset:40px 10px 10px;gap:8px}
+  #reviewPanel button,#quickMode{font-size:12px;padding:5px 7px}
+  #tapInfo{gap:6px}
+  #tapResult{padding-top:7px;gap:4px;font-size:12px}
+  #tapInfo small,#tapDetail{font-size:12px}
+  #reviewBody{gap:16px}
+}
+@media(max-width:500px){
+  #reviewHead span{flex-basis:100%;text-align:center}
+}
+@container (height < 230px){
+  #tapInfo{gap:4px}
+  #tapResult{gap:2px;padding-top:4px;font-size:12px}
+  #tapResult b{margin:0}
+  #tapInfo small,#tapDetail{font-size:11px}
+  #tapName{font-size:14px}
+}

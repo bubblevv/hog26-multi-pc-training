@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>模型与动作 · 速猪防守复盘</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0e1b28;color:#edf6ff;font:15px/1.5 "Microsoft YaHei UI","Microsoft YaHei",sans-serif}
+main,header{max-width:1280px;margin:auto;padding:0 3vw}header{display:flex;align-items:center;justify-content:space-between;height:76px}
+header b{color:#8ae7ce;letter-spacing:.15em;font-size:13px}header a,a{color:#8ae7ce;text-underline-offset:5px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 304px;gap:26px}
+#stage{position:relative;background:radial-gradient(ellipse at 48% 42%,#f6fcfc,#c6dee6 65%,#9ebdce);border-radius:20px;overflow:hidden;color:#153452;height:clamp(390px,73vh,810px)}
+#stage small{position:absolute;bottom:20px;left:24px;font-weight:bold;letter-spacing:.04em;pointer-events:none}
+#stage b{position:absolute;top:19px;left:24px;font-size:20px;pointer-events:none}
+canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none}canvas:active{cursor:grabbing}
+#poster{width:100%;height:100%;position:absolute;inset:0;object-fit:contain;pointer-events:none}
+h1{font-size:24px;margin:0 0 18px;line-height:1.4}
+select,button{font:inherit;cursor:pointer;border-radius:9px;color:#e4edf6;background:#223549;border:1px solid #3d5265;padding:9px 13px;transition:background .12s}
+select{width:100%}button:hover{background:#385575}button[aria-pressed=true],#toggle{color:#092b28;background:#84e4c8;border-color:transparent;font-weight:bold}
+button:disabled{opacity:.55;cursor:default}#actions{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px}
+#actions button{font-size:14px;padding:7px 13px}
+label,small{display:block;font-size:13px}label{color:#aabed1;margin:22px 0 9px}
+aside p,#status{font-size:13px;line-height:1.85;color:#afc3d5}#status{margin-bottom:1.4em}
+#metrics{display:flex;gap:6px;margin:20px 0;justify-content:space-between;color:#aec6d8;font-size:13px}strong{display:block;color:white;font:600 21px/1.55 system-ui;font-variant-numeric:tabular-nums}
+aside a{margin-right:15px}.controls{display:flex;gap:14px;align-items:center;margin:15px 0}
+input{min-width:0;flex:1;accent-color:#84e4c8;cursor:pointer}
+time{font-variant-numeric:tabular-nums;font-size:13px}
+@media(max-width:820px){header{height:58px}main{display:block;padding:0 15px 24px}#stage{height:52vh;min-height:325px}h1{font-size:21px}#stage small{left:13px;bottom:9px}#stage b{left:13px;top:10px;font-size:16px}label{margin-top:14px}}
+</style>
+<header><a href="index.html">‹ 总览</a><b>2.6 速猪　/　素材库</b><a href="battle.html">对战回放 ↗</a></header>
+<main>
+<section>
+<div id="stage"><canvas id="gl"></canvas><img id="poster" alt="" src="model-preview.jpg"><b id="title">皇家巨人</b><small>拖动旋转　滚轮缩放</small></div>
+<div class="controls"><button id="toggle">暂停</button><input aria-label="动作进度" id="seek" type="range" min="0" max="1000" value="0"><time id="clock"></time><button id="home">复位</button></div>
+</section>
+<aside>
+<h1>模型与骨骼动作</h1>
+<select id="select" aria-label="模型"></select>
+<div id="metrics"></div>
+<label for="actions">选择动作</label><div id="actions"></div>
+<div id="status" role="status">正在加载本地模型…</div>
+<a id="download" href="models/royal-giant.glb" download>保存 GLB</a><a href="models/catalog.json">来源清单</a>　<a href="models.mp4">动作视频</a>
+<p>取自你提供的 Null’s Royale 15.535.13。保留网格和骨骼关键帧，队色烘入贴图，灯光由本页设置。</p>
+<p>场景部件单独展示。训练场、塔和加农炮使用包内另一套二维资源，可在回放中查看。</p>
+</aside>
+</main>
+<script>window.assets=__ASSETS__</script>
+<script>__CODE__</script>
+</html>

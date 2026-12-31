@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2.6 速猪 · 黄金落点与解牌</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f4ef;color:#173731;font:15px/1.55 "Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1130px;margin:auto;padding:24px}h1,h2,p{margin:0}h1{font-size:27px;letter-spacing:1px}h2{font-size:18px}
+small,.muted{color:#536a64;font-size:13px}header,.row,.controls,nav{display:flex;gap:10px;align-items:center;flex-wrap:wrap}header,.row{justify-content:space-between}
+button,input,select{border:1px solid #c7d2c8;padding:8px 12px;border-radius:8px;background:white;color:inherit;font:inherit;max-width:100%;min-width:0}button,select{cursor:pointer}
+button:hover{border-color:#147964}button[aria-pressed=true]{color:white;background:#106653;border-color:#106653}button:focus-visible{outline:3px solid #de932e;outline-offset:2px}
+.controls{margin:15px 0}#find{width:145px}#card{flex:1;min-width:160px}#summary{background:#143e37;color:white;border-radius:12px;padding:13px 18px;margin:14px 0;font-size:14px;line-height:1.9}
+.layout{display:grid;grid-template-columns:322px minmax(0,1fr);gap:16px;align-items:start}section{background:#fff;padding:18px;border:1px solid #dbe2d9;border-radius:14px}
+#field{width:100%;max-width:286px;margin:12px auto;position:relative;aspect-ratio:18/32;background-color:#e2f1dc;background-image:linear-gradient(90deg,#c9dfc5 1px,transparent 1px),linear-gradient(#c9dfc5 1px,transparent 1px);background-size:calc(100% / 18) calc(100% / 32);border-radius:5px}
+.river{position:absolute;top:46.875%;height:6.25%;width:100%;background:#80cbd7}.bridge,.tower{position:absolute;background:#baa382;border-radius:2px;width:16.66%;height:6.25%}.tower{height:9.375%;background:#c2cfc7;border:1px solid #8caaa2;transform:translate(-50%,50%);color:#47635b;font-size:11px;display:grid;place-items:center}
+.pin{display:grid;place-items:center;position:absolute;transform:translate(-50%,50%);border:1px solid #a5620b;background:#ffda80;color:#603809;width:16px;height:16px;font:bold 11px Arial;border-radius:50%;padding:0;z-index:1}
+.pin.test{background:#fff;border:1px dashed #557369;color:#46605a}.pin[aria-pressed=true]{z-index:4;background:#ac3a25;border-color:#fff;box-shadow:0 0 0 3px #ac3a2560}.pin.own{background:#1868ae;color:white;border-color:white;pointer-events:none;z-index:2}
+.legend{font-size:13px;text-align:center}.legend b{color:#975400}.legend strong{color:#16629b}#points{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 10px}#points button{padding:7px 2px;font-size:14px}
+#facts{margin-top:6px}nav{gap:6px;margin:10px 0}nav button{font-size:14px;padding:6px 10px}
+hr{border:0;border-top:1px solid #e2e8e0;margin:17px 0}
+.hand{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.hand span{background:#eaf1f8;color:#1c5382;padding:6px 9px;border-radius:5px;font-size:14px}
+.plan{border-left:3px solid #196bac;padding:7px 12px;margin:10px 0;background:#f6f9fc;line-height:2}
+table{border-collapse:collapse;width:100%;text-align:right;font-size:14px}th,td{padding:6px 4px;border-bottom:1px solid #e5eae4}th{color:#526d65;font-weight:400}th:first-child,td:first-child{text-align:left}
+.note{margin:15px 0;color:#50655e;font-size:13px}details{margin-top:8px}summary{cursor:pointer;color:#0e6956}
+@media(max-width:760px){main{padding:12px}section{padding:14px}.layout{grid-template-columns:1fr}h1{font-size:22px}#field{max-width:216px}.pin{width:13px;height:13px;font-size:10px}#points button{font-size:13px}.controls{gap:6px}#find{width:105px}#card{min-width:130px}th,td{font-size:12px;padding:6px 2px}}
+</style>
+<main>
+<header><h1>2.6 速猪 · 黄金落点与解牌</h1><span class="muted">单牌防守　双席同起手　双方 16 级</span></header>
+<div id="summary"></div>
+<div class="controls">
+<input id="find" aria-label="搜索敌牌" placeholder="搜敌牌名称">
+<select id="card" aria-label="敌牌"></select><select id="form" aria-label="形态"></select>
+<button id="mode" hidden>查看模型抽查</button></div>
+<div class="layout">
+<section><div class="row"><b id="enemy"></b><small>敌方在上 ↑</small></div>
+<div id="field" aria-label="战场点击格"></div>
+<div class="legend"><b>数字为敌方训练点</b>　虚线为留出点<br><strong>蓝色字母为速猪出牌顺序</strong></div>
+</section>
+<section>
+<div class="row"><h2 id="role"></h2><small id="source"></small></div>
+<div id="points"></div><p id="facts" class="muted"></p><hr>
+<div class="row"><h2 id="title"></h2><small id="seed"></small></div><nav id="deals"></nav>
+<div id="detail"></div>
+</section></div>
+<p class="note">左下角为 (0, 0)，右上角为 (17, 31)。点位为点击格，建筑等以引擎回执为准。统计敌方出牌时合并左右镜像及形态。根据牌的用途保留分路、沉底、拉扯等特殊点。无样本点按用途补选。溢费估算从进攻开始至威胁清完的自然回费损失，正差表示速猪多溢，脚本对手不会持续花费。暂不据此评判等待。</p>
+</main>
+<script type="application/json" id="payload">__DATA__</script>
+<script>
+const D=JSON.parse(document.getElementById('payload').textContent)
+const el=id=>document.getElementById(id), names={base:'普通',ev1:'觉醒',hero:'精英'}
+const roles={'lane-pressure':'桥头施压','lane-support':'单路支援',tank:'前排推进',split:'分路与集中推进',direct:'直达塔侧',miner:'塔侧绕点',clone:'复制前排',roll:'沿路施放',spell:'法术覆盖',collector:'后场采集','defensive-building':'建筑拉扯','siege-building':'攻城与控场'}
+const fee=n=>(n/1000).toFixed(2), sec=t=>(t/20).toFixed(2), cell=p=>'('+p.join(', ')+')'
+const button=(s,i,on)=>'<button data-i="'+i+'" aria-pressed="'+on+'">'+s+'</button>'
+const check=D.probe?.rows||[], checked=new Set(check.map(r=>r.pilot.enemy))
+let mode=false, key='hog-rider', form='base', point=0, deal=0
+const summary=()=>{
+ const t=D.probe?.totals
+ el('summary').innerHTML=mode?'试训抽查 · '+t.pilot.pairs+' 组未拟合起手，每种方法最多比较 8 套方案。两席都零损的起手，模型 '+t.pilot.zero+' 组，固定顺序 '+t.control.zero+' 组。<br>平均塔损 '+t.pilot.mean_loss.toFixed(1)+' 对 '+t.control.mean_loss.toFixed(1)+'，平均花费 '+t.pilot.mean_cost.toFixed(2)+' 对 '+t.control.mean_cost.toFixed(2)+'。<br>按较高塔损、两席总塔损依次比较，模型改善 '+t.safer+' 组，退步 '+t.leakier+' 组。此抽查不用于晋级。':
+ '真人训练区 '+D.source.views.toLocaleString()+' 个视角 · '+Object.keys(D.cards).length+' 张敌牌 · '+Object.values(D.cards).reduce((a,c)=>a+Object.keys(c.forms).length,0)+' 种形态 · '+D.stats.pairs.toLocaleString()+' 组起手<br>下方展示每组最多 '+D.budget+' 套合法候选中选出的训练解法。优先保塔，再比较参防残兵、反打与花费。'
+}
+function filter(){
+ const q=el('find').value.trim().toLowerCase()
+ const keys=Object.keys(D.cards).filter(k=>(!mode||checked.has(k))&&(D.cards[k].name.includes(q)||k.includes(q)))
+ keys.sort((a,b)=>D.cards[a].name.localeCompare(D.cards[b].name,'zh-CN'))
+ el('card').innerHTML=keys.map(k=>'<option value="'+k+'">'+D.cards[k].name+'</option>').join('')
+ if(!keys.length){el('card').innerHTML='<option>没有匹配的敌牌</option>';return}
+ select(keys.includes(key)?key:keys[0])
+}
+function select(k){
+ key=k; el('card').value=k; form='base'; point=deal=0
+ el('form').innerHTML=Object.keys(D.cards[k].forms).filter(f=>!mode||f==='base').map(f=>'<option value="'+f+'">'+names[f]+'</option>').join('')
+ render()
+}
+function pin(p,s,style,i){
+ const pos='left:'+((p[0]+.5)/18*100)+'%;bottom:'+((p[1]+.5)/32*100)+'%'
+ return i===undefined?'<span class="pin own" style="'+pos+'">'+s+'</span>':'<button class="pin '+style+'" style="'+pos+'" data-i="'+i+'" title="'+cell(p)+'" aria-label="落点 '+cell(p)+'" aria-pressed="'+(point===i)+'">'+s+'</button>'
+}
+function results(v){
+ let html='<div class="plan">'+(v.plan.map(([t,c,x,y],i)=>'ABCD'[i]+'　'+sec(t)+' 秒　'+D.deck[c]+' '+cell([x,y])+'　'+D.fees[c]+' 费').join('<br>')||'留费，未出牌')+'<br><b>防守合计 '+v.cost+' 费</b></div>'
+ html+='<table><tr><th>席位</th><th>塔损</th><th>反打</th><th>清场秒</th><th>己溢</th><th>敌溢</th><th>差额</th></tr>'
+ v.overflow.forEach(([a,b],i)=>{html+='<tr><td>'+['原席','换边'][i]+'</td><td><b>'+v.loss[i]+'</b></td><td>'+v.counter[i]+'</td><td>'+sec(v.clear[i])+'</td><td>'+fee(a)+'</td><td>'+fee(b)+'</td><td>'+(a>b?'+':'')+fee(a-b)+'</td></tr>'})
+ return html+'</table>'
+}
+function render(){
+ const c=D.cards[key], points=[...c.train,...c.test], p=points[point], n=c.hits[Math.floor(point/2)]
+ const cases=(mode?check.filter(a=>a.pilot.enemy===key):c.forms[form]).filter(r=>String((r.pilot||r).point)===String(p))
+ const v=cases[deal]?.pilot||cases[deal]
+ el('enemy').textContent=names[form]+' · '+c.name
+ el('role').textContent=roles[c.profile]
+ el('source').textContent=c.samples?'训练区出牌 '+c.samples.toLocaleString()+' 次':'无真人样本 · 按用途拟定'
+ el('points').innerHTML=c.train.map((xy,i)=>button((i+1)+'　'+cell(xy),i,point===i)).join('')
+ el('facts').textContent=(point<6?'训练点 ':'留出点 ')+cell(p)+'　'+(n?'左右合计 '+n+' 次，占 '+(100*n/c.samples).toFixed(1)+'%':'此点无真人样本')
+ let map='<div class="river"></div>'+[3,14].map(x=>'<span class="bridge" style="top:46.875%;left:'+((x-1)/18*100)+'%"></span>').join('')
+ for(const [x,y] of [[3,6],[14,6],[8.5,2],[3,25],[14,25],[8.5,29]])map+='<span class="tower" style="left:'+((x+.5)/18*100)+'%;bottom:'+((y+.5)/32*100)+'%">'+(x===8.5?'王':'塔')+'</span>'
+ el('field').innerHTML=map+points.map((xy,i)=>pin(xy,i<6?i+1:'·',i>=6?'test':'',i)).join('')+(v?v.plan.map((m,i)=>pin(m.slice(2),'ABCD'[i])).join(''):'')
+ el('title').textContent=point>=6?'独立留出点':mode?'模型抽查 · 同起手对照':'训练解法 · 换起手'
+ el('seed').textContent=v?'种子 '+v.seed:''
+ el('deals').innerHTML=cases.map((_,i)=>button('起手 '+(i+1),i,i===deal)).join('')
+ el('detail').innerHTML=v?'<small>'+v.setup.map(([t,k,f,x,y])=>'前置 '+D.cards[k].name+cell([x,y])+'　').join('')+sec(v.tick)+' 秒看见敌牌，手中 '+fee(v.mana)+' 费</small><div class="hand">'+v.hand.map(i=>'<span>'+D.deck[i]+'</span>').join('')+'</div>下一张　'+D.deck[v.next]+results(v)
+  +(mode?'<details><summary>比较固定顺序的解法</summary>'+results(cases[deal].control)+'</details>':'')
+  +(v.cheaper?'<details><summary>同一起手可省 '+(v.cost-v.cheaper.cost)+' 费 · 两席塔损均未增加</summary>'+results(v.cheaper)+'</details>':''):'此位置不参与训练。选择数字点查看不同手牌的解法。'
+}
+el('card').onchange=e=>select(e.target.value)
+el('find').oninput=filter
+el('form').onchange=e=>{form=e.target.value;deal=0;render()}
+el('points').onclick=el('field').onclick=e=>{if(e.target.dataset.i!==undefined){point=+e.target.dataset.i;deal=0;render()}}
+el('deals').onclick=e=>{if(e.target.dataset.i!==undefined){deal=+e.target.dataset.i;render()}}
+el('mode').hidden=!check.length
+el('mode').onclick=()=>{mode=!mode;el('mode').textContent=mode?'返回训练解法':'查看模型抽查';el('find').value='';summary();filter()}
+summary();filter()
+</script></html>

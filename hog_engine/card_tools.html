@@ -1,0 +1,261 @@
+<style>
+.tools{margin-left:auto;display:flex;gap:7px;flex-wrap:wrap}
+.tools button{padding:7px 11px;font-size:13px;margin:0}.tools button:hover{background:#31516d}
+#level{background:var(--soft);color:#084e47;font-weight:bold;border:0;padding:7px}
+dialog{color:var(--fg);padding:0;width:min(790px,96vw);max-width:none;max-height:94dvh;border:0;border-radius:15px;box-shadow:0 20px 70px #142c4855}
+dialog::backdrop{background:#0d223b99}
+.tool-head{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:3;padding:14px 20px;background:white;border-bottom:1px solid var(--rule)}
+.tool-head h2{font-size:19px}.dismiss{padding:4px 12px;font-size:13px}
+.tool-body{padding:18px 20px 22px}.tool-body p{line-height:1.7}
+.tool-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 16px}
+.tool-controls label{color:var(--sub);font-size:13px;min-width:0}
+.tool-controls select{display:block;width:100%;margin-top:5px;color:var(--fg);font-size:14px;font-weight:600;padding:8px}
+.compare{display:grid;grid-template-columns:1.35fr 1fr 1fr 1.3fr;background:#f4f7fa;border-radius:10px;overflow:hidden;margin:14px 0}
+.compare div{border-bottom:1px solid #dde6ed;padding:11px 13px}.compare .hdr{background:#e3eaf1;font-weight:bold}
+.compare .chosen{background:var(--soft)}.compare .kill{color:#a3420b;font-weight:bold}.compare .survive{color:var(--teal);font-weight:bold}
+#balance-note,#tile-readout{background:var(--soft);color:#134d47;border-radius:9px;padding:10px 12px}
+.map-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+.map-info{display:grid;gap:13px;align-content:start}.map-info .tool-controls{margin:0}
+.map-info h3{font-size:15px}.map-info p{font-size:13px}
+#arena-grid{display:block;max-width:100%;width:auto;height:min(72dvh,604px);margin:auto;touch-action:manipulation;outline-offset:3px}
+#arena-grid [data-x]{cursor:crosshair}
+#arena-grid [data-x]:hover{stroke:var(--navy);stroke-width:1.8}
+.legend{display:flex;gap:6px 13px;flex-wrap:wrap;font-size:12px;color:var(--sub)}
+.legend span{display:flex;align-items:center;gap:5px}.legend i{height:12px;width:12px;border-radius:3px}
+#map-count{font-size:14px;color:var(--teal);font-weight:bold}
+#map-check{margin:0;min-width:0;width:100%}
+#map-evidence{margin-top:6px}
+#miss-controls:not([hidden]){display:flex;align-items:center;gap:6px;margin-top:9px;font-size:13px}
+#miss-cell{min-width:0;flex:1;padding:7px 4px}
+#miss-go{flex:none;padding:7px 9px;background:var(--teal);color:white}
+#tile-readout[data-miss]{color:#843d08;background:#fff1d6}
+@media(max-width:950px){
+ header>div{gap:9px}header small{order:2;width:100%}
+ .tools{margin-left:0}.tools button{padding:7px 9px}
+}
+@media(max-width:690px){
+ .map-body{display:flex;flex-direction:column;gap:10px}
+ .map-info{display:contents}.map-info .tool-controls{order:-3;width:100%}
+ #tile-readout{order:-2;width:100%}#arena-grid{height:min(54dvh,117vw);order:-1}
+ .tool-head{padding:10px 13px}.tool-body{padding:12px}
+ .tool-controls{gap:6px}.tool-controls select{font-size:13px;padding:7px 4px}
+ .compare{font-size:12px;grid-template-columns:1.1fr 1fr 1fr 1.5fr}
+ .compare div{padding:9px 3px;text-align:center}
+ .tools{order:3;width:100%;gap:5px}.tools button{flex:auto;padding:6px 4px}
+ #level{margin-left:auto;font-size:13px}
+}
+</style>
+<dialog id="compare-dialog" aria-labelledby="compare-title">
+ <div class="tool-head"><h2 id="compare-title">等级与单次伤害</h2><button class="dismiss">关闭</button></div>
+ <div class="tool-body">
+  <div class="tool-controls">
+   <label>攻击方<select id="attacker"></select></label><label>满血目标<select id="defender"></select></label>
+   <label>攻击等级<select id="atk-level"></select></label><label>目标等级<select id="def-level"></select></label>
+  </div>
+  <p id="balance-note" aria-live="polite"></p>
+  <div class="compare" id="hit-results"></div>
+  <p class="sub">高亮行是所选等级。另列同级、攻方高一级和低一级的结果，遇到 11 级下限或 16 级上限时调整攻方等级。相同组合只列一次。</p>
+  <p class="sub">按单次命中比较，分段增伤取首段，范围或持续伤害取单枚或单波。虚空法术按本波目标数选档。护盾单独抵挡，破盾时溢出伤害不扣生命。对塔和建筑优先使用专用伤害值。这里只核对目标类型，未计距离、后续伤害、技能、减伤或治疗。</p>
+ </div>
+</dialog>
+<dialog id="map-dialog" aria-labelledby="map-title">
+ <div class="tool-head"><h2 id="map-title">1 对 1 地图与落点</h2><button class="dismiss">关闭</button></div>
+ <div class="tool-body map-body">
+  <svg id="arena-grid" viewBox="0 0 218 358" aria-label="18 乘 32 格训练场，点击格子查看落点，可用方向键移动" tabindex="0"></svg>
+  <div class="map-info">
+   <div class="tool-controls">
+    <label>速猪卡牌<select id="map-card"></select></label>
+    <label>敌方边塔<select id="loss"><option value="intact">双塔在场</option><option value="left">左塔已破</option><option value="right">右塔已破</option><option value="both">双塔已破</option></select></label>
+    <label>训练席位<select id="map-seat"><option value="lower">下方</option><option value="upper">上方（已翻转）</option></select></label>
+    <label>叠加内容<select id="map-overlay"><option value="all">候选点和回放</option><option value="policy">仅候选点</option><option value="heat">仅回放</option><option value="none">只看地形</option></select></label>
+   </div>
+   <p id="tile-readout" aria-live="polite"></p>
+   <div class="legend"></div>
+   <div><h3>训练回放落点</h3><p id="map-count"></p><p class="sub" id="sample-note"></p></div>
+   <details id="map-check" hidden>
+    <summary>实机画面与回放核对</summary>
+    <p class="sub" id="map-evidence"></p>
+    <div id="miss-controls" hidden>
+     <select id="miss-cell" aria-label="未匹配落点"></select>
+     <button id="miss-go">定位</button>
+    </div>
+   </details>
+   <div><h3>坐标口径</h3><p>己方始终在下，换席位只翻转纵轴。左下格为 (0, 0)，格心为 (0.5, 0.5)。国王塔中心 (9, 3)，边塔中心 (3.5, 6.5) 和 (14.5, 6.5)。</p></div>
+   <p class="sub">河道占第 15、16 行，桥中心横坐标为 3.5 和 14.5。桥宽取训练库的 2 格，当前客户端未实测。色块表示空场点击格心的结果。两席位的自动移位可能不同，场上建筑也会影响落点。</p>
+  </div>
+ </div>
+</dialog>
+
+<script>
+function initTools(){
+ const get=id=>document.getElementById(id)
+ for(const d of document.querySelectorAll('dialog')){
+  d.querySelector('.dismiss').onclick=()=>d.close()
+  d.addEventListener('click',ev=>{if(ev.target===d){
+   const r=d.getBoundingClientRect()
+   if(ev.clientX<r.left||ev.clientX>r.right||ev.clientY<r.top||ev.clientY>r.bottom)d.close()
+  }})
+ }
+ const att=get('attacker'),def=get('defender'),aLevel=get('atk-level'),dLevel=get('def-level')
+ const choices=[]
+ data.entries.forEach((entry,i)=>entry.lines.forEach((l,j)=>{
+  const label=entry.name+(entry.form==='基础'?'':' · '+entry.form)+(entry.lines.length>1?' · '+l.unit+' '+l.role:'')
+  choices.push({l,label,key:i+'-'+j,slug:entry.slug,base:entry.form==='基础'})
+ }))
+ choices.sort((a,b)=>a.label.localeCompare(b.label,'zh-CN'))
+ for(const {l,label,key,slug,base} of choices){
+  if(typeof l.damage==='number'&&l.damage>0)att.add(new Option(label,key,false,slug==='fireball'&&base))
+  if(l.bands)l.bands.split(' / ').forEach((band,i)=>att.add(new Option(label+' · '+band+' 个目标',key+'-'+i)))
+  if(l.hp>0&&l.role!=='副攻击'&&l.move!=='随载体')def.add(new Option(label,key,false,slug==='musketeer'&&base))
+ }
+ for(const n of [...data.levels].reverse())for(const el of [aLevel,dLevel])el.add(new Option(n+' 级',n))
+ const line=(el,n)=>{
+  const [i,j,band]=el.value.split('-'),entry=atLevel(n)[i],row=entry.lines[j]
+  if(band===undefined)return [entry,row]
+  const spell=entry.profile.spell
+  return [entry,{...row,damage:spell.damage_by_targets[band],towerDamage:spell.tower_damage_by_targets[band]}]
+ }
+ function compare(){
+  const a=Number(aLevel.value),d=Number(dLevel.value)
+  const [,origin]=line(att,a),[target,victim]=line(def,d)
+  const tower=target.form==='塔',building=victim.spawnedBuilding||(target.kind==='建筑'&&victim.move==='固定')
+  const type=tower?'塔':building?'建筑':victim.move==='飞行'?'空中':'地面'
+  const main=get('balance-note'),result=get('hit-results')
+  if(!origin.targets.split('、').includes(type)){
+   main.textContent='该攻击无法主动锁定此类目标（'+type+'）。请换一个目标。'
+   result.innerHTML=''
+   return
+  }
+  const ahead=a>11?a+'/'+(a-1):'12/11'
+  const behind=a<16?a+'/'+(a+1):'15/16'
+  const pairs=new Set([a+'/'+d,a+'/'+a,ahead,behind,'16/16','11/11'])
+  let html=['攻 / 守','伤害','生命','命中结果'].map(t=>'<div class="hdr">'+t+'</div>').join('')
+  for(const key of pairs){
+   const [aa,dd]=key.split('/').map(Number)
+   const [,source]=line(att,aa),[,unit]=line(def,dd)
+   const dmg=(tower?source.towerDamage:building?source.buildingDamage:null)??source.damage
+   const over=dmg-unit.hp,active=aa===a&&dd===d
+   const desc=unit.shield?(dmg>=unit.shield?'破盾':'盾余 '+(unit.shield-dmg)):
+       over>=0?(over?'溢出 '+over:'刚好击败'):'剩 '+(-over)
+   const kill=!unit.shield&&over>=0
+   if(active)main.textContent=aa+' 级'+source.unit.replace(/^法术$/,line(att,aa)[0].name)+'命中 '+dd+' 级'+unit.unit+'，'+
+      (kill?'一击击败'+(over?'，溢出 '+over+' 点伤害':''):unit.shield?desc+'，生命仍为 '+unit.hp:'剩余 '+(-over)+' 点生命')+'。'
+   html+=[aa+' / '+dd,dmg,unit.hp,desc].map((v,i)=>'<div class="'+(active?'chosen ':'')+
+    (i===3?(kill?'kill':'survive'):'')+'">'+esc(v)+'</div>').join('')
+  }
+  result.innerHTML=html
+ }
+ for(const el of [att,def,aLevel,dLevel])el.onchange=compare
+ get('compare-open').onclick=()=>{
+  aLevel.value=dLevel.value=get('level').value
+  compare()
+  get('compare-dialog').showModal()
+ }
+ const layout=data.arena,board=get('arena-grid'),card=get('map-card'),loss=get('loss')
+ const seat=get('map-seat'),overlay=get('map-overlay')
+ const view=()=>seat.value==='upper'?layout.upper:layout
+ const misses=data.validation?.placements.unmatched_cells||[]
+ if(data.validation){
+  const {placements:p,visuals}=data.validation
+  const scenes=Object.values(visuals)
+  const frames=scenes.reduce((s,v)=>s+v.located,0)
+  const dx=Math.max(...scenes.flatMap(v=>v.centre_x.map((x,i)=>Math.abs(x-(i?14.5:3.5)))))
+  get('map-check').hidden=false
+  get('map-evidence').textContent=frames+' 帧可定位画面，按片段测得桥面中心最大偏差约 '+dx.toFixed(2)+
+   ' 格。画面宽度无法确定通行边界。共 '+p.total.toLocaleString()+' 次回放落点，其中 '+p.opening.toLocaleString()+
+   ' 次在开局区，'+p.requires_tower_loss.toLocaleString()+' 次需要破塔才开放，'+p.unmatched+
+   ' 次在四种空场状态均不匹配。回放未记录破塔时刻，无法据此判定当时是否合法。'
+  if(misses.length){
+   const list=get('miss-cell')
+   get('miss-controls').hidden=false
+   misses.forEach((m,i)=>{
+    const name=data.entries.find(e=>e.slug===m.card&&e.form==='基础').name
+    list.add(new Option(name+' · '+(m.seat==='upper'?'上方':'下方')+' ('+m.x+', '+m.y+') × '+m.count,i))
+   })
+   get('miss-go').onclick=()=>{
+    const m=misses[Number(list.value)]
+    card.value=m.card
+    seat.value=m.seat
+    x=m.x
+    y=m.y
+    draw()
+    board.focus({preventScroll:true})
+    get('map-dialog').scrollTop=0
+   }
+  }
+ }
+ for(const slug of Object.keys(layout.cells)){
+  const item=data.entries.find(e=>e.slug===slug&&e.form==='基础')
+  card.add(new Option(item.name,slug))
+ }
+ const kinds={'.':['#b7e8d7','原地落下'],r:['#f8ca7b','自动移位'],'#':['#8a9fb2','禁止部署'],
+              '-':['#e4eaf0','敌方限制区'],'~':['#96cdee','河水']}
+ const legend=[...Object.values(kinds),['#10685e','训练候选点'],['#8046a8','回放次数']]
+ get('map-dialog').querySelector('.legend').innerHTML=legend.map(([color,text])=>
+   '<span><i style="background:'+color+'"></i>'+text+'</span>').join('')
+ let x=1,y=14
+ const box=(x,y,w,h,fill,attr='')=>'<rect x="'+(20+x*10)+'" y="'+(16+(32-y-h)*10)+'" width="'+w*10+
+     '" height="'+h*10+'" fill="'+fill+'" '+attr+'/>'
+ const label=(x,y,text,fill='#435970',size=7)=>'<text x="'+(20+x*10)+'" y="'+(336-y*10)+
+  '" font-size="'+size+'" text-anchor="middle" dominant-baseline="central" fill="'+fill+'">'+text+'</text>'
+ function locate(){
+  const slug=card.value,mode=loss.value,kind=view().masks[mode][slug][y][x]
+  const dest=view().shifts[mode][slug][x+','+y]
+  const candidate=layout.cells_by_state[mode][slug].some(([i,j])=>x===i&&y===j)
+  const count=layout.replays.counts[slug].find(([i,j])=>x===i&&y===j)?.[2]||0
+  const miss=misses.find(m=>m.card===slug&&m.seat===seat.value&&m.x===x&&m.y===y)
+  const readout=get('tile-readout')
+  readout.toggleAttribute('data-miss',!!miss)
+  readout.textContent='格 ('+x+', '+y+') · '+kinds[kind][1]+(dest?'至 ('+dest.join(', ')+')':'')+
+   (candidate?' · 训练候选点':'')+' · 回放 '+count.toLocaleString()+' 次'+
+   (miss?' · 本席位未匹配 '+miss.count+' 次':'')
+  get('marker').innerHTML=box(x,y,1,1,'none','stroke="#15283e" stroke-width="2"')+
+      (dest?box(...dest,1,1,'none','stroke="#b15b0c" stroke-width="2"'):'')
+ }
+ function draw(){
+  const slug=card.value,mode=loss.value,grid=view().masks[mode][slug]
+  const hits=layout.replays.counts[slug],total=hits.reduce((a,b)=>a+b[2],0),max=hits[0]?.[2]||1
+  let cells='',marks=''
+  for(let j=0;j<32;j++){
+   marks+=label(-.95,j+.5,j)
+   for(let i=0;i<18;i++){
+    cells+=box(i,j,1,1,kinds[grid[j][i]][0],'stroke="#ffffff" stroke-width=".5" data-x="'+i+'" data-y="'+j+'"')
+    if(j===0)marks+=label(i+.5,-.9,i)
+   }
+  }
+  marks+=box(0,15,18,2,'#2a9fdf','opacity=".25"')
+  for(const [left,right] of layout.bridges)
+   marks+=box(left,15,right-left,2,'none','stroke="#735334" stroke-width="1" stroke-dasharray="3,1"')
+  if(['all','heat'].includes(overlay.value))for(const [i,j,n] of hits){
+   const r=.45+3.45*Math.sqrt(n/max)
+   marks+='<circle cx="'+(25+i*10)+'" cy="'+(331-j*10)+'" r="'+r+'" fill="#8046a8" opacity=".8"/>'
+  }
+  for(const [l,b,r,t] of layout.footprints){
+   const enemy=b>16,king=r-l===4,lost=enemy&&!king&&(mode==='both'||mode===(l<9?'left':'right'))
+   if(!lost){
+    marks+=box(l,b,r-l,t-b,enemy?'#a24e4b':'#235078','rx="4" opacity=".88"')
+    marks+=label((l+r)/2,(b+t)/2,king?'国王':'边塔','white',9)
+   }
+  }
+  if(['all','policy'].includes(overlay.value))for(const [i,j] of layout.cells_by_state[mode][slug]){
+   marks+=box(i+.12,j+.12,.76,.76,'none','stroke="#10685e" stroke-width="1.5" rx="2"')
+  }
+  board.innerHTML=cells+'<g pointer-events="none">'+marks+'<g id="marker"></g></g>'
+  get('map-count').textContent=total.toLocaleString()+' 次出牌'+(total?' · 最多在 ('+hits[0].slice(0,2).join(', ')+')':'')
+  get('sample-note').textContent='统计 '+layout.replays.matches.toLocaleString()+
+   ' 场训练回放的 '+layout.replays.views.toLocaleString()+' 个玩家视角。圆点汇总两侧所有时段，大小表示次数。破塔后部署区和候选点会改变。'
+  locate()
+ }
+ board.onclick=e=>{
+  const pos=e.target.dataset
+  if(pos.x===undefined)return
+  x=Number(pos.x);y=Number(pos.y);locate()
+ }
+ board.onkeydown=e=>{
+  const delta={ArrowUp:[0,1],ArrowDown:[0,-1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key]
+  if(delta){e.preventDefault();x=Math.min(17,Math.max(0,x+delta[0]));y=Math.min(31,Math.max(0,y+delta[1]));locate()}
+ }
+ card.onchange=loss.onchange=seat.onchange=overlay.onchange=draw
+ get('map-open').onclick=()=>{draw();get('map-dialog').showModal()}
+}
+</script>

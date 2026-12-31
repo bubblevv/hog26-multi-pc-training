@@ -1,0 +1,81 @@
+#scenarios,#details{display:flex;flex-direction:column;gap:11px}
+#scenarios select{flex:1;padding-inline:5px;font-size:13px}
+#scenarios #filterBy{flex:1.12}
+#scenarios .tabs button{padding-inline:3px;font-size:13px}
+#scenarios #stages button{flex:1 1 auto;padding-inline:0}
+#walk[hidden],#bestTools[hidden],#scope[hidden]{display:none}
+#scope{margin-bottom:5px}
+#scenarios #scope button{font-size:12px;padding-inline:0}
+#bestTools small{display:block;line-height:1.5;margin-top:6px}
+#walk{margin-bottom:6px}
+#walk button{font-size:13px;padding:4px 12px}
+#ordinal{flex:1;text-align:center}
+#samples button span b{overflow-wrap:anywhere}
+#samples .line{color:var(--mint);font-size:12px}
+#samples,#details{overflow:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+#samples{flex:1;display:flex;flex-direction:column;gap:6px}
+#samples button{display:flex;align-items:center;gap:9px;text-align:left;padding:9px;white-space:normal}
+#samples button span{flex:1;display:grid;gap:3px}
+#samples button>b{font-size:13px}
+#samples img,.guard img{width:34px}
+#samples img{aspect-ratio:.83;object-fit:contain}
+#samples small{overflow-wrap:anywhere}
+#samples button:not(.active){background:var(--deep)}
+#samples button:hover{background:var(--field)}
+#details>*{flex:none}
+#details p,dialog p{font-size:13px;color:var(--sub);line-height:1.7}
+#details h3{margin-top:4px}
+#details h3 small{font-weight:400;margin-left:6px}
+#summary{padding:10px 12px;background:var(--deep);border-radius:9px;line-height:1.9}
+#summary b,#elixir,.guard b{color:var(--mint)}
+#summary b{font-size:17px}
+#validation{gap:6px;flex-wrap:wrap}
+#heldScore{line-height:1.6}
+#inspect{font-size:12px;color:var(--blue);padding:5px 8px}
+#groupNote{line-height:1.6}
+#guide{font-size:13px;line-height:1.65;color:var(--mint)}
+#timingCheck{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:6px 9px}
+#timingCheck select{font-size:13px;padding:5px}
+#timingCheck small{font-size:12px}
+#risk{grid-column:1/-1;line-height:1.6}
+#sequence h3{margin-bottom:6px}
+#routes,#moves,#survivors,#cells{display:grid;gap:5px}
+#routes>*{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:5px;padding:6px 9px;text-align:right;font-size:13px}
+#routes span:first-child{text-align:left}
+#routes small{padding-block:0;color:var(--sub)}
+#moves button,.guard,#cells label{display:flex;align-items:center;gap:9px}
+#moves button{font-size:13px;background:var(--deep);padding:7px}
+#moves button:hover{background:var(--field)}
+#moves button b{flex:1;text-align:left}
+#moves button span{font-size:12px}
+.enemy,.leak{color:var(--red)}.mine{color:var(--blue)}.safe{color:var(--mint)}
+.guard{padding:4px 10px;background:var(--deep);border-radius:8px}
+.guard b{margin-left:auto}
+#turns{display:grid;gap:6px;margin-top:8px}
+#turns button{display:grid;gap:4px;text-align:left;padding:9px 10px;font-size:13px;white-space:normal}
+#turns button span{color:var(--mint)}
+#turns button small{line-height:1.5}
+#places{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:8px}
+#places button{font-size:13px;padding-inline:3px}
+#notice{position:absolute;max-width:86%;padding:12px 18px;border-radius:8px;background:#0e1926ee;text-align:center}
+dialog{width:min(470px,96vw);border:1px solid var(--line);border-radius:16px;padding:22px;color:var(--fg);background:var(--panel)}
+dialog::backdrop{background:#060c16b8}
+dialog form{display:grid;gap:14px}
+#deck{display:grid;gap:6px;grid-template-columns:1fr 1fr}
+#deck select{width:100%;max-width:150px;padding:6px}
+#deck label{display:flex;align-items:center;gap:6px}
+#deck label:nth-child(-n+4){color:var(--mint)}
+#cells b{flex:1}#cells input{width:56px}#cells label{gap:5px}
+#editor .row{gap:4px}#editor .row button{padding:6px 8px}
+@media(max-width:980px){
+  #scenarios:has(#bestTools:not([hidden])){max-height:470px}
+  #scenarios{grid-column:1/-1;max-height:300px}
+  main{height:auto;grid-template-rows:auto minmax(550px,76svh)}
+}
+@media(max-width:715px){
+  #scenarios{max-height:320px}#samples{flex:auto}
+  #details{overflow:visible}#samples button{padding:6px}
+  #player{height:clamp(475px,75svh,730px)}
+  #routes>*{padding:6px;font-size:12px}
+  #timer{font-size:11px}
+}

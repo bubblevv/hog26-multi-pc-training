@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>速猪防皇家巨人 · 对战与模型</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#eff5fc;--dim:#adbed1;--mint:#8cebd2;--line:#293f52;--amber:#ffbf77}
+body{margin:0;background:#0a1420;color:var(--ink);font:15px/1.65 "Microsoft YaHei UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+a{color:var(--mint);text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover{color:#fff}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+main{max-width:1390px;width:94%;margin:0 auto;padding:20px 0 44px}
+header,nav,.chapters,.line{display:flex;align-items:center;gap:17px;flex-wrap:wrap}
+header,.line{justify-content:space-between}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(21px,2.1vw,31px);line-height:1.5}
+h2{font-size:21px;margin-bottom:6px}h3{font-size:16px}
+small,aside p,.lead,.note{color:var(--dim);font-size:14px}
+header small{font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--mint)}
+nav a{text-decoration:none;font-weight:bold}
+.feature{display:grid;grid-template-columns:minmax(0,1fr) 306px;gap:28px;margin:18px 0 0}
+video{width:100%;aspect-ratio:8/5;display:block;border-radius:12px;background:#09121c;max-height:calc(100dvh - 184px);min-height:370px;object-fit:contain}
+.chapters{margin:12px 0;gap:10px}
+.chapters a{border:1px solid #365468;border-radius:6px;padding:6px 11px;font-size:14px;text-decoration:none;background:#112332}
+.chapters a:first-child{background:var(--mint);color:#0b2927;font-weight:bold}
+.chapters a:hover{border-color:#fff}
+aside{padding-top:3px}
+.clip{display:grid;grid-template-columns:97px 1fr;gap:13px;align-items:center;color:var(--ink);border:1px solid transparent;border-radius:9px;text-decoration:none;padding:8px;margin:5px 0}
+.clip img{display:block;width:97px;aspect-ratio:1.6;object-fit:cover;border-radius:5px}
+.clip small{display:block;font-size:13px}
+.clip[aria-current=true]{border-color:#458b84;background:#153438;color:var(--mint)}
+.clip:hover{background:#1c3448}
+.key{border-top:1px solid var(--line);padding-top:14px;margin:17px 0}
+.key strong{display:block;font-size:23px;color:var(--amber);margin:5px 0}
+.key a{display:inline-block;margin-top:9px}
+.note{padding:12px 0;border-bottom:1px solid var(--line)}
+.bottom{display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,1fr);gap:46px;margin-top:30px}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:15px 0;text-align:right;white-space:nowrap}
+td,th{border-bottom:1px solid var(--line);padding:7px 4px}th:first-child{text-align:left}
+td span,thead th{color:var(--dim);font-weight:400}
+tbody tr:hover{background:#152939}tbody tr:nth-child(4n+1)>*{border-top:2px solid #486379}
+.materials{margin-top:15px}
+.materials article{padding:15px 0;border-top:1px solid var(--line)}
+.materials p{font-size:14px;color:var(--dim);margin:7px 0}
+.materials a{display:inline-block;margin-right:14px;font-size:14px}
+.materials h3{color:var(--ink)}
+#error{color:var(--amber)}
+@media(max-width:1000px){
+.feature,.bottom{grid-template-columns:1fr;gap:12px}video{min-height:0;max-height:none}
+.clips{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.clip{margin:0}.key{margin:14px 0 0}.key strong{font-size:20px}
+}
+@media(max-width:600px){
+main{padding:10px 0 25px}header{gap:9px}nav{font-size:14px}
+.feature{margin-top:14px}.chapters{gap:6px;margin:9px 0}.chapters a{padding:6px 8px;font-size:13px}
+.clip{display:block;padding:6px;font-size:14px}.clip img{width:100%;margin-bottom:5px}
+.clip small{font-size:12px}td,th{padding:7px 2px}table{font-size:clamp(11px,3.2vw,14px)}
+.bottom{margin-top:18px}h2{font-size:18px}.lead,.note{font-size:13px}
+}
+</style>
+<main>
+  <header>
+    <div><small>2.6 速猪　 /　 离线复盘</small><h1>皇家巨人过桥，炮该放哪一格？</h1></div>
+    <nav><a href="battle.html">逐帧看战场 ↗</a><a href="models.html">旋转三维模型 ↗</a><a href="#sources">素材与原表</a></nav>
+  </header>
+  <div class="feature">
+    <section aria-label="视频播放器">
+      <video id="player" controls muted playsinline preload="metadata" poster="preview.jpg" src="defense.mp4" aria-label="模型出牌与同费对照">
+        <a href="defense.mp4">打开对战视频</a>
+      </video>
+      <div class="chapters">
+        <a href="defense.mp4" data-at="0">从头看防守</a>
+        <a href="defense.mp4#t=17.25" data-at="17.25">17.25 秒 · 只换炮位</a>
+        <a href="defense.mp4#t=30.5" data-at="30.5">末发慢放</a>
+      </div>
+      <p id="caption" class="lead" aria-live="polite">蓝方速猪在下。先看模型花 11 费连续出牌，再看两边都花 7 费、只改变炮位的结果。</p>
+      <div id="error" hidden>请先完整解压压缩包。若浏览器无法播放，可在本地播放器打开 <a id="direct" href="defense.mp4">视频文件</a>。</div>
+    </section>
+    <aside>
+      <div class="line"><h2>选择片段</h2><small>4 段 · 无声</small></div>
+      <div class="clips">
+        <a class="clip" href="defense.mp4" aria-current="true" data-note="蓝方速猪在下。先看模型花 11 费连续出牌，再看两边都花 7 费、只改变炮位的结果。">
+          <img src="preview.jpg" alt=""><div><b>模型出牌与同费对照</b><small>36.75 秒 · 中路偏左</small></div></a>
+        <a class="clip" href="models.mp4" data-note="前 8 秒展示皇家巨人、战斗版精英火枪手和骷髅兵。后 8 秒展示其他形态。各模型独立取景。">
+          <img src="models.jpg" alt=""><div><b>三维模型与动作</b><small>16 秒 · 两组角色</small></div></a>
+        <a class="clip" href="lanes.mp4" data-note="左桥进攻，炮位不动。火枪手横移一格后走上了右路，我方掉 2,450 血，对方掉 1,735 血。">
+          <img src="lanes.jpg" alt=""><div><b>火枪手横移一格</b><small>22.90 秒 · 左桥</small></div></a>
+        <a class="clip" href="cannon.mp4" data-note="双方都只下一门炮，不再补牌。观察至皇家巨人退场，前置与后置两组分别掉 3,920 和 3,430 血。">
+          <img src="cannon-end.jpg" alt=""><div><b>单炮守到最后</b><small>29.75 秒 · 不补牌</small></div></a>
+      </div>
+      <div class="key">
+        <h3>同样 7 费，炮往回退一格</h3>
+        <strong>左塔少掉 490 血</strong>
+        <p>第 364 刻两组皇家巨人都已退场。前置炮那组还有一发在空中，50 毫秒后才打到塔。</p>
+        <a href="battle.html?view=shot">停在命中前一帧 ↗</a>
+      </div>
+    </aside>
+  </div>
+  <p class="note">素材取自提供的 Null’s Royale 15.535.13。战斗由 RoyaleSim 0.1.76 离线演算。双方 16 级，对手只出一张皇家巨人。这里展示的是固定场景，未进行训练。</p>
+  <div class="bottom">
+    <section>
+      <h2>火枪手站左边还是右边？</h2>
+      <p class="lead">每行固定炮位，火枪手从 (8.5, 7.5) 横移到 (9.5, 7.5)。两种落点各换边复算。表中为我方塔损 / 对方塔损，统计截至威胁解除。</p>
+      <table>
+        <thead><tr><th>来路</th><th>炮位</th><th>火枪手偏左</th><th>火枪手偏右</th><th>战场</th></tr></thead>
+        <tbody>__PAIRS__</tbody>
+      </table>
+    </section>
+    <section id="sources">
+      <h2>素材与战斗数据</h2>
+      <p class="lead">提取的资源、模拟器计算结果和原生库检查分别保存。</p>
+      <div class="materials">
+        <article><h3>14 个 GLB · 44 段动作</h3>
+          <p>可旋转模型并保存 GLB。精英火枪手的两档细节有重复动作。对战使用 LOD1，皇家巨人使用包内分方向的二维动作。</p>
+          <a href="models.html?model=hero-musketeer-battle.glb">战斗版火枪手</a>
+          <a href="models/catalog.json">模型清单</a><a href="art2d/preview.png">场地与塔</a>
+        </article>
+        <article><h3>25 份解压原表</h3>
+          <p>速猪八张牌、相关形态、皇家巨人、塔和地图。射程、攻速与弹道可查原表。配置不能单独确定寻路和切换目标的行为。</p>
+          <a href="audit/defense-sources.json">查卡牌与文件</a><a href="art2d/layout.json">场地与塔的布局</a><a href="decoded_text/assets/tilemaps/tilemap.csv" download>保存地图</a>
+          <a href="decoded_text/assets/csv_logic/characters/royalgiant.toml" download>保存皇家巨人配置</a>
+        </article>
+        <article><h3>原生库与模拟器</h3>
+          <p>两份 Android 版 libg.so 各有 6 个公开函数，未找到独立的一对一对战接口。这里的回放播放既有轨迹，未运行客户端。</p>
+          <a href="audit/native.json">原生库清单</a><a href="audit/audit.json">模拟器核对记录</a><a href="SHA256SUMS.txt">文件摘要</a>
+        </article>
+      </div>
+    </section>
+  </div>
+</main>
+<script>
+const video=document.getElementById('player'), clips=[...document.querySelectorAll('.clip')]
+const error=document.getElementById('error'), direct=document.getElementById('direct')
+let attempt=0
+function watch(clip,seconds){
+  const id=++attempt
+  error.hidden=true
+  direct.href=clip.href
+  for(const item of clips)item.setAttribute('aria-current',String(item===clip))
+  document.getElementById('caption').textContent=clip.dataset.note
+  video.setAttribute('aria-label',clip.querySelector('b').textContent)
+  if(video.src!==clip.href||video.error){
+    video.poster=clip.querySelector('img').src
+    video.src=clip.href
+  }
+  video.currentTime=seconds
+  video.play().catch(()=>{if(id===attempt)error.hidden=false})
+  if(video.getBoundingClientRect().top<0)video.scrollIntoView({block:'start'})
+}
+video.addEventListener('error',()=>{error.hidden=false})
+if(video.error)error.hidden=false
+for(const link of document.querySelectorAll('.clip,[data-at]')){
+  link.addEventListener('click',e=>{
+    if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return
+    e.preventDefault()
+    watch(link.hasAttribute('data-at')?clips[0]:link,Number(link.dataset.at||0))
+  })
+}
+</script>
+</html>

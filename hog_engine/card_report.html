@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>离线训练 · 卡牌图鉴</title>
+<style>
+:root{--fg:#182942;--sub:#52677c;--rule:#dce4eb;--teal:#086e65;--soft:#e2f5ef;--navy:#112740}
+*{box-sizing:border-box}
+body{margin:0;color:var(--fg);background:#f3f6f9;font:14px/1.55 "Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+header{background:var(--navy);color:white}header>div,main{max-width:1510px;margin:auto;padding:0 32px}
+header>div,nav,.head,.filters,.toolbar,.stats{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header>div{padding-block:21px}h1,h2,h3,p{margin:0}h1{font-size:23px;letter-spacing:1px}h2{font-size:22px}h3{font-size:14px}
+header small{font-size:13px;color:#ccdae7}header button{margin-left:auto;background:#243e58;color:white;border:1px solid #54708a}
+.logo{width:34px;height:34px;display:grid;place-items:center;background:#45d3ae;border-radius:9px;color:var(--navy)}
+button,input,select{font:inherit;border:1px solid #cad6e0;border-radius:8px;padding:8px 12px;background:white;color:inherit}
+button,select,tbody tr{cursor:pointer}button:focus-visible,input:focus,select:focus,tr:focus-visible{outline:3px solid #3cae9b;outline-offset:2px}
+nav{border-bottom:1px solid #cdd9e2;gap:25px}nav button{border-radius:0;padding:18px 2px 14px;border:none;border-bottom:3px solid transparent;background:none;font-weight:bold;color:var(--sub)}
+nav button[aria-selected=true]{color:var(--teal);border-color:var(--teal)}nav b{font-size:12px;margin-left:7px;background:#dde6ed;padding:2px 6px;border-radius:6px}
+nav button[aria-selected=true] b{background:#c4ece0}
+.filters{margin:19px 0 12px;gap:10px}.filters input{flex:1;min-width:190px;max-width:425px}.filters button{border:none;background:none;color:var(--teal)}
+.toolbar{justify-content:space-between;margin-bottom:10px;color:var(--sub);font-size:13px}
+#result{color:var(--teal);font-weight:bold}.layout{display:grid;grid-template-columns:minmax(0,1.82fr) minmax(345px,1fr);gap:18px;align-items:start;padding-bottom:12px}
+.box{background:white;border:1px solid var(--rule);border-radius:14px;overflow:hidden;box-shadow:0 3px 10px #142b4605}
+#list,aside{max-height:calc(100dvh - 285px);min-height:300px;overflow:auto;scrollbar-color:#bbcad5 transparent;scrollbar-width:thin}
+table{width:100%;border-spacing:0;white-space:nowrap;text-align:left;font-size:13px}
+th{background:#e8eef4;position:sticky;top:0;z-index:1;color:#39536c;padding:12px 10px;font-weight:600}
+th button{border:none;background:none;padding:0;font:inherit}th button:hover{color:var(--teal)}
+td{border-top:1px solid #edf1f5;padding:12px 10px}td:first-child,th:first-child{padding-left:17px}td:nth-child(1){font-size:14px;font-weight:bold}
+tr[data-selected=true] td{background:var(--soft);color:#084e47}tr[data-selected=true] td:first-child{box-shadow:inset 4px 0 #079984}
+tbody tr:hover td{background:#eff9f6}.cost{color:#7244a1;background:#f1ebfc;border-radius:5px;padding:3px 7px;font-weight:bold}
+.card-name{display:flex;align-items:center;gap:10px}.card-name span{white-space:normal;line-height:1.4;min-width:4em}
+.card-icon{display:block;flex:none;width:40px;height:48px;object-fit:contain}
+tbody td:first-child{padding-block:5px}
+.extra{display:block;color:var(--teal);font-size:11px;font-weight:400}
+aside{padding:20px}.identity{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;margin-bottom:14px}
+.head{display:contents}.head .card-icon{width:85px;height:102px;grid-row:span 2;align-self:center}
+.title{align-self:end;overflow-wrap:anywhere}.title h2{line-height:1.35;margin-bottom:3px}.title span{white-space:nowrap}
+.head button{padding:4px 10px;font-size:13px;flex:none}
+.sub{color:var(--sub);font-size:13px}.stats{gap:6px;align-self:start}.tag{border-radius:6px;padding:3px 8px;font-size:12px;font-weight:bold;color:var(--teal);background:var(--soft)}
+.warn{color:#934608;background:#fff2da}.piece{margin-top:16px;border-top:1px solid var(--rule);padding-top:13px}
+.charge{padding:12px;background:#eff9f6;border:1px solid #c8e8df;border-radius:10px}
+.charge h3,.charge dd{color:var(--teal)}.charge p{font-size:13px;margin-top:6px}
+.charge dl{background:#d8ebe7;border-color:#d8ebe7}.charge dl div{background:white;padding:7px}
+.charge dt{font-size:12px}.charge dd{white-space:nowrap}.charge-value{font-weight:bold;color:var(--teal)}
+#tower-result{color:var(--teal);background:var(--soft);border:none}
+.piece h3{margin-bottom:6px}.piece h3 span{font-size:12px;color:var(--sub);font-weight:normal;margin-left:8px}
+dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#e6edf1;border:1px solid #e6edf1;border-radius:9px;overflow:hidden;margin:9px 0 0}
+dl div{background:#f7f9fb;padding:8px 9px;overflow-wrap:anywhere}dt{font-size:11px;color:var(--sub)}dd{font-weight:bold;font-size:15px;margin:2px 0 0}
+summary{cursor:pointer;color:var(--teal)}details{margin-top:15px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}
+.comparison{font-size:12px;display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:8px;overflow:hidden;margin-top:8px}
+.comparison>*{background:#f7f9fb;padding:6px;overflow-wrap:anywhere}.comparison b{background:#e8eef4}.comparison .changed{color:#874308;background:#fff3df;font-weight:bold}
+.sources{padding:18px 21px;margin:15px 0;line-height:1.85}.sources a,footer a{color:var(--teal)}.sources p+p{margin-top:5px}
+footer{color:var(--sub);font-size:12px;text-align:center;padding-bottom:10px}
+#empty{padding:45px 12px;text-align:center;color:var(--sub)}.mobile{display:none}
+@media(max-width:1160px){.layout{grid-template-columns:minmax(0,1.7fr) minmax(316px,1fr)}header>div,main{padding-inline:16px}td,th{padding-inline:7px}aside{padding:14px}}
+@media(min-width:591px) and (max-width:639px),(min-width:951px) and (max-width:1023px){td,th{padding-inline:5px}td:first-child,th:first-child{padding-left:10px}}
+@media(max-width:950px){.layout{display:block}aside{display:none}aside.open{display:block;position:fixed;z-index:5;inset:5dvh 4vw;max-height:90dvh;box-shadow:0 0 0 100vmax #11274088;overscroll-behavior:contain}body:has(aside.open){overflow:hidden}.identity{display:block}.head{display:flex;flex-wrap:nowrap;position:sticky;top:-14px;background:white;padding-block:10px}.title{flex:1;align-self:center}.mobile{display:inline-block}#list{max-height:unset}nav{gap:17px}.filters input{flex-basis:100%;max-width:100%}}
+@media(max-width:590px){header>div{gap:8px;padding-block:14px}h1{font-size:19px}header small{width:100%;order:2}.toolbar small{display:none}nav{gap:11px}nav button{font-size:13px;padding-inline:0}nav b{margin-left:3px;padding:2px 4px}.filters{gap:6px}.filters select,.filters button{padding:7px 5px;font-size:12px}th:nth-child(3),td:nth-child(3),th:nth-child(6),td:nth-child(6),th:nth-child(7),td:nth-child(7){display:none}td:first-child,th:first-child{padding-left:10px}td:nth-child(1){font-size:13px}td,th{font-size:12px;padding:12px 5px}.logo{width:29px;height:29px}}
+@media(max-width:640px),(min-width:951px) and (max-width:1060px){
+ .card-name{gap:6px}.card-icon{width:35px;height:42px}
+ .head .card-icon{width:65px;height:78px}.identity,.head{gap:8px}.title h2{font-size:19px}
+}
+@media(max-width:375px){
+ .cost,td,th{padding-inline:4px}td:first-child,th:first-child{padding-left:6px}
+ .charge{padding:10px}.charge dl div{padding-inline:4px}.charge dd{font-size:13px}
+ .card-name{gap:4px}.card-icon{width:30px;height:36px}
+ .head .card-icon{width:55px;height:66px}.title h2{font-size:17px}.title .sub{font-size:12px}
+}
+</style>
+<header><div>
+<span class="logo"><svg width="25" height="25" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" fill="none"><path d="M4 6v13a2 2 0 0 0 2 2h11"/><rect x="8" y="3" width="12" height="14" rx="2"/><path d="M11 10h6m-3-3v6"/></svg></span>
+<h1>对战卡牌库</h1><select id="level" aria-label="卡牌等级"></select><small id="version"></small>
+<div class="tools"><button id="compare-open">等级对照</button><button id="map-open">地图落点</button><button id="source" aria-expanded="false">口径与来源</button></div>
+</div></header>
+<main>
+<section class="sources box" id="help" hidden>
+<p>国际服标准对战参考值，按公开数值表换算，并按官方公告修订。国服同步情况未核实。费用按整张牌计，生命值和攻击数据按单个单位计。镜像和灵体女皇按使用条件计费。</p>
+<p>默认 16 级。统一等级联赛可切到 11 级。卡牌按等级倍率和整数基值换算，塔血使用独立成长曲线。攻击间隔、射程和充能时间不随等级改变。等级对照只比较单次命中，完整对局由训练引擎结算。</p>
+<p>列表显示本体或首个单位。筛选攻击目标时同时检查副攻击、随从与衍生单位。射程、索敌距离、弹道长度和法术半径分别计算。空白表示不适用或没有可靠数值。</p>
+<p>伤害按每次命中、每枚弹丸或每波计。间隔以秒为单位，移动和弹道速度以格/秒为单位。原模拟器只登记了部分形态，登记不保证所有技能都已实现。</p>
+<p id="refs"></p>
+<p>卡面来自 <a id="icon-source" target="_blank" rel="noopener">RoyaleAPI 图库</a> 和 Supercell 赛季、平衡公告。国王塔用蓝色国王徽章标识。所有图标均已内嵌，可离线查看。</p></section>
+<nav role="tablist" aria-label="选择形态"></nav>
+<div class="filters">
+<input type="search" id="query" placeholder="搜索卡牌名、英文名或卡牌 ID" aria-label="搜索卡牌">
+<select id="kind" aria-label="类型"><option value="">全部类型</option><option>部队</option><option>建筑</option><option>法术</option></select>
+<select id="target" aria-label="攻击偏好"><option value="">全部目标</option><option>可对空</option><option>本体只打建筑</option><option>地面目标</option><option>本体无普攻</option></select>
+<select id="support" aria-label="原模拟器支持"><option value="">全部登记状态</option><option>已登记</option><option>未登记</option></select>
+<select id="legacy" aria-label="RoyaleAPI 旧表对照" hidden><option value="">RoyaleAPI 旧表</option><option value="changed">有差异</option><option value="same">可比值一致</option><option value="missing">旧表未收录</option></select>
+<button id="reset">清空筛选</button>
+</div>
+<div class="toolbar"><span id="result" aria-live="polite"></span><small>点击表头排序，选择卡牌查看全部单位和技能</small></div>
+<div class="layout">
+<div id="list" class="box"><table aria-label="卡牌属性"><thead><tr></tr></thead><tbody></tbody></table><p id="empty" hidden><span>没有符合条件的卡牌，请调整筛选。</span><button id="tower-result" hidden></button></p></div>
+<aside class="box" aria-label="卡牌详情"></aside>
+</div>
+<footer>本图鉴为非官方作品，未获 Supercell 认可。<a href="https://supercell.com/en/fan-content-policy/cn/" target="_blank" rel="noopener">Supercell 玩家内容条款</a></footer>
+</main>
+__CARD_TOOLS__
+<script type="application/json" id="data">__CARD_DATA__</script>
+<script>
+const $=q=>document.querySelector(q), data=JSON.parse($('#data').textContent)
+const cache=new Map([[data.level,data.entries]])
+function atLevel(n){
+ if(!cache.has(n)){
+  const rows=JSON.parse(JSON.stringify(data.entries)), index=data.levels.indexOf(n)
+  for(const [path,values] of data.changes){
+   let dest=rows
+   for(let i=0;i<path.length-1;i++)dest=dest[path[i]]
+   dest[path.at(-1)]=values[index]
+  }
+  cache.set(n,rows)
+ }
+ return cache.get(n)
+}
+let entries=atLevel(data.defaultLevel)
+const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const norm=v=>String(v).toLowerCase().replace(/[\s._-]/g,'')
+const forms=['基础','觉醒','精英','塔']
+const hasLegacy=entries.some(e=>e.legacy)
+const legacyState=e=>!Object.keys(e.legacy).length?'missing':
+  Object.values(e.legacy).some(([old,now])=>old!==now)?'changed':'same'
+if(hasLegacy){
+ for(const opt of $('#legacy').options){
+  if(opt.value)opt.textContent+=' · '+entries.filter(e=>e.legacy&&legacyState(e)===opt.value).length
+ }
+}
+const cols={name:'卡牌',cost:'费用',method:'攻击方式',range:'射程',interval:'间隔',speed:'移速',targets:'目标'}
+let mode='基础', selected='hog-rider', order='', dir=1, filtered=[]
+const mobile=()=>matchMedia('(max-width:950px)').matches
+const display=v=>v==null||v===''?'—':esc(v)
+const pick=(entry,k)=>entry.lines[0][k]??entry[k]
+const tag=(v,warn=false)=>'<span class="tag'+(warn?' warn':'')+'">'+esc(v)+'</span>'
+function icon(entry,large=false){
+ const alt=entry.icon==='tower-king'?'国王徽章':entry.form+' · '+entry.name
+ return '<img class="card-icon" src="'+data.icons[entry.icon]+'" alt="'+(large?esc(alt):'')+'" width="150" height="180">'
+}
+const summary=(obj,fields)=>'<dl>'+fields.filter(k=>obj[k]!=null&&obj[k]!=='').map(k=>'<div><dt>'+data.fields[k]+'</dt><dd>'+esc(obj[k])+'</dd></div>').join('')+'</dl>'
+function chargeCell(line){
+ if(line.recharge!=null)return esc(line.recharge)+' 秒/把'
+ if(line.cookStart!=null)return esc(line.cookIdle)+'–'+esc(line.cookAttacking)+' 秒'
+ return '—'
+}
+function chargeDetails(line){
+ const panel=(title,stats,note)=>'<section class="charge"><h3>'+title+'</h3><dl>'+
+  stats.map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+esc(v)+'</dd></div>').join('')+
+  '</dl><p>'+esc(note)+'</p></section>'
+ if(line.recharge!=null)return panel('飞刀充能',[
+  ['储刀上限',line.ammo+' 把'],['每把充能',line.recharge+' 秒'],['理论补满',line.refill+' 秒']
+ ],'停火后逐把恢复。补满时间按空仓起算，普攻间隔另计。')
+ if(line.cookStart!=null)return panel('煎饼充能',[
+  ['双塔空闲',line.cookIdle+' 秒'],['一塔空闲','约 '+line.cookMixed+' 秒'],['双塔攻击',line.cookAttacking+' 秒']
+ ],'开局 '+line.cookStart+' 秒后开始充能，两塔共用进度。双塔一直空闲时，首张约在开局 '+(line.cookStart+line.cookIdle)+' 秒时充满。有合适目标后才投掷。一塔空闲为推算值，双塔攻击取公告值。')
+ return ''
+}
+function comparison(e){
+ if(!e.legacy)return ''
+ const date=esc(data.sources.royaleapi.as_of)
+ const rows=Object.entries(e.legacy)
+ if(!rows.length)return '<p class="piece sub">RoyaleAPI '+date+' 的旧表未收录这张牌。</p>'
+ const count=rows.filter(([,pair])=>pair[0]!==pair[1]).length
+ const title='RoyaleAPI 旧表 · '+(count?count+' 项差异':rows.length+' 项可比值一致')
+ return '<details'+(count?' open':'')+'><summary>'+title+'</summary>'+
+   '<div class="comparison"><b>基础牌属性</b><b>'+date+'</b><b>'+esc(data.patch)+'</b>'+
+   rows.map(([key,[old,now]])=>[key,old,now].map(v=>'<span class="'+(old!==now?'changed':'')+'">'+esc(v)+'</span>').join('')).join('')+
+   '</div></details>'
+}
+function details(entry,open=false){
+ const side=$('aside')
+ if(!entry){side.classList.remove('open');side.innerHTML='<p class="sub">未选中卡牌</p>';return}
+ const x=entry,p=x.profile
+ let header='<div class="identity"><div class="head">'+icon(x,true)+'<div class="title"><h2>'+esc(x.name)+'</h2>'
+ if(x.name_en||x.id)header+='<div class="sub">'+esc(x.name_en)+(x.id?' <span>· '+esc(x.id)+'</span>':'')+'</div>'
+ header+='</div><button class="mobile" id="close">关闭</button></div>'
+ header+='<div class="stats">'+[x.form,x.kind===x.form?null:x.kind,x.rarity,x.cost!=null?x.cost+' 费':null,
+     x.cycles?x.cycles+' 周期':null,x.abilityCost?'技能 '+x.abilityCost+' 费':null].filter(Boolean).map(v=>tag(v)).join('')
+ if(x.form!=='塔')header+=x.sim==null?tag('原模拟器未登记',true):tag('模拟器 ID '+x.sim)
+ header+='</div></div>'
+ const body=x.lines.map(line=>{
+   const title=esc(line.unit)+(line.count?' × '+line.count:'')+' <span>'+esc(line.role)+(line.move?' · '+esc(line.move):'')+'</span>'
+   const info=[line.method,line.priority,line.priority==='只打建筑和塔'?'':line.targets].filter(Boolean).map(esc).join(' · ')
+   return '<section class="piece"><h3>'+title+'</h3><p class="sub">'+info+'</p>'+
+      summary(line,['hp','shield','bands','damage','towerDamage','buildingDamage','range','minRange','interval',
+       'speed','sight','windup','projectile','radius','travel','width','waves','firstHit','duration','maxTargets',
+       'projectiles','damageSteps','intervalSteps','stageDurations','thresholds','deploy','lifetime','spawn',
+       'chargeDistance','chargeDamage','dashMin','dashRange','dashDamage','hookMin','hookRange','hookSpeed'])+'</section>'
+ }).join('')
+ const note=x.form==='塔'?chargeDetails(x.lines[0]):'<p>'+esc(x.notes)+'</p>'
+ side.innerHTML=header+note+body+comparison(x)+
+    '<details><summary>查看完整参数 JSON</summary><pre>'+esc(JSON.stringify(p,null,2))+'</pre></details>'
+ side.scrollTop=0
+ if(open&&mobile()){side.classList.add('open');$('#close').focus()}
+ $('#close').onclick=closeDetails
+}
+function closeDetails(){
+ if(!$('aside').classList.contains('open'))return
+ $('aside').classList.remove('open')
+ $('tr[data-selected=true]')?.focus({preventScroll:true})
+}
+const antiAir=line=>line.targets.split('、').includes('空中')
+function otherAttacker(e){
+ if(antiAir(e.lines[0]))return ''
+ const hit=e.lines.find(antiAir)
+ if(!hit)return ''
+ return '<small class="extra">'+esc(hit.role==='副攻击'?hit.role:hit.unit)+'可对空</small>'
+}
+const nameMatches=(e,q)=>[e.name,e.slug,e.id??'',e.name_en,...e.aliases].some(v=>norm(v).includes(q))
+function matches(e){
+ if(e.form!==mode)return false
+ const q=norm($('#query').value)
+ if(q&&!nameMatches(e,q))return false
+ if(mode!=='塔'&&$('#kind').value&&$('#kind').value!==e.kind)return false
+ if(mode!=='塔'&&$('#support').value&&$('#support').value!==(e.sim==null?'未登记':'已登记'))return false
+ if(e.legacy&&$('#legacy').value&&legacyState(e)!==$('#legacy').value)return false
+ switch($('#target').value){
+ case '可对空':return e.lines.some(antiAir)
+ case '地面目标':return e.lines.some(l=>l.targets.split('、').includes('地面'))
+ case '本体只打建筑':return e.lines[0].priority==='只打建筑和塔'
+ case '本体无普攻':return e.lines[0].method==='无普攻'
+ default:return true
+ }
+}
+function sort(a,b){
+ const x=pick(a,order),y=pick(b,order)
+ if(['cost','range','interval','speed'].includes(order)){
+  if(typeof x!=='number'||typeof y!=='number')return Number(typeof y==='number')-Number(typeof x==='number')
+  return dir*(x-y)
+ }
+ return dir*String(x).localeCompare(String(y),'zh-CN')
+}
+function render(){
+ $('aside').classList.remove('open')
+ $('nav').innerHTML=forms.map(f=>'<button role="tab" aria-selected="'+(mode===f)+'" data-mode="'+f+'">'+f+'<b>'+entries.filter(e=>e.form===f).length+'</b></button>').join('')
+ $('#kind').disabled=$('#support').disabled=mode==='塔'
+ $('#legacy').hidden=mode!=='基础'||!hasLegacy
+ filtered=entries.filter(matches)
+ if(order)filtered.sort(sort)
+ else filtered.sort((a,b)=>Number(b.slug==='hog-rider')-Number(a.slug==='hog-rider')||a.name.localeCompare(b.name,'zh-CN'))
+ if(!filtered.some(e=>e.slug===selected))selected=filtered[0]?.slug
+ $('#result').textContent=mode+' · '+filtered.length+(mode==='塔'?' 种':' 张')
+ $('thead tr').innerHTML=Object.entries(cols).map(([k,v])=>{
+  if(mode==='塔'&&k==='cost')return '<th>充能</th>'
+  if(mode==='塔'&&k==='interval')v='普攻间隔'
+  return '<th><button data-sort="'+k+'">'+v+(order===k?(dir===1?' ↑':' ↓'):'')+'</button></th>'
+ }).join('')
+ $('tbody').innerHTML=filtered.map((e,i)=>{
+  const l=e.lines[0],t=l.priority==='只打建筑和塔'?'只打建筑':l.targets
+    .replace('友方地面、友方空中','友方空地').replace('地面、空中、建筑、塔','空地').replace('地面、建筑、塔','地面')
+  const name='<div class="card-name">'+icon(e)+'<span>'+esc(e.name)+otherAttacker(e)+'</span></div>'
+  const cost=mode==='塔'?'<span class="charge-value">'+chargeCell(l)+'</span>':
+    e.cost!=null?'<span class="cost">'+esc(e.cost)+'</span>':'—'
+  const cells=[name,cost,esc(l.method),display(l.range),display(l.interval),display(l.speed),display(t)]
+  return '<tr tabindex="0" data-i="'+i+'" data-selected="'+(e.slug===selected)+'"><td>'+cells.join('</td><td>')+'</td></tr>'
+ }).join('')
+ $('#empty').hidden=filtered.length>0
+ const query=norm($('#query').value)
+ const tower=!filtered.length&&mode!=='塔'&&query&&entries.find(e=>e.form==='塔'&&nameMatches(e,query))
+ $('#empty span').hidden=!!tower
+ $('#tower-result').hidden=!tower
+ if(tower){
+  $('#tower-result').textContent='在「塔」中查看'+tower.name
+  $('#tower-result').onclick=()=>{
+   mode='塔';selected=tower.slug;$('#target').value='';render()
+   select($('tr[data-selected=true]'))
+  }
+ }
+ $('#list').scrollTop=0
+ details(filtered.find(e=>e.slug===selected))
+}
+function select(row){
+ if(!row)return
+ const x=filtered[Number(row.dataset.i)]
+ selected=x.slug
+ const prev=$('tr[data-selected=true]');if(prev)prev.dataset.selected='false'
+ row.dataset.selected='true';details(x,true)
+}
+$('tbody').onclick=e=>select(e.target.closest('tr'))
+$('tbody').onkeydown=e=>{
+ if(e.key!=='Enter')return
+ // Opening a mobile detail focuses its close button during this keydown.
+ e.preventDefault()
+ select(e.target.closest('tr'))
+}
+document.onkeydown=e=>{if(e.key==='Escape')closeDetails()}
+$('thead').onclick=e=>{const key=e.target.closest('button')?.dataset.sort;if(!key)return;dir=key===order?-dir:1;order=key;selected=null;render()}
+$('nav').onclick=e=>{const f=e.target.closest('button')?.dataset.mode;if(f){mode=f;render()}}
+$('.filters').oninput=render
+$('#reset').onclick=()=>{document.querySelectorAll('.filters input,.filters select').forEach(el=>el.value='');order='';selected=null;render()}
+$('#source').onclick=()=>{$('#help').hidden=!$('#help').hidden;$('#source').setAttribute('aria-expanded',String(!$('#help').hidden))}
+for(const level of [...data.levels].reverse()){
+ const name=level+' 级'+(level===16?' · 满级':level===11?' · 联赛':'')
+ $('#level').add(new Option(name,level))
+}
+$('#level').value=data.defaultLevel
+$('#level').onchange=()=>{
+ const n=Number($('#level').value)
+ entries=atLevel(n)
+ $('#version').textContent='国际服 · '+n+' 级 · '+data.patch+' 平衡调整'
+ render()
+}
+$('#icon-source').href=data.sources.icons
+$('#refs').innerHTML='核查日期 '+esc(data.checked)+' · <a target="_blank" rel="noopener" href="'+esc(data.sources.december)+'">官方平衡公告</a> · <a target="_blank" rel="noopener" href="'+esc(data.sources.numerical.url)+'">RoyaleSim 数值表</a> · <a target="_blank" rel="noopener" href="'+esc(data.sources.royaleapi.url)+'">RoyaleAPI 历史卡表</a>（'+esc(data.sources.royaleapi.as_of)+'）'+
+ (hasLegacy?'。旧表仅对照基础牌的可比字段，部队和建筑按首个单位比较，不比较生命值和伤害。':'。旧表用于核对已有卡牌的标识和名称。')
+$('#level').onchange()
+initTools()
+</script>
+</html>

@@ -1,0 +1,16 @@
+# Training manifests and saved policies identify these files by their exact bytes.
+*.cpp text eol=lf
+hog_engine/*.h text eol=lf
+*.py text eol=lf
+*.json text eol=lf
+# Preserve the inputs fingerprinted by existing specialist checkpoints.
+hog_engine/cards.py -text
+hog_engine/advanced_options.json -text
+data/arena_1v1.json -text
+# The existing native policy fingerprints teacher.py with its original mixed endings.
+teacher.py -text
+deck.json text eol=lf
+data/battle_cards.json text eol=lf
+hog_engine/defense/golden.json text eol=lf
+*.md text eol=lf
+.gitattributes text eol=lf

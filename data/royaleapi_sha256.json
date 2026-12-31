@@ -1,0 +1,17 @@
+{
+  "buildings_evo": "d9ee27f6956feac738974eeade6fbc62c5fd9d43ea1e549281cf9b9395866b72",
+  "cards": "c23faae5a5d2397f9adf36cc2dae87e5074d13cd8afe57a1de89006629a988b5",
+  "cards_evo": "6a99248d0c390c462afec1ccbe24e08303ee9d02805ca55c4118ec0b07e85e58",
+  "cards_i18n": "eb328c08e8542cbfce0d7d692d8acfcdda8d56c1bfc7dbf8bb31dc5c98c5de8d",
+  "cards_i18n_evo": "343c433464fa7bc78babe6985526adcf75c2035737785520c22b427abdb21886",
+  "cards_stats": "664c35ac1f8717f8ed4331fa1a3af1216bb6d45832487ab0917c30799016fbc7",
+  "cards_stats_building": "84b1287e64253aa3e3d813d4c71c13b24d5057292d0f23fcd474fdba9c7d91a9",
+  "cards_stats_character_buff": "44886305e66bbdfbce04bb8c55ce2348040cbc3b89ae81f7357c1ad6171b76a2",
+  "cards_stats_characters": "bef4711885db88403bac160e2fde052133161e8413873f6d21cce594fcd9241f",
+  "cards_stats_projectile": "6c145a5145fe5641f1192a932605a9d892645b0ab9e80daa5828a12b3379bc1e",
+  "cards_stats_spell": "4c2a3e8cb2c27f507bc07a12052749dedcca273a32c9e8e1a8837ba0c59bbed7",
+  "cards_stats_troop": "0f2fd5eeac355b4a3072e0ef0b87a56883c4b32be868012cddf1992f048f2bae",
+  "projectiles_evo": "212afc7c8d6ae4bab27eabb84a47a135c1d091d7158e78ec6d5badcc0d41ebca",
+  "rarities": "ed71f6bef50f009d517830f80330efc5bcf45aa37382ef3d19d17147b7433c9b",
+  "spell_sets": "6d414fb5bccd253b407aafff9632c421d03b4b95b9044b47be7c191b181933f3"
+}

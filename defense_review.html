@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2.6 速猪 · 离线解牌复盘</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#18323a;background:#f4f5ef;font:15px/1.6 "Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main,header>div{max-width:1160px;margin:auto;padding:0 22px}header{background:#102f36;color:#fff;padding:26px 0 20px;border-block-end:4px solid #cdae72}
+h1,h2,h3,p{margin:0 0 10px}h1{font-size:clamp(25px,4vw,35px);letter-spacing:.04em}h2{font-size:20px}h3{font-size:16px}
+header p{color:#c7d9d6}header small{color:#f1cd89;font-weight:700;letter-spacing:.12em}main{padding-bottom:48px}
+section,details{margin-top:15px;background:white;border-radius:12px;padding:20px;border:1px solid #dbe1d8;min-width:0}
+.grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:16px;align-items:start}
+.flex,.stats{display:flex;flex-wrap:wrap;align-items:center;gap:9px}.stats{gap:0;margin-top:14px}.stats>div{flex:1;min-width:140px;padding:2px 14px;border-left:2px solid #42847d}
+.stats b{display:block;font-size:23px;color:#f4cb81}small,.note{font-size:13px}.note{color:#546963}.muted{color:#bbd0cc}
+button,input,select{font:inherit;color:inherit;max-width:100%;min-width:0}select,input[type=search],button{border:1px solid #c4d4ce;border-radius:6px;padding:7px 11px;background:#fff}
+select{flex:1}button,summary,select,input{cursor:pointer}button:hover,button.active{background:#126256;color:#fff;border-color:#126256}
+button:disabled{opacity:.45;cursor:default}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #b5740c}
+summary{font-weight:700;font-size:17px}details[open] summary{margin-bottom:12px}.scroll{overflow-x:auto}
+table{border-collapse:collapse;font-size:14px;width:100%}th,td{padding:7px 10px;text-align:right;white-space:nowrap;border-bottom:1px solid #e6eae6}th:first-child,td:first-child{text-align:left}
+th{font-weight:400;background:#f3f6f4;color:#435851}tr.hl{background:#e4f4ee;color:#07594f;font-weight:700}
+td button{border:0;background:transparent;padding:4px 0;color:#086655;font-weight:700}
+blockquote{padding:12px;background:#f1f6f3;border-left:3px solid #298475;margin:8px 0}b.good,.good{color:#07675b}.bad{color:#a33522}#sw{margin-bottom:12px}#pick{min-width:180px}
+#seek{width:100%;accent-color:#14796e}#clock{font-size:24px;color:#126256;font-weight:bold}
+#frame{padding:12px;margin:10px 0;border-radius:9px;background:#edf4f0}.hand{display:flex;gap:6px;flex-wrap:wrap;margin-top:5px}
+.hand span{background:white;border:1px solid #cddecf;border-radius:5px;padding:3px 7px;font-size:14px}
+.track{display:flex;align-items:center;gap:8px;margin:3px 0}.track i{background:#dde5dc;flex:1;border-radius:5px;height:8px;overflow:hidden}.track i b{display:block;height:100%;background:#0f8172}.track i b.red{background:#b74c41}
+.track span{min-width:55px;text-align:right}.spacer{margin-left:auto}.event{padding:6px 10px;border-radius:6px;margin:4px 0;background:#f3f5f3;font-size:14px}.event.live{background:#ffebc5}
+#frame p{margin-bottom:4px}#article p,#ownText p{font-size:14px}#article b,#ownText b{color:#11695b}
+footer{padding:20px 0;font-size:13px;color:#52645f}
+.replay-link{display:inline-block;margin-top:4px;padding:8px 12px;border:1px solid #dfb86b;border-radius:7px;color:#f4cb81;text-decoration:none;font-weight:700}.replay-link:hover{background:#244a4b;color:#fff}
+@media(max-width:800px){.grid{display:block}main,header>div{padding-left:11px;padding-right:11px}section,details{padding:13px}.stats>div{flex:0 0 50%;margin:6px 0}.stats b{font-size:20px}#filter,#pick,#sample{width:100%;flex:1 1 100%}button{padding:7px 9px}th,td{padding:6px 8px}}
+</style></head><body>
+<header><div><small>2.6 速猪　 /　离线训练</small><h1>四张起手，怎样守住这一波？</h1>
+<p>每题只用起手四张牌。先按学到的策略选招，再由本地模拟器计分。</p><p><a class="replay-link" href="../../field/live_1226/series/real_replay.html">打开真实对局观赛回放</a></p><div class="stats" id="stats"></div></div></header>
+<main>
+<section><h2>五类重点进攻</h2><div class="scroll" id="focus"></div>
+<p class="note">点击卡名查看样例。塔伤为每题我方三塔合计平均损血。无伤要求零损血且没有存活威胁。对照策略为原第 96 代，可使用后续摸到的牌。逐题搜索只用于对照。</p>
+</section>
+<section id="review"><div class="flex" id="sw"><h2>选题复盘与回放</h2><input id="filter" type="search" placeholder="按卡名或别名搜索" aria-label="查找进攻牌"><select id="pick" aria-label="选择进攻组合"></select></div>
+<div id="summary"></div><div class="flex"><select id="sample" aria-label="复盘案例"></select></div></section>
+<div class="grid">
+<section id="player"><div class="flex"><h2 id="caption"></h2><small class="spacer" id="tag"></small></div>
+<div id="context"></div><div id="result"></div>
+<div class="flex"><span id="clock"></span><small id="end"></small><span class="spacer"></span><button id="prev">上一步</button><button id="auto" class="active">播放</button><button id="next">下一步</button></div>
+<input type="range" min="0" value="0" id="seek" aria-label="复盘进度">
+<div id="frame" aria-live="polite"></div>
+<h3>出牌记录</h3><div id="events"></div><p class="note">坐标从己方左下起算，横向 0 至 17，纵向 0 至 33。记录精确出牌时间，手牌与塔血显示出牌后最近的采样帧。可拖动进度条或按左右键逐步查看。</p></section>
+<section><h2 id="cardTitle"></h2><div id="article"></div></section>
+</div>
+<details><summary>己方八张牌怎么搭配和留费</summary><div class="flex" id="own"></div><div id="ownText"></div></details>
+<details><summary>全部题型和训练曲线</summary><div class="scroll" id="overview"></div><div id="method"></div><div class="scroll" id="curve"></div></details>
+<footer>仅供离线复盘。题目从满血空场开始，模拟器简化了矿工出土、部分技能和死亡效果。各题分数不能换算为天梯胜率。<span id="ver"></span></footer>
+</main>
+<script>
+const D=/*DATA*/;
+const $=id=>document.getElementById(id), fmt=n=>n.toLocaleString('zh-CN'), avg=(s,f='damage')=>(s[f]/s.n).toFixed(1), pct=(n,d)=>d?(100*n/d).toFixed(1)+'%':'—';
+const S=D.summary,A=S.all,C=S.core;
+const table=(headers,rows)=>'<table><thead><tr>'+headers.map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody>'+rows.map(([hi,...r])=>'<tr class="'+(hi?'hl':'')+'">'+r.map(t=>'<td>'+t+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+const stat=(name,value)=>'<div><span class="muted">'+name+'</span><b>'+value+'</b></div>';
+$('stats').innerHTML=stat('独立测试题',fmt(A.n))+stat('需要出手的题',fmt(A.need))+stat('主动防守无伤',pct(A.active_clean,A.need))+stat('较旧策略减伤',pct(A.vs_base.damage_saved,A.base.damage));
+function link(k){return '<button data-key="'+k+'">'+D.cases[k].name+'</button>'}
+const columns=['题型','题数','不出牌塔伤','旧策略塔伤','新策略塔伤','主动无伤','平均用费','平均漏费'];
+function row(title,s){return [false,title,fmt(s.n),avg(s.idle),avg(s.base),avg(s.learned),pct(s.active_clean,s.need),avg(s.learned,'spent'),avg(s.learned,'leak')]}
+$('focus').innerHTML=table([...columns,'逐题搜索塔伤'],D.core.map(k=>{const v=S['core/'+k];return [...row(link(k),v),avg(v.search)]}));
+$('overview').innerHTML=table(columns,[row('全部',A),row('五类重点单卡',C),row('其他单卡',S.other),row('组合',S.combo),...Object.entries(D.cases).filter(([k,v])=>v.summary).sort((a,b)=>avg(b[1].summary.learned)-avg(a[1].summary.learned)).map(([k,v])=>row(link(k),v.summary))]);
+
+$('method').innerHTML='<p>使用 '+D.workers+' 个进程。选中版本来自 '+fmt(D.training)+' 道练习和 '+fmt(D.rollouts)+' 次有效变招试跑。每费按 16 点塔伤计入选招代价，另计漏费和残敌。三次连续改进低于 0.2% 时可提前停止。</p><p>训练去重后 '+fmt(D.split.teacher_unique)+' 种局面，验证和测试各 '+fmt(A.n)+' 题。按进攻、起手四张、圣水和反应时间去重，三组交集为零。测试取 0.5、0.9 和 1.3 秒反应时间，沿用训练落点。无伤率只统计不出牌会损血或仍有敌人的题，其中包括无法拦截的直伤法术。</p><p>前六行只验证原有五类落点，之后改用全题库。验证集用于选版本，表头成绩来自独立测试。全部 '+fmt(D.audit)+' 题都检查了出牌时序、手牌、费用和塔血。</p>';
+$('curve').innerHTML=table(['验证阶段','验证题数','可用方案','平均塔伤','零伤清场','平均用费','平均漏费'],D.curve.map(c=>{const a=c.validation.all;return [c.stage===D.selected,c.stage.replace('core_','重点组 × ').replace('all_cards','全卡起点').replace('improve_','改进轮 ')+(c.stage===D.selected?' ✓':''),fmt(a.n),fmt(c.options),avg(a),pct(a.clean,a.n),avg(a,'spent'),avg(a,'leak')]}));
+$('ver').textContent='　策略版本 '+D.model;
+const zones={back:'沉底',bridge:'桥头',wide:'外侧桥头',center:'正中',outer:'外侧',inner:'内侧',rear:'后方',deep:'深位',front:'前方',corner:'角落',split:'中间分路',combo:'组合',structure:'建筑',direct:'直伤'};
+const names=cards=>cards.map(c=>D.names[c]).join('、');
+const opt=(v,t)=>new Option(t,v);
+const keys=Object.keys(D.cases).sort((a,b)=>D.cases[a].name.localeCompare(D.cases[b].name,'zh-CN'));
+function filter(){
+ const x=$('filter').value.trim().toLowerCase(), items=keys.filter(k=>{const v=D.cases[k];return (k+' '+v.name+' '+D.cards[v.slug].role).includes(x)});
+ $('pick').replaceChildren(...items.map(k=>opt(k,D.cases[k].name+(!D.cases[k].ids.length?' · 未模拟':''))));
+ if(items.length) show(items[0]); else{$('pick').add(opt('','没有匹配的卡牌'));stop()}
+}
+function jump(k){$('filter').value='';if($('pick').options.length!==keys.length)filter();$('pick').value=k;show(k)}
+document.body.addEventListener('click',e=>{if(e.target.dataset.key){jump(e.target.dataset.key);$('review').scrollIntoView()}});
+$('filter').oninput=filter;$('pick').onchange=()=>{if($('pick').value)show($('pick').value)};
+let R,index=0,timer=0;
+function stop(){clearInterval(timer);timer=0;$('auto').textContent='播放'}
+function para(h,t){return '<p><b>'+h+'</b>　'+t+'</p>'}
+function show(k){
+ stop();const v=D.cases[k],s=v.summary,a=D.cards[v.slug];
+ $('article').innerHTML='<p>'+a.group+' · '+a.role+'</p>'+para('作用',a.effect)+para('首选',a.answer)+para('替代',a.fallback)+para('留费',a.reserve)+'<blockquote>'+D.history[v.slug]+'</blockquote><small class="note">这里是战术参考和高分回放统计。模拟器所选方案请看出牌记录。</small>';
+ $('cardTitle').textContent=a.name+' · '+a.cost_label;
+ $('player').hidden=$('sample').hidden=!s;
+ if(!s){$('summary').textContent='本地缺少这张牌的实现，只有战术参考。';return}
+ $('summary').innerHTML='<p><b>'+v.name+'</b>　'+s.n+' 题 · 需应对 '+s.need+' 题 · 主动无伤 '+s.active_clean+' 题 · 比旧策略少掉血 '+s.vs_base.better+' 题 · 多掉血 '+s.vs_base.worse+' 题</p>';
+ $('sample').replaceChildren(...v.ids.map(id=>{const r=D.replays[id];return opt(id,r.label+'　'+(r.side?'右路':'左路')+' · '+(zones[r.zone]||r.zone)+' · '+r.start+' 费 · 塔伤 '+r.damage)}));
+ example()
+}
+function example(){
+ stop();R=D.replays[$('sample').value];$('tag').textContent=R.id;
+ $('caption').textContent=names(R.wave.map(m=>m[1]));
+ $('context').innerHTML='<p>'+names(R.hand)+'<br>'+R.start+' 费起手，'+(R.delay/10).toFixed(1)+' 秒反应，消耗 '+R.spent+' 费，漏 '+R.leak+' 费。</p>';
+ const diff=R.base-R.damage;
+ let msg='新策略塔伤 <b>'+R.damage+'</b>，旧策略 '+R.base+'，不出牌 '+R.idle+'。'+(R.remaining?'仍有敌人。':'');
+ if(R.search!==null)msg+='逐题搜索塔伤 '+R.search+'。';
+ if(R.late)msg+='<br>同一套动作整体晚 1 秒，塔伤 '+R.late[0]+(R.late[1]?'，仍有敌人':'')+'。';
+ else if(R.spent)msg+='<br>晚 1 秒后原动作未能完整执行。';
+ $('result').innerHTML='<blockquote class="'+(diff<0?'bad':'good')+'">'+msg+'</blockquote>';
+ $('seek').max=R.timeline.length-1;$('end').textContent='/ '+(R.timeline.at(-1)[0]/10).toFixed(1)+' 秒';step(0)
+}
+function bar(name,x,m,cls=''){return '<div class="track">'+name+'<i><b class="'+cls+'" style="width:'+100*x/m+'%"></b></i><span>'+x+'</span></div>'}
+function step(n){
+ if(!R)return;
+ index=Math.min(Math.max(0,n),R.timeline.length-1);$('seek').value=index;
+ const [t,me,them,hp,hand,events]=R.timeline[index];$('clock').textContent=(t/10).toFixed(1)+' 秒';
+ const damage=13312-hp.reduce((a,b)=>a+b,0);
+ $('frame').innerHTML=bar('我方圣水',me,10)+bar('对方圣水',them,10,'red')+'<p>左塔 '+hp[1]+'　国王塔 '+hp[0]+'　右塔 '+hp[2]+'<br>累计塔伤 <b>'+damage+'</b></p><div class="hand">'+hand.map(c=>'<span>'+D.names[c]+'</span>').join('')+'</div>';
+ $('events').innerHTML=R.timeline.flatMap((f,i)=>f[5].map(([time,side,c,x,y,cost,before])=>'<div class="event '+(index===i?'live':'')+'" style="opacity:'+(i>index?.6:1)+'">'+(time/10).toFixed(1)+' 秒　<b class="'+(side?'bad':'good')+'">'+(side?'对方':'我方')+' '+D.names[c]+'</b>　('+x+', '+y+')　'+before+' → '+Number((before-cost).toFixed(2))+' 费</div>')).join('');
+ $('prev').disabled=index===0;$('next').disabled=index===R.timeline.length-1;if($('next').disabled)stop()
+}
+$('sample').onchange=example;
+$('prev').onclick=()=>{stop();step(index-1)};$('next').onclick=()=>{stop();step(index+1)};
+$('auto').onclick=()=>{if(timer)return stop();if($('next').disabled)step(0);$('auto').textContent='暂停';timer=setInterval(()=>step(index+1),850)};
+$('seek').oninput=()=>{stop();step(Number($('seek').value))};
+document.onkeydown=e=>{if(['INPUT','SELECT'].includes(e.target.tagName)||$('player').hidden)return;if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()};
+function own(k){
+ const v=D.own[k];$('ownText').innerHTML='<h3>'+v.role+' · '+v.cost+' 费</h3>'+para('用途',v.use)+para('时机',v.timing)+para('配合',v.combo)+para('误区',v.mistake)+para('留费',v.reserve);
+ for(const b of $('own').children)b.classList.toggle('active',b.textContent===v.name)
+}
+for(const [k,v] of Object.entries(D.own)){const b=document.createElement('button');b.textContent=v.name;b.onclick=()=>own(k);$('own').append(b)}
+own('cannon');filter();jump('golem');
+</script></body></html>
+

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2.6 速猪 · 全卡复盘</title>
+<link rel="icon" href="/card/hog-rider.webp">
+<link rel="stylesheet" href="lab.css">
+<script type="module" src="lab.js"></script>
+</head>
+<body>
+<header>
+  <div class="brand"><img src="/card/hog-rider.webp" alt=""><b>2.6 速猪</b><i></i>全卡复盘</div>
+  <div class="status"><span class="dot"></span>本机推演<span id="info"></span></div>
+  <div class="file">
+    <a class="defense-link" href="/matches">对局库</a>
+    <a class="defense-link" href="/defense.html">解牌训练</a>
+    <button id="browse">选对手</button>
+    <button id="open" title="导入本机保存的对局指令">导入</button><input type="file" id="openFile" accept=".json" hidden>
+    <button id="save" class="accent" disabled>保存对局</button>
+  </div>
+</header>
+<main>
+  <aside id="library" class="pane">
+    <div class="row"><h2>对手卡库</h2><small id="count"></small><button id="close" aria-label="关闭卡库">×</button></div>
+    <div class="searchbox"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M16 16l5 5"/></svg>
+      <input type="search" id="search" placeholder="搜卡名、简称或英文" aria-label="搜索敌方卡牌"></div>
+    <div class="tabs" id="forms">
+      <button data-form="all" class="active">全部</button><button data-form="base">基础</button>
+      <button data-form="ev1">觉醒</button><button data-form="hero">精英</button>
+    </div>
+    <div class="row filters">
+      <select id="kind" aria-label="卡牌类别"><option value="">所有类别</option><option value="troop">部队</option><option value="building">建筑</option><option value="spell">法术</option></select>
+      <select id="filter" aria-label="按结果筛选">
+        <option value="">所有结果</option><option value="loss">仍有塔损</option><option value="clean">两边零损</option>
+        <option value="late">晚半秒多掉血</option>
+        <option value="sensitive" data-delay>半秒内多掉血</option>
+        <option value="interior" data-delay>仅中间漏伤</option>
+        <option value="safe" data-delay>不加费备选</option>
+        <option value="extra" data-delay>加费对照</option>
+        <option value="onlyPaid" data-delay>仅有加费备选</option>
+        <option value="both" data-delay>两档费用可选</option>
+        <option value="unresolved" data-delay>延时仍漏伤</option>
+        <option value="diff">换边有差异</option><option value="cycle">需要过牌</option>
+        <option value="spell">野猪配法术</option><option value="review">重点复核</option>
+      </select>
+    </div>
+    <div id="list" class="scroll"></div>
+    <div class="hint" id="capacity"></div>
+  </aside>
+  <section id="player" aria-label="实时回放">
+    <div class="stage">
+      <canvas id="field" width="1440" height="1920" aria-label="训练场。速猪在下方"></canvas>
+      <div id="busy" role="status">正在加载本机引擎…</div>
+      <div class="float row"><button id="nextMove" title="暂停在下一次速猪出牌前，末手后回到第一手" disabled>下一手</button><button id="grid">格线</button><button id="zoom">近景</button><button id="full" title="全屏或退出全屏" aria-label="全屏">⛶</button></div>
+      <div id="clock">0.00 s</div>
+      <div id="moveHelp" role="status" hidden></div>
+    </div>
+    <div id="handbar">
+      <div class="mana"><small>我方圣水</small><strong id="mana"></strong><div><i id="gauge"></i></div></div>
+      <div id="hand"></div><div id="draw"></div>
+      <div class="loss"><small>当前塔损</small><strong id="liveLoss">0</strong></div>
+    </div>
+    <div class="controls">
+      <div id="track"><div id="marks"></div><input id="seek" type="range" min="0" max="1" value="0" step="1" aria-label="跳转时间"></div>
+      <div class="row">
+        <button id="restart" title="从头重放" aria-label="从头重放">↺</button>
+        <button id="back" title="后退一刻 (←)" aria-label="后退一刻">❮</button>
+        <button id="play" class="accent" title="播放或暂停 (空格)">播放</button>
+        <button id="step" title="前进一刻 (→)" aria-label="前进一刻">❯</button>
+        <span id="time">0 / 0 s</span>
+        <select id="speed" aria-label="播放速度"><option value=".25">0.25×</option><option value=".5">0.5×</option><option selected value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select>
+      </div>
+    </div>
+  </section>
+  <aside id="analysis" class="pane scroll">
+    <div class="row title"><img id="foe" alt=""><div><small id="type"></small><h1 id="name">对战推演</h1></div><button id="swap" title="保留同一起手与牌序，交换上下席位。画面仍以速猪在下显示">换边</button></div>
+    <div id="lanes" class="tabs"><button data-lane="3">左桥</button><button data-lane="8" class="active">中路</button><button data-lane="14">右桥</button></div>
+    <div class="row handpick"><h3>速猪起手</h3><div class="tabs" id="hands"></div></div>
+    <div id="opening"></div>
+    <details id="matchups">
+      <summary>三路 × 五种起手 <span id="coverage"></span></summary>
+      <div id="matrixMode" class="tabs" role="group" aria-label="选择表中展示的解法" hidden>
+        <button data-mode="base" class="active" aria-pressed="true">准时候选</button>
+        <button data-mode="steady" aria-pressed="false">半秒内更稳</button>
+      </div>
+      <div id="matrix"></div>
+      <div class="hint" id="matrixHint"></div>
+    </details>
+    <section id="compare">
+      <div class="row"><h3>方案对照</h3><span id="tested"></span></div>
+      <div class="tablehead"><span>选一行回放</span><span>用费</span><span>我方塔损</span><span>敌方塔损</span></div>
+      <div id="choices"></div>
+      <div id="result" aria-live="polite"></div>
+      <div id="tradeoff" class="hint" hidden></div>
+      <div id="reference" hidden></div>
+      <div id="preset" class="row" hidden><span>同费对照</span><button id="rearPair">后置炮 + 火枪手</button><button id="frontPair">前置炮 + 火枪手</button></div>
+      <details id="delayWindow" hidden>
+        <summary>整套试延时 <span id="stability"></span></summary>
+        <div id="delays"></div>
+        <p class="hint" id="windowNote"></p>
+        <p class="hint">整套出牌一起往后移。上方是延迟秒数，下方是两席中较高的我方塔损。金色表示至少一席比准时候选多掉血。点格子回放，上方「方案对照」会列出相同延时下各套出牌的费用和双方塔损。</p>
+      </details>
+      <details id="probe" hidden>
+        <summary>单步试时机 <span>前后 0.50 秒</span></summary>
+        <select id="moveIndex" aria-label="只改变这一步的出牌时间"></select>
+        <div id="ticks" aria-live="polite"></div>
+        <p class="hint">每格只改这一步，上方为秒数，下方为两席中较高的我方塔损。横线表示无法出牌或未结算。点格子生成「我的试解」，替换当前试解。</p>
+      </details>
+      <div class="row"><h3>实战步骤</h3><button id="edit">调整出牌</button></div>
+      <div id="events"></div>
+      <div id="explain" class="hint"></div>
+    </section>
+    <section id="manual" hidden>
+      <div class="row"><h3>试一组出牌</h3><button id="cancel">返回</button></div>
+      <p class="hint">选中一步，在战场点落点。坐标从左下角 (0, 0) 算起。出牌至少间隔 1 秒。删掉中间一步会改变后续手牌。</p>
+      <p class="hint">修改后先点「换边复算」，成功后可保存。点「返回」放弃修改。</p>
+      <div id="editor"></div>
+      <div class="row"><button id="add">＋ 补一手</button><button id="apply" class="accent">换边复算</button></div>
+      <div id="invalid" role="alert"></div>
+    </section>
+    <details id="method"><summary>怎么看结果与素材</summary>
+      <p>双方 16 级、公主塔。速猪起始 7.607 费，对手 10 费。每秒 20 刻，由本机 RoyaleSim 复算。切换席位时保持牌序和落点，画面始终以速猪在下显示。</p>
+      <p>每种进攻测三组落点、五套起手。贴塔牌使用对应塔边位置，部分法术有先手支援。觉醒以可触发轮次开局，敌方技能只在引擎允许时尝试一次。己方精英火枪手不主动开技能，加农炮和骷髅兵从首轮开始。</p>
+      <p>候选先看两席中较大的我方总塔损，再看费用和反打。遇到防御建筑且野猪在手时，同塔损下优先反打。等待也参与比较。结果只适用于指定进攻，法术直伤也计入塔损。未搜索所有出牌组合，未用这些答案训练。</p>
+      <p>「晚半秒」把候选的每一步统一推迟 0.50 秒，出牌顺序、点击格和对方脚本保持不变。卡库可以筛出任一席多掉血的场景。留费和没有通过两席复算的延时方案不显示此行。</p>
+      <p>「整套试延时」按 0.05 秒逐刻检查到 0.50 秒。「仅中间漏伤」表示晚半秒没有多掉血，中间却有时刻多掉血。「备选」与原候选同费或更省，「加费」多花 1 费或 2 费。两类方案都要求 11 个时刻在各自席位的塔损不高于准时候选。</p>
+      <p>「加费对照」包含两类场景。「仅有加费备选」表示目前只找到加费才能通过上述检查的方案。「两档费用可选」还可以用原费用或更少的圣水守住。选同一列比较两档的反打伤害。</p>
+      <p>「野猪配法术」另测相同时刻、同一落点只放法术，双方都不出兵。参照值无法逐击归因。虚空等法术会因场上单位改变伤害。「重点复核」筛出任一席有塔损且高于单放法术的场景，没有法术参照时按全部塔损筛选。</p>
+      <p id="source"></p>
+      <p>对局只保存与当前规则版本配套的少量指令。画面在内存中生成，离开后释放。空格播放，左右键逐刻查看。</p>
+    </details>
+  </aside>
+</main>
+<div id="toast" role="status" hidden></div>
+</body></html>
